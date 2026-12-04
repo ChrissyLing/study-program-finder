@@ -12,11 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "programs.json"
 
-LAST_VERIFIED = "2026-06-02"
+LAST_VERIFIED = "2026-06-05"
 SYSTEM = "U.S. News Best Colleges — National Universities"
 
 SOURCE_KICKSTART = "https://www.collegekickstart.com/blog/item/u-s-news-world-report-posts-2026-college-rankings"
 SOURCE_IU = "https://www.idsnews.com/article/2025/09/iu-2026-college-rankings"
+SOURCE_USNEWS = "https://www.usnews.com/best-colleges/rankings/national-universities"
 
 # Ranks are 2026 National Universities, including ties.
 RANKS_2026 = {
@@ -24,29 +25,41 @@ RANKS_2026 = {
     "Harvard University": 3,
     "Stanford University": 4,
     "Yale University": 4,
+    "University of Chicago": 6,
     "Duke University": 7,
     "Johns Hopkins University": 7,
     "Northwestern University": 7,
     "University of Pennsylvania": 7,
     "Cornell University": 12,
+    "Brown University": 13,
+    "Dartmouth College": 13,
     "Columbia University": 15,
     "University of California, Berkeley": 15,
+    "Rice University": 17,
     "University of California, Los Angeles (UCLA)": 17,
+    "Vanderbilt University": 17,
     "Carnegie Mellon University": 20,
     "Carnegie Mellon University (CMU)": 20,
     "University of Michigan": 20,
     "University of Michigan-Ann Arbor": 20,
+    "University of Notre Dame": 20,
+    "Washington University in St. Louis": 20,
     "Emory University": 24,
     "Georgetown University": 24,
     "University of Virginia": 26,
     "University of Southern California": 28,
     "University of Southern California (USC)": 28,
+    "University of California, San Diego (UCSD)": 29,
     "The University of Texas at Austin": 30,
     "Georgia Institute of Technology": 32,
     "New York University (NYU)": 32,
+    "University of California, Irvine (UC Irvine)": 32,
     "Boston College": 36,
+    "University of Illinois Urbana-Champaign (UIUC)": 36,
     "University of Wisconsin-Madison": 36,
+    "Boston University": 42,
     "University of Washington": 42,
+    "Northeastern University": 46,
     # IU Bloomington is outside top-50 list; sourced separately.
     "Indiana University Bloomington": 73,
 }
@@ -55,6 +68,8 @@ RANKS_2026 = {
 def choose_source(uni_en: str) -> str:
     if uni_en == "Indiana University Bloomington":
         return SOURCE_IU
+    if uni_en == "Northeastern University":
+        return SOURCE_USNEWS
     return SOURCE_KICKSTART
 
 
