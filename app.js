@@ -57,7 +57,7 @@ const STORAGE_KEYS = {
   viewMode: 'study-program-finder.saas.view-mode.v1'
 }
 
-const EXPERIENCE_DISCLAIMER = '⚠️ 经验性参考，非官方数据，仅供决策参考'
+const EXPERIENCE_DISCLAIMER = '经验性参考，非官方数据，仅供决策参考'
 const SOFT_BACKGROUND_HELPERS = {
   basic: '基础：经历较少，默认按较弱软背景估计。',
   balanced: '均衡：有一定相关经历，默认按中档软背景估计。',
@@ -110,7 +110,8 @@ const state = {
   favorites: loadIdArray(STORAGE_KEYS.favorites),
   compareIds: loadIdArray(STORAGE_KEYS.compare),
   profileBundle: loadProfileBundle(),
-  currentView: 'browse'
+  currentView: 'browse',
+  tagsExpanded: false
 }
 
 const APP_VIEWS = ['browse', 'assessment', 'ppp', 'favorites', 'compare']
@@ -133,46 +134,6 @@ function navigateTo (view) {
 
 function setupBrowseToolbar () {
   if ($('#view-browse-toolbar')) return
-  const nav = document.querySelector('.app-nav')
-  if (!nav) return
-
-  nav.insertAdjacentHTML('afterend', `
-    <section id="view-browse-toolbar" class="browse-toolbar border-b border-paper-200 bg-paper-50/95">
-      <div class="mx-auto w-full max-w-[min(1720px,calc(100vw-32px))] px-4 sm:px-6 lg:px-8 py-1.5 space-y-1.5">
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <div>
-            <h1 class="font-display text-base font-bold text-ink-950 sm:text-lg">浏览项目</h1>
-            <p class="mt-0.5 text-xs text-ink-600">共 <span id="browse-stat-summary" class="font-semibold text-ink-900">—</span> 个项目</p>
-          </div>
-          <button type="button" data-nav-view="assessment" class="text-xs font-medium text-brand-600 hover:underline">背景评估 →</button>
-        </div>
-        <div id="browse-toolbar-slot-search"></div>
-        <div id="browse-toolbar-slot-tags"></div>
-        <div id="browse-toolbar-slot-region" class="flex flex-wrap items-center gap-1.5"></div>
-        <div id="browse-toolbar-slot-controls" class="flex flex-col gap-1.5 rounded-lg border border-paper-200 bg-white p-2 shadow-soft sm:flex-row sm:items-center sm:justify-between"></div>
-      </div>
-    </section>
-  `)
-
-  const hero = document.querySelector('section.hero-bg')
-  if (!hero) return
-
-  const searchBlock = hero.querySelector('#browse-search-block')
-  if (searchBlock) $('#browse-toolbar-slot-search').appendChild(searchBlock)
-
-  const tagsRow = searchBlock?.querySelector('#hero-quick-tags')?.parentElement
-  if (tagsRow) $('#browse-toolbar-slot-tags').appendChild(tagsRow)
-
-  const regionTabs = $('#region-tabs')
-  if (regionTabs) $('#browse-toolbar-slot-region').appendChild(regionTabs)
-
-  const controls = hero.querySelector('#browse-controls-row')
-  if (controls) {
-    controls.classList.remove('mt-8')
-    $('#browse-toolbar-slot-controls').appendChild(controls)
-  }
-
-  // 汇率说明保留在隐藏 hero 内的 #fx-meta-banner，供 FX 模块更新；浏览首屏不展示
 }
 
 function setupViewShells () {
@@ -181,26 +142,34 @@ function setupViewShells () {
   if (!main || !app || $('#view-browse')) return
 
   const shells = {
-    assessment: '<div class="space-y-4"><h2 class="text-base font-semibold">申请者档案与匹配评估</h2><p class="text-sm text-ink-600">填写档案后点击「保存并评估」，浏览页会显示 Reach / Match / Safety 分档。</p><div id="assessment-page-slot"></div></div>',
+    assessment: `
+      <div class="space-y-4">
+        <div class="border-b border-paper-200 pb-3">
+          <div class="font-editorial italic text-lg text-ink-950">Applicant Profile & Assessment</div>
+          <p class="mt-0.5 text-xs text-ink-600">填写档案后点击「保存并评估」，浏览页会同步显示 Reach / Match / Safety 分档。</p>
+        </div>
+        <div id="assessment-page-slot"></div>
+      </div>
+    `,
     ppp: `
       <div class="space-y-4">
-        <div>
-          <h2 class="text-base font-semibold">学费性价比（PPP）</h2>
-          <p class="mt-1 text-sm text-ink-600">学费换算人民币后 ÷ QS 声望分，越低越划算。全库分档为 S / A / B / C。</p>
+        <div class="border-b border-paper-200 pb-3">
+          <div class="font-editorial italic text-lg text-ink-950">Tuition Value Index (PPP)</div>
+          <p class="mt-0.5 text-xs text-ink-600">学费换算人民币后 ÷ QS 声望分，数值越低越划算；全库分档为 S / A / B / C。</p>
         </div>
-        <div class="rounded-2xl border border-paper-200 bg-white p-4 shadow-soft space-y-3">
+        <div class="rounded-[4px] border border-paper-200 bg-ivory p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-sm font-semibold text-ink-950">筛选</div>
-            <button id="ppp-filter-reset" type="button" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-900 hover:bg-paper-100">重置</button>
+            <div class="text-xs font-semibold uppercase tracking-wider text-ink-700">筛选条件</div>
+            <button id="ppp-filter-reset" type="button" class="ed-btn px-2.5 py-1 text-xs">重置</button>
           </div>
           <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div>
               <div class="text-xs font-semibold text-ink-700">地区</div>
-              <div id="ppp-filter-regions" class="mt-2 flex flex-wrap gap-2"></div>
+              <div id="ppp-filter-regions" class="mt-1.5 flex flex-wrap gap-1.5"></div>
             </div>
             <div>
               <div class="text-xs font-semibold text-ink-700">PPP 档位</div>
-              <div id="ppp-filter-tiers" class="mt-2 flex flex-wrap gap-2"></div>
+              <div id="ppp-filter-tiers" class="mt-1.5 flex flex-wrap gap-1.5"></div>
             </div>
           </div>
           <div>
@@ -208,31 +177,50 @@ function setupViewShells () {
               <div class="text-xs font-semibold text-ink-700">专业 / 方向</div>
               <span id="ppp-filter-directions-hint" class="text-[11px] text-ink-500">可多选</span>
             </div>
-            <div id="ppp-filter-directions" class="mt-2 flex flex-wrap gap-2"></div>
+            <div id="ppp-filter-directions" class="mt-1.5 flex flex-wrap gap-1.5"></div>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-600">
-            <div>提示：只会统计学费与 QS 均完整、可计算 PPP 的项目。</div>
-            <div class="rounded-full bg-paper-100 px-3 py-1 text-xs font-medium text-ink-700">命中 <span id="ppp-filter-count">—</span> 个</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-paper-200 pt-2.5 text-xs text-ink-600">
+            <div>提示：仅统计学费与 QS 均完整、可计算 PPP 的项目。</div>
+            <div class="font-mono-num rounded-[3px] border border-paper-200 bg-paper-100 px-2.5 py-0.5 text-[11px] font-medium text-ink-800">命中 <span id="ppp-filter-count">—</span> 个</div>
           </div>
         </div>
         <div id="ppp-page-slot" class="space-y-3"></div>
       </div>
     `,
-    favorites: '<div class="rounded-2xl border border-paper-200 bg-white p-5 shadow-soft"><h2 class="text-base font-semibold">收藏项目</h2><p class="mt-1 text-xs text-ink-600">仅保存在当前浏览器</p><div id="favorites-page-body" class="mt-4 space-y-3"></div></div>',
-    compare: '<div class="rounded-2xl border border-paper-200 bg-white p-5 shadow-soft"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-semibold">项目对比</h2><p class="mt-1 text-xs text-ink-600">最多 4 个项目</p></div><button id="compare-clear-page" type="button" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-900 hover:bg-paper-100">清空队列</button></div><div id="compare-page-body" class="mt-4"></div></div>'
+    favorites: `
+      <div class="rounded-[4px] border border-paper-200 bg-ivory p-5">
+        <div class="border-b border-paper-200 pb-3">
+          <h2 class="font-editorial italic text-lg text-ink-950">Saved Favorites</h2>
+          <p class="mt-0.5 text-xs text-ink-600">已收藏项目（仅保存在当前浏览器）</p>
+        </div>
+        <div id="favorites-page-body" class="mt-4 space-y-2.5"></div>
+      </div>
+    `,
+    compare: `
+      <div class="rounded-[4px] border border-paper-200 bg-ivory p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-paper-200 pb-3">
+          <div>
+            <h2 class="font-editorial italic text-lg text-ink-950">Program Comparison</h2>
+            <p class="mt-0.5 text-xs text-ink-600">最多并列对比 4 个项目</p>
+          </div>
+          <button id="compare-clear-page" type="button" class="ed-btn px-3 py-1.5 text-xs">清空队列</button>
+        </div>
+        <div id="compare-page-body" class="mt-4"></div>
+      </div>
+    `
   }
 
   Object.entries(shells).forEach(([name, html]) => {
     const shell = document.createElement('div')
     shell.id = `view-${name}`
-    shell.className = 'app-view hidden space-y-6'
+    shell.className = 'app-view hidden space-y-5'
     shell.innerHTML = html
     main.insertBefore(shell, app)
   })
 
   const browse = document.createElement('div')
   browse.id = 'view-browse'
-  browse.className = 'app-view space-y-6'
+  browse.className = 'app-view space-y-4'
   app.parentNode.insertBefore(browse, app)
   browse.appendChild(app)
 
@@ -251,10 +239,6 @@ function setupViewShells () {
     ppp.classList.remove('hidden')
     $('#ppp-page-slot')?.appendChild(ppp)
   }
-
-  $$('#view-browse aside > .rounded-2xl').forEach((card, index) => {
-    if (index >= 1) card.classList.add('browse-only-hide', 'hidden')
-  })
 }
 
 function setupViewLayout () {
@@ -318,23 +302,23 @@ function renderFavoritesPage () {
   const container = $('#favorites-page-body')
   if (!container) return
   if (!state.favorites.length) {
-    container.innerHTML = '<div class="rounded-2xl border border-dashed border-paper-200 bg-paper-50 p-6 text-sm text-ink-600">当前还没有收藏项目。可在浏览页表格或卡片中点击收藏。</div>'
+    container.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 p-6 text-xs text-ink-600">当前还没有收藏项目。可在浏览页表格或卡片中点击收藏。</div>'
     return
   }
   container.innerHTML = state.favorites.map((id) => {
     const program = getProgramById(id)
     if (!program) return ''
     return `
-      <div class="rounded-2xl border border-paper-200 bg-paper-50 p-4">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3.5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
             <div class="text-sm font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-            <div class="mt-1 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
+            <div class="mt-0.5 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-paper-100">查看详情</button>
-            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-paper-100">${escapeHtml(isCompared(program.id) ? '移出对比' : '加入对比')}</button>
-            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-paper-100">取消收藏</button>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-xs">查看详情</button>
+            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-xs">${escapeHtml(isCompared(program.id) ? '移出对比' : '加入对比')}</button>
+            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-xs text-brand-700">取消收藏</button>
           </div>
         </div>
       </div>
@@ -504,11 +488,11 @@ function showAppMessage (message, tone = 'brand') {
   const el = $('#app-message')
   if (!el) return
   const toneMap = {
-    brand: 'border-brand-100 bg-brand-50 text-ink-800',
-    warn: 'border-amber-200 bg-amber-50 text-amber-900',
-    danger: 'border-rose-200 bg-rose-50 text-rose-700'
+    brand: 'border-brand-100 bg-brand-50 text-ink-950',
+    warn: 'border-[#DFCEAE] bg-[#F6EFE0] text-[#7A561E]',
+    danger: 'border-[#DFB3AE] bg-[#F7E3E1] text-[#8E2A23]'
   }
-  el.className = `mb-4 rounded-2xl border px-4 py-3 text-sm shadow-soft ${toneMap[tone] || toneMap.brand}`
+  el.className = `mb-3 rounded-[4px] border px-3.5 py-2.5 text-[13px] ${toneMap[tone] || toneMap.brand}`
   el.textContent = message
   el.classList.remove('hidden')
   window.clearTimeout(state.currentMessageTimer)
@@ -594,16 +578,16 @@ function getProgramById (id) {
 function makePill (text, tone = 'neutral') {
   const toneCls = {
     neutral: 'bg-paper-100 text-ink-700 border-paper-200',
-    brand: 'bg-brand-50 text-brand-600 border-brand-100',
-    warn: 'bg-amber-50 text-amber-900 border-amber-200',
-    danger: 'bg-rose-50 text-rose-700 border-rose-200',
-    success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    tierTop: 'bg-ink-900 text-paper-50 border-ink-900',
-    tierHigh: 'bg-ink-700 text-paper-50 border-ink-700',
-    tierMid: 'bg-paper-200 text-ink-900 border-paper-200',
-    tierAccessible: 'bg-paper-100 text-ink-800 border-paper-200'
+    brand: 'bg-brand-50 text-brand-700 border-brand-100',
+    warn: 'bg-[#F6EFE0] text-[#7A561E] border-[#DFCEAE]',
+    danger: 'bg-[#F7E3E1] text-[#8E2A23] border-[#DFB3AE]',
+    success: 'bg-sage-50 text-sage-700 border-sage-100',
+    tierTop: 'bg-brand-50 text-brand-700 border-brand-100',
+    tierHigh: 'bg-paper-100 text-ink-950 border-paper-300',
+    tierMid: 'bg-ivory text-ink-700 border-paper-200',
+    tierAccessible: 'bg-sage-50 text-sage-700 border-sage-100'
   }
-  return `<span class="inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium ${toneCls[tone] || toneCls.neutral}">${escapeHtml(text)}</span>`
+  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-1.5 py-0.5 text-[11px] font-medium ${toneCls[tone] || toneCls.neutral}">${escapeHtml(text)}</span>`
 }
 
 function normalizeDifficultyLabel (rawLabel) {
@@ -625,32 +609,31 @@ function makeDifficultyBadge (rawLabel) {
 
 function makeQsBadge (qs) {
   const rank = qs?.rank
-  if (!isFiniteNumber(rank)) return makePill('QS：数据缺失')
-  if (rank <= 20) return `<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-ink-950 bg-gradient-to-r from-ink-950 to-ink-800 px-2.5 py-1 text-xs font-semibold text-white shadow-sm"><svg viewBox="0 0 20 20" fill="currentColor" class="h-3 w-3 text-amber-300"><path d="M10 1.5 12.59 7.36l6.41.55-4.86 4.21 1.46 6.28L10 14.9l-5.6 3.5 1.46-6.28L1 7.91l6.41-.55L10 1.5Z"/></svg>QS #${rank}</span>`
-  if (rank <= 50) return `<span class="inline-flex items-center whitespace-nowrap rounded-full border border-ink-700 bg-ink-700 px-2.5 py-1 text-xs font-semibold text-paper-50">QS #${rank}</span>`
-  if (rank <= 100) return `<span class="inline-flex items-center whitespace-nowrap rounded-full border border-brand-100 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">QS #${rank}</span>`
-  return `<span class="inline-flex items-center whitespace-nowrap rounded-full border border-paper-200 bg-paper-100 px-2.5 py-1 text-xs font-semibold text-ink-700">QS #${rank}</span>`
+  if (!isFiniteNumber(rank)) return '<span class="text-[11px] text-ink-500">—</span>'
+  if (rank <= 15) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-brand-100 bg-brand-50 px-2 py-0.5 font-mono-num text-[12px] font-semibold text-brand-700">#${rank}</span>`
+  if (rank <= 50) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-300 bg-paper-100 px-2 py-0.5 font-mono-num text-[12px] font-semibold text-ink-950">#${rank}</span>`
+  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-200 bg-transparent px-2 py-0.5 font-mono-num text-[12px] font-medium text-ink-700">#${rank}</span>`
 }
 
 function makeUsNewsBadge (program) {
-  if (program?.region !== 'US') return `<span class="text-xs text-ink-500">—</span>`
+  if (program?.region !== 'US') return '<span class="text-[11px] text-ink-500">—</span>'
   const rank = program?.university?.us_rank?.rank
-  if (!isFiniteNumber(rank)) return makePill('US：数据缺失')
-  if (rank <= 10) return `<span class="inline-flex items-center whitespace-nowrap rounded-full border border-ink-950 bg-ink-950 px-2.5 py-1 text-xs font-semibold text-white">US #${rank}</span>`
-  if (rank <= 30) return `<span class="inline-flex items-center whitespace-nowrap rounded-full border border-brand-100 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">US #${rank}</span>`
-  return `<span class="inline-flex items-center whitespace-nowrap rounded-full border border-paper-200 bg-paper-100 px-2.5 py-1 text-xs font-semibold text-ink-700">US #${rank}</span>`
+  if (!isFiniteNumber(rank)) return '<span class="text-[11px] text-ink-500">待核实</span>'
+  if (rank <= 15) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-brand-100 bg-brand-50 px-2 py-0.5 font-mono-num text-[12px] font-semibold text-brand-700">US #${rank}</span>`
+  if (rank <= 30) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-300 bg-paper-100 px-2 py-0.5 font-mono-num text-[12px] font-semibold text-ink-950">US #${rank}</span>`
+  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-200 bg-transparent px-2 py-0.5 font-mono-num text-[12px] font-medium text-ink-700">US #${rank}</span>`
 }
 
 function makeSelectivityTierBadge (program) {
   const toneMap = {
-    top: ['项目梯队：顶尖', 'tierTop'],
-    high: ['项目梯队：高门槛', 'tierHigh'],
-    mid: ['项目梯队：中等', 'tierMid'],
-    accessible: ['项目梯队：门槛友好', 'tierAccessible']
+    top: ['顶尖梯队', 'tierTop'],
+    high: ['高门槛', 'tierHigh'],
+    mid: ['中等竞争', 'tierMid'],
+    accessible: ['门槛友好', 'tierAccessible']
   }
   const mapped = toneMap[program?.selectivity_tier]
   if (mapped) return makePill(mapped[0], mapped[1])
-  return makePill(`项目梯队：${normalizeDifficultyLabel(program?.difficulty_label?.label)}`)
+  return makePill(normalizeDifficultyLabel(program?.difficulty_label?.label))
 }
 
 function formatDuration (duration) {
@@ -735,10 +718,10 @@ function precomputePppRanks () {
 }
 
 const PPP_TIER_STYLES = {
-  S: { label: '性价比 S · 顶尖', cls: 'border-emerald-300 bg-emerald-50 text-emerald-800' },
-  A: { label: '性价比 A · 高', cls: 'border-teal-200 bg-teal-50 text-teal-700' },
-  B: { label: '性价比 B · 一般', cls: 'border-paper-200 bg-paper-100 text-ink-700' },
-  C: { label: '性价比 C · 偏贵', cls: 'border-rose-200 bg-rose-50 text-rose-700' }
+  S: { label: 'PPP S · 顶尖', cls: 'border-sage-100 bg-sage-50 text-sage-700' },
+  A: { label: 'PPP A · 较优', cls: 'border-[#C5D1B8] bg-[#F1F4EC] text-sage-700' },
+  B: { label: 'PPP B · 一般', cls: 'border-paper-200 bg-paper-100 text-ink-700' },
+  C: { label: 'PPP C · 偏贵', cls: 'border-brand-100 bg-brand-50 text-brand-700' }
 }
 
 function renderPppBadge (program, compact = false) {
@@ -746,17 +729,17 @@ function renderPppBadge (program, compact = false) {
   if (!ppp) return ''
   const style = PPP_TIER_STYLES[ppp.tier]
   if (!style) return ''
-  const size = compact ? 'text-[11px] px-2 py-0.5' : 'text-xs px-2.5 py-1'
-  return `<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border ${style.cls} ${size} font-semibold" title="基于学费 ÷ QS 启发式：排名 ${ppp.position}/${ppp.total}">${escapeHtml(style.label)}</span>`
+  const size = compact ? 'text-[11px] px-1.5 py-0.5' : 'text-[11px] px-2 py-0.5'
+  return `<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border font-mono-num ${style.cls} ${size} font-medium" title="基于学费 ÷ QS 启发式：排名 ${ppp.position}/${ppp.total}">${escapeHtml(style.label)}</span>`
 }
 
 function renderDeadlineBadge (program) {
   const urgency = program?.__urgency
   if (!urgency) return ''
-  if (urgency.kind === 'soon') return `<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-orange-300 bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-orange-800"><span class="dot bg-orange-500"></span>${urgency.days}天内</span>`
-  if (urgency.kind === 'near') return `<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800"><span class="dot bg-amber-500"></span>${urgency.days}天</span>`
-  if (urgency.kind === 'rolling') return '<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"><span class="dot bg-emerald-500"></span>Rolling</span>'
-  if (urgency.kind === 'past') return '<span class="inline-flex items-center whitespace-nowrap rounded-full border border-paper-200 bg-paper-100 px-2 py-0.5 text-[11px] font-medium text-ink-600">已过期</span>'
+  if (urgency.kind === 'soon') return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-brand-100 bg-brand-50 px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-brand-700">${urgency.days}天内</span>`
+  if (urgency.kind === 'near') return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#DFCEAE] bg-[#F6EFE0] px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-[#7A561E]">${urgency.days}天</span>`
+  if (urgency.kind === 'rolling') return '<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-sage-100 bg-sage-50 px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-sage-700">Rolling</span>'
+  if (urgency.kind === 'past') return '<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-200 bg-paper-100 px-1.5 py-0.5 text-[10px] font-medium text-ink-500">已截止</span>'
   return ''
 }
 
@@ -791,8 +774,8 @@ function formatGreGmat (program) {
 
 function createToggleChip ({ value, label, dataset }) {
   return `
-    <label class="inline-flex items-center gap-2 rounded-full border border-paper-200 bg-white px-3 py-2 text-xs text-ink-700 shadow-soft hover:bg-paper-100">
-      <input type="checkbox" value="${escapeHtml(value)}" ${dataset} class="h-3.5 w-3.5" />
+    <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-paper-200 bg-ivory px-2.5 py-1 text-xs text-ink-800 hover:bg-paper-100 transition-colors">
+      <input type="checkbox" value="${escapeHtml(value)}" ${dataset} class="h-3.5 w-3.5 accent-[#B7432B]" />
       <span>${escapeHtml(label)}</span>
     </label>
   `
@@ -1140,7 +1123,7 @@ function evaluateProgram (student, program) {
   else if (hardGate.status === 'green' && gap >= 6) kind = 'safe'
 
   const toneMap = { hard_fail: 'danger', reach: 'brand', match: 'warn', safe: 'success' }
-  const labelMap = { hard_fail: '🔴 不达标', reach: '🔵 Reach', match: '🟡 Match', safe: '🟢 Safety' }
+  const labelMap = { hard_fail: '不达标', reach: 'Reach', match: 'Match', safe: 'Safety' }
   const targetNotes = []
   if (!regionMatched) targetNotes.push('当前不在你勾选的目标地区内')
   if (!directionMatched) targetNotes.push('当前不在你勾选的目标方向内')
@@ -1173,18 +1156,18 @@ function runAssessment (programs, student) {
 
 function renderGateItem (item) {
   const toneClass = {
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    warn: 'border-amber-200 bg-amber-50 text-amber-800',
-    danger: 'border-rose-200 bg-rose-50 text-rose-700',
+    success: 'border-sage-100 bg-sage-50 text-sage-700',
+    warn: 'border-[#DFCEAE] bg-[#F6EFE0] text-[#7A561E]',
+    danger: 'border-[#DFB3AE] bg-[#F7E3E1] text-[#8E2A23]',
     info: 'border-paper-200 bg-paper-50 text-ink-700'
   }
-  return `<li class="rounded-xl border px-3 py-2 ${toneClass[item.tone] || toneClass.info}"><span class="font-semibold">${escapeHtml(item.label)}</span>：${escapeHtml(item.text)}</li>`
+  return `<li class="rounded-[3px] border px-3 py-2 ${toneClass[item.tone] || toneClass.info}"><span class="font-semibold">${escapeHtml(item.label)}</span>：${escapeHtml(item.text)}</li>`
 }
 
 function renderUserEvaluationBadge (program) {
   if (!state.hasEvaluated) return ''
   const result = state.latestAssessmentResults.get(program.id)
-  return result ? makePill(`你的匹配：${result.label}`, result.tone) : ''
+  return result ? makePill(`匹配：${result.label}`, result.tone) : ''
 }
 
 function renderUserEvaluationDetail (program, compact = false) {
@@ -1193,18 +1176,18 @@ function renderUserEvaluationDetail (program, compact = false) {
   if (!result) return ''
   const textSize = compact ? 'text-xs' : 'text-sm'
   return `
-    <details class="mt-3 rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 ${textSize}">
-      <summary class="cursor-pointer list-none font-medium text-ink-900">查看匹配说明</summary>
-      <div class="mt-3 space-y-3">
-        <div class="flex flex-wrap gap-2">${renderUserEvaluationBadge(program)}</div>
-        <ul class="space-y-2 text-xs text-ink-800">${result.hardGate.items.map((item) => renderGateItem(item)).join('')}</ul>
-        <div class="rounded-xl border border-paper-200 bg-white px-3 py-2 text-xs text-ink-700">
-          <div class="font-semibold text-ink-900">分档理由</div>
+    <details class="mt-2 rounded-[4px] border border-paper-200 bg-paper-50 px-3 py-2 ${textSize}">
+      <summary class="cursor-pointer list-none font-medium text-ink-950 hover:text-brand-600">查看匹配说明</summary>
+      <div class="mt-2.5 space-y-2.5">
+        <div class="flex flex-wrap gap-1.5">${renderUserEvaluationBadge(program)}</div>
+        <ul class="space-y-1.5 text-xs text-ink-800">${result.hardGate.items.map((item) => renderGateItem(item)).join('')}</ul>
+        <div class="rounded-[3px] border border-paper-200 bg-ivory px-3 py-2 text-xs text-ink-700">
+          <div class="font-semibold text-ink-950">分档理由</div>
           <p class="mt-1">${escapeHtml(result.shortReason)}</p>
-          <p class="mt-1">背景分 ${escapeHtml(result.background.score.toFixed(1))} vs 基准线 ${escapeHtml(result.baseline.baseline.toFixed(1))}</p>
+          <p class="mt-1 font-mono-num">背景分 ${escapeHtml(result.background.score.toFixed(1))} vs 基准线 ${escapeHtml(result.baseline.baseline.toFixed(1))}</p>
           ${result.targetNotes.length ? `<p class="mt-1">目标提醒：${escapeHtml(result.targetNotes.join('；'))}</p>` : ''}
         </div>
-        <div class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-ink-800">${escapeHtml(result.experienceDisclaimer)}</div>
+        <div class="rounded-[3px] border border-[#DFCEAE] bg-[#F6EFE0] px-3 py-2 text-xs text-[#7A561E]">${escapeHtml(result.experienceDisclaimer)}</div>
       </div>
     </details>
   `
@@ -1278,75 +1261,87 @@ function toggleCompare (id) {
 }
 
 function renderActionButtons (program, compact = false) {
-  const favoriteLabel = isFavorite(program.id) ? '已收藏' : '收藏'
-  const compareLabel = isCompared(program.id) ? '已加入对比' : '加入对比'
-  const baseCls = compact
-    ? 'rounded-lg border border-paper-200 bg-white px-2.5 py-1 text-[11px] font-medium text-ink-700 hover:bg-paper-100'
-    : 'rounded-lg border border-paper-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-paper-100'
+  const fav = isFavorite(program.id)
+  const cmp = isCompared(program.id)
+  const favoriteLabel = fav ? '已收藏' : '收藏'
+  const compareLabel = cmp ? '已对比' : '对比'
+  const sizeCls = compact
+    ? 'px-2 py-0.5 text-[11px]'
+    : 'px-2.5 py-1 text-xs'
+  const favCls = fav
+    ? 'border-brand-100 bg-brand-50 text-brand-700'
+    : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100'
+  const cmpCls = cmp
+    ? 'border-ink-950 bg-ink-950 text-ivory'
+    : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100'
   return `
-    <div class="flex flex-wrap gap-2" data-stop-row-click>
-      <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="${baseCls}">${escapeHtml(favoriteLabel)}</button>
-      <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="${baseCls}">${escapeHtml(compareLabel)}</button>
+    <div class="flex flex-wrap gap-1.5" data-stop-row-click>
+      <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="rounded-[3px] border font-medium transition-colors ${sizeCls} ${favCls}">${escapeHtml(favoriteLabel)}</button>
+      <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="rounded-[3px] border font-medium transition-colors ${sizeCls} ${cmpCls}">${escapeHtml(compareLabel)}</button>
     </div>
   `
 }
 
 function renderRegionChip (region, regionLabel) {
-  const accent = REGION_ACCENT[region]
-  if (!accent) return `<span class="pill border-paper-200 bg-paper-100 text-ink-700">${escapeHtml(regionLabel)}</span>`
-  return `<span class="pill ${accent.soft}"><span class="dot ${accent.dot} mr-1"></span>${escapeHtml(regionLabel)}</span>`
+  const short = REGION_ACCENT[region]?.short || region || '—'
+  return `<span class="inline-flex items-center whitespace-nowrap rounded-[2px] border border-paper-200 bg-paper-100 px-1.5 py-0.5 text-[10px] font-medium text-ink-700" title="${escapeHtml(regionLabel)}">${escapeHtml(short)}</span>`
 }
 
 function renderTable (programs) {
   if (!programs.length) {
     $('#table-body').innerHTML = `
-      <tr><td colspan="9" class="px-6 py-16">
+      <tr><td colspan="9" class="px-6 py-14">
         <div class="mx-auto max-w-sm text-center">
-          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-paper-100 text-ink-600">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </div>
-          <div class="mt-3 text-sm font-semibold text-ink-950">没有匹配的项目</div>
-          <p class="mt-1 text-xs text-ink-600">试着减少标签、清空搜索词，或点击右上角「重置筛选」。</p>
+          <div class="text-sm font-semibold text-ink-950">没有匹配的项目</div>
+          <p class="mt-1 text-xs text-ink-600">试着减少标签、清空搜索词，或点击工具栏右侧「重置」。</p>
         </div>
       </td></tr>
     `
     return
   }
   $('#table-body').innerHTML = programs.map((program) => `
-    <tr class="table-row cursor-pointer border-t border-paper-200 align-top hover:bg-paper-50" data-open-program="${escapeHtml(program.id)}">
-      <td class="sticky-first-col px-4 py-3 align-top">
-        <div class="flex items-start gap-3">
-          <div class="region-stripe region-${escapeHtml(program.region)}"></div>
-          <div class="min-w-0 flex-1">
-            <div class="text-sm font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-            <div class="mt-1 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
-            <div class="mt-2 flex flex-wrap items-center gap-1.5">${renderRegionChip(program.region, program.__regionLabel)}${program.__tags.slice(0, 4).map((tag) => makePill(tag)).join('')}</div>
-            <div class="mt-3 text-xs text-ink-700 line-clamp-2">${escapeHtml(program.program?.summary_zh || '暂无项目简介')}</div>
-            <div class="mt-3">${renderActionButtons(program, true)}</div>
-            ${renderUserEvaluationDetail(program, true)}
+    <tr class="table-row cursor-pointer border-t border-paper-200/80 align-top transition-colors" data-open-program="${escapeHtml(program.id)}">
+      <td class="sticky-first-col px-3.5 py-2.5 align-top">
+        <div class="min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-[13px] font-semibold leading-snug text-ink-950">${escapeHtml(program.__name)}</div>
           </div>
+          <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11.5px] text-ink-600">
+            <span>${escapeHtml(program.__uni)}</span>
+            <span class="text-paper-300">·</span>
+            <span>${escapeHtml(program.city || '城市未知')}</span>
+          </div>
+          <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1">
+              ${renderRegionChip(program.region, program.__regionLabel)}
+              ${program.__tags.slice(0, 3).map((tag) => `<span class="inline-flex items-center whitespace-nowrap rounded-[2px] border border-paper-200 bg-ivory px-1.5 py-0.5 text-[10px] text-ink-600">${escapeHtml(tag)}</span>`).join('')}
+            </div>
+            ${renderActionButtons(program, true)}
+          </div>
+          <div class="mt-1 text-[11px] text-ink-500 line-clamp-1">${escapeHtml(program.program?.summary_zh || '暂无项目简介')}</div>
+          ${renderUserEvaluationDetail(program, true)}
         </div>
       </td>
-      <td class="px-4 py-3 align-top whitespace-nowrap">${makeQsBadge(program.qs)}</td>
-      <td class="px-4 py-3 align-top whitespace-nowrap">${makeUsNewsBadge(program)}</td>
-      <td class="px-4 py-3 align-top whitespace-nowrap">${renderTuitionDisplay(program.tuition, { context: 'table' })}</td>
-      <td class="px-4 py-3 align-top whitespace-nowrap text-sm font-medium text-ink-900">${escapeHtml(formatDuration(program.duration))}</td>
-      <td class="px-4 py-3 align-top">
-        <div class="flex flex-col items-start gap-2">
+      <td class="px-3 py-2.5 align-top whitespace-nowrap">${makeQsBadge(program.qs)}</td>
+      <td class="px-3 py-2.5 align-top whitespace-nowrap">${makeUsNewsBadge(program)}</td>
+      <td class="px-3 py-2.5 align-top whitespace-nowrap">${renderTuitionDisplay(program.tuition, { context: 'table' })}</td>
+      <td class="px-3 py-2.5 align-top whitespace-nowrap font-mono-num text-[12px] font-medium text-ink-800">${escapeHtml(formatDuration(program.duration))}</td>
+      <td class="px-3 py-2.5 align-top">
+        <div class="flex flex-col items-start gap-1">
           ${makeSelectivityTierBadge(program)}
           ${renderPppBadge(program, true)}
           ${program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : ''}
           ${renderUserEvaluationBadge(program)}
         </div>
       </td>
-      <td class="px-4 py-3 align-top text-sm text-ink-700">${escapeHtml(`${program.__regionLabel} · ${program.city || '城市未知'}`)}</td>
-      <td class="px-4 py-3 align-top text-sm text-ink-700 whitespace-nowrap">
+      <td class="px-3 py-2.5 align-top text-[12px] text-ink-700 whitespace-nowrap">${escapeHtml(`${program.__regionLabel} · ${program.city || '—'}`)}</td>
+      <td class="px-3 py-2.5 align-top text-[12px] text-ink-700 whitespace-nowrap">
         <div class="flex flex-col items-start gap-1">
-          <span>${escapeHtml(summarizeDeadline(program.deadline))}</span>
+          <span class="font-mono-num text-[12px]">${escapeHtml(summarizeDeadline(program.deadline))}</span>
           ${renderDeadlineBadge(program)}
         </div>
       </td>
-      <td class="px-4 py-3 align-top text-sm text-ink-700"><div class="line-clamp-2">${escapeHtml(getEmploymentSummary(program))}</div></td>
+      <td class="px-3 py-2.5 align-top text-[12px] text-ink-700"><div class="line-clamp-2 max-w-[240px]">${escapeHtml(getEmploymentSummary(program))}</div></td>
     </tr>
   `).join('')
 }
@@ -1354,81 +1349,89 @@ function renderTable (programs) {
 function renderCards (programs) {
   if (!programs.length) {
     $('#cards-view').innerHTML = `
-      <div class="md:col-span-2 rounded-2xl border border-dashed border-paper-200 bg-white p-10 text-center shadow-soft">
-        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-paper-100 text-ink-600">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </div>
-        <div class="mt-3 text-sm font-semibold text-ink-950">没有匹配的项目</div>
-        <p class="mt-1 text-xs text-ink-600">试着减少标签、清空搜索词，或点击右上角「重置筛选」。</p>
+      <div class="md:col-span-2 xl:col-span-3 rounded-[4px] border border-dashed border-paper-200 bg-ivory p-10 text-center">
+        <div class="text-sm font-semibold text-ink-950">没有匹配的项目</div>
+        <p class="mt-1 text-xs text-ink-600">试着减少标签、清空搜索词，或点击工具栏右侧「重置」。</p>
       </div>
     `
     return
   }
   $('#cards-view').innerHTML = programs.map((program) => `
-    <article class="program-card relative overflow-hidden rounded-2xl border border-paper-200 bg-white p-4 shadow-soft">
-      <span class="absolute left-0 top-0 h-full w-1 region-${escapeHtml(program.region)}"></span>
-      <div class="flex items-start justify-between gap-3 pl-2">
-        <div class="min-w-0">
-          <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-sm font-semibold text-ink-950 hover:text-brand-600">${escapeHtml(program.__name)}</button>
-          <div class="mt-1 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
-          <div class="mt-2 flex flex-wrap items-center gap-1.5">${renderRegionChip(program.region, program.__regionLabel)}${renderDeadlineBadge(program)}</div>
+    <article class="program-card flex flex-col justify-between rounded-[4px] border border-paper-200 bg-ivory p-4">
+      <div>
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-sm font-semibold leading-snug text-ink-950 hover:text-brand-600 transition-colors">${escapeHtml(program.__name)}</button>
+            <div class="mt-1 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">${renderRegionChip(program.region, program.__regionLabel)}${renderDeadlineBadge(program)}</div>
+          </div>
+          <div class="shrink-0 flex flex-col items-end gap-1">
+            ${makeQsBadge(program.qs)}
+            ${program.region === 'US' ? makeUsNewsBadge(program) : ''}
+          </div>
         </div>
-        <div class="shrink-0 flex flex-col items-end gap-1">
-          ${makeQsBadge(program.qs)}
-          ${program.region === 'US' ? makeUsNewsBadge(program) : ''}
+        <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-[3px] border border-paper-200 bg-paper-50 px-2.5 py-2">${renderTuitionDisplay(program.tuition, { context: 'card' })}</div>
+          <div class="rounded-[3px] border border-paper-200 bg-paper-50 px-2.5 py-2">
+            <div class="text-[11px] text-ink-600">学制</div>
+            <div class="mt-1 font-mono-num text-[13px] font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div>
+          </div>
         </div>
-      </div>
-      <div class="mt-4 grid grid-cols-2 gap-2 text-sm pl-2">
-        <div class="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2">${renderTuitionDisplay(program.tuition, { context: 'card' })}</div>
-        <div class="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2">
-          <div class="text-xs text-ink-600">学制</div>
-          <div class="mt-1 font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          ${makeSelectivityTierBadge(program)}
+          ${renderPppBadge(program)}
+          ${program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : ''}
+          ${renderUserEvaluationBadge(program)}
         </div>
+        <div class="mt-2.5 text-xs text-ink-700 line-clamp-2">${escapeHtml(program.program?.summary_zh || '暂无项目简介')}</div>
+        <div class="mt-2.5 flex flex-wrap gap-1">${program.__tags.slice(0, 4).map((tag) => `<span class="inline-flex items-center whitespace-nowrap rounded-[2px] border border-paper-200 bg-paper-50 px-1.5 py-0.5 text-[10px] text-ink-600">${escapeHtml(tag)}</span>`).join('')}</div>
       </div>
-      <div class="mt-3 flex flex-wrap gap-2 pl-2">
-        ${makeSelectivityTierBadge(program)}
-        ${renderPppBadge(program)}
-        ${program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : ''}
-        ${renderUserEvaluationBadge(program)}
+      <div class="mt-3 pt-2.5 border-t border-paper-200/80 flex items-center justify-between gap-2">
+        <div class="font-mono-num text-[11px] text-ink-600">截止：${escapeHtml(summarizeDeadline(program.deadline))}</div>
+        ${renderActionButtons(program, true)}
       </div>
-      <div class="mt-3 text-xs text-ink-700 line-clamp-2 pl-2">${escapeHtml(program.program?.summary_zh || '暂无项目简介')}</div>
-      <div class="mt-3 flex flex-wrap gap-1 pl-2">${program.__tags.slice(0, 4).map((tag) => makePill(tag)).join('')}</div>
-      <div class="mt-3 text-xs text-ink-600 pl-2">截止：${escapeHtml(summarizeDeadline(program.deadline))}</div>
-      <div class="mt-3 pl-2">${renderActionButtons(program)}</div>
       ${renderUserEvaluationDetail(program)}
     </article>
   `).join('')
 }
 
 function renderCountsBadges (counts) {
-  $('#evaluation-counts-inline').innerHTML = counts
-    ? [
-        makePill(`不达标 ${counts.hard_fail}`, 'danger'),
-        makePill(`Reach ${counts.reach}`, 'brand'),
-        makePill(`Match ${counts.match}`, 'warn'),
-        makePill(`Safety ${counts.safe}`, 'success')
-      ].join('')
-    : ''
+  const inline = $('#evaluation-counts-inline')
+  if (!inline) return
+  if (!counts) {
+    inline.innerHTML = ''
+    inline.classList.add('hidden')
+    return
+  }
+  inline.classList.remove('hidden')
+  inline.innerHTML = [
+    makePill(`不达标 ${counts.hard_fail}`, 'danger'),
+    makePill(`Reach ${counts.reach}`, 'brand'),
+    makePill(`Match ${counts.match}`, 'warn'),
+    makePill(`Safety ${counts.safe}`, 'success')
+  ].join('')
 }
 
 function renderAssessmentBanner () {
   const banner = $('#evaluation-banner')
   const status = $('#assessment-status')
-  if (!banner) return
+  const headerBtn = $('#header-assessment-status')
 
   if (!state.hasEvaluated) {
     const hint = state.profileBundle.savedAt
       ? '已载入本地档案，尚未评估。'
       : '尚未评估。'
-    if (state.currentView === 'browse') {
-      banner.innerHTML = `${escapeHtml(hint)}<button type="button" data-nav-view="assessment" class="ml-2 font-medium text-brand-600 hover:underline">去填写档案并评估 →</button>`
-    } else {
+    if (banner) {
       banner.textContent = state.profileBundle.savedAt
         ? '已自动载入浏览器中的档案，但暂未运行评估。点击“保存并评估”后才会显示个人匹配结果。'
         : '尚未评估。填写档案后点击“保存并评估”。'
     }
-    if ($('#assessment-summary')) $('#assessment-summary').textContent = banner.textContent
+    if ($('#assessment-summary') && banner) $('#assessment-summary').textContent = banner.textContent
     if (status) status.textContent = '尚未评估'
+    if (headerBtn) {
+      headerBtn.textContent = state.profileBundle.savedAt ? '档案已存 · 去评估 →' : '未评估 · 去评估 →'
+      headerBtn.className = 'hidden md:inline-flex items-center gap-1 rounded-[3px] border border-brand-100 bg-brand-50 px-2.5 py-1 text-[11px] font-medium text-brand-700 hover:border-brand-500 transition-colors'
+    }
     renderCountsBadges(null)
     return
   }
@@ -1436,34 +1439,32 @@ function renderAssessmentBanner () {
   const counts = { hard_fail: 0, reach: 0, match: 0, safe: 0 }
   state.latestAssessmentResults.forEach((result) => { counts[result.kind] += 1 })
   const text = `已评估：不达标 ${counts.hard_fail} · Reach ${counts.reach} · Match ${counts.match} · Safety ${counts.safe}`
-  if (state.currentView === 'browse') {
-    banner.innerHTML = `${escapeHtml(text)}。<button type="button" data-nav-view="assessment" class="ml-2 font-medium text-brand-600 hover:underline">查看 / 修改档案</button>`
-  } else {
+  if (banner) {
     const full = `已评估 ${state.programs.length} 个项目：不达标 ${counts.hard_fail}，Reach ${counts.reach}，Match ${counts.match}，Safety ${counts.safe}。`
-    banner.innerHTML = `<p class="font-semibold text-ink-900">${escapeHtml(full)}</p><p class="mt-2 text-sm text-ink-700">${escapeHtml(EXPERIENCE_DISCLAIMER)} 学费、语言、GPA、截止等信息仍需以官网为准。</p>`
+    banner.innerHTML = `<p class="font-semibold text-ink-950">${escapeHtml(full)}</p><p class="mt-1.5 text-xs text-ink-600">${escapeHtml(EXPERIENCE_DISCLAIMER)}；学费、语言、GPA、截止等信息仍需以官网为准。</p>`
   }
-  if ($('#assessment-summary')) $('#assessment-summary').innerHTML = banner.innerHTML
+  if ($('#assessment-summary') && banner) $('#assessment-summary').innerHTML = banner.innerHTML
   if (status) status.textContent = text
+  if (headerBtn) {
+    headerBtn.textContent = `已评估 · R${counts.reach} M${counts.match} S${counts.safe}`
+    headerBtn.className = 'hidden md:inline-flex items-center gap-1 rounded-[3px] border border-sage-100 bg-sage-50 px-2.5 py-1 font-mono-num text-[11px] font-medium text-sage-700 hover:border-sage-600 transition-colors'
+  }
   renderCountsBadges(counts)
 }
 
 const REGION_ACCENT = {
-  UK: { dot: 'bg-accent-uk', soft: 'border-indigo-200 bg-indigo-50 text-indigo-700', short: 'UK' },
-  US: { dot: 'bg-accent-us', soft: 'border-rose-200 bg-rose-50 text-rose-700', short: 'US' },
-  HongKong: { dot: 'bg-accent-hk', soft: 'border-violet-200 bg-violet-50 text-violet-700', short: 'HK' },
-  Singapore: { dot: 'bg-accent-sg', soft: 'border-teal-200 bg-teal-50 text-teal-700', short: 'SG' }
+  UK: { short: 'UK' },
+  US: { short: 'US' },
+  HongKong: { short: 'HK' },
+  Singapore: { short: 'SG' }
 }
 
 function renderRegionFilters () {
-  $('#filter-regions').innerHTML = ['UK', 'US', 'HongKong', 'Singapore'].map((key) => {
-    const accent = REGION_ACCENT[key] || { dot: 'bg-ink-700', short: key }
+  const wrap = $('#filter-regions')
+  if (!wrap) return
+  wrap.innerHTML = ['UK', 'US', 'HongKong', 'Singapore'].map((key) => {
     const active = state.filters.regions.has(key)
-    return `
-      <button type="button" data-filter-region="${escapeHtml(key)}" class="flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm shadow-soft transition ${active ? 'border-ink-950 bg-ink-950 text-white' : 'border-paper-200 bg-white text-ink-800 hover:bg-paper-100'}">
-        <span class="inline-flex items-center gap-2"><span class="dot ${accent.dot}"></span><span class="font-medium">${escapeHtml(REGION_LABELS[key] || key)}</span></span>
-        <span class="text-[11px] ${active ? 'text-white/70' : 'text-ink-500'}">${escapeHtml(accent.short)}</span>
-      </button>
-    `
+    return `<button type="button" data-filter-region="${escapeHtml(key)}" class="rounded-[3px] border px-2.5 py-1 text-xs ${active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-700'}">${escapeHtml(REGION_LABELS[key] || key)}</button>`
   }).join('')
 }
 
@@ -1476,39 +1477,54 @@ function renderRegionTabs () {
     return acc
   }, {})
   const tabs = [
-    { key: '__all', label: '全部', count: total, accent: 'bg-ink-700' },
+    { key: '__all', label: '全部', count: total },
     ...['UK', 'US', 'HongKong', 'Singapore'].map((key) => ({
       key,
       label: REGION_LABELS[key] || key,
-      count: counts[key] || 0,
-      accent: REGION_ACCENT[key]?.dot || 'bg-ink-700'
+      count: counts[key] || 0
     }))
   ]
   const onlySelected = state.filters.regions.size === 1
   wrap.innerHTML = tabs.map((tab) => {
     const active = tab.key === '__all' ? state.filters.regions.size === 0 : (onlySelected && state.filters.regions.has(tab.key))
     return `
-      <button type="button" data-region-tab="${escapeHtml(tab.key)}" class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition ${active ? 'border-ink-950 bg-ink-950 text-white shadow-card' : 'border-paper-200 bg-white text-ink-800 hover:bg-paper-100'}">
-        <span class="dot ${tab.accent}"></span>
+      <button type="button" data-region-tab="${escapeHtml(tab.key)}" class="h-[28px] px-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors ${active ? 'bg-ink-950 text-ivory' : 'bg-ivory text-ink-700 hover:bg-paper-100'}">
         <span>${escapeHtml(tab.label)}</span>
-        <span class="rounded-full ${active ? 'bg-white/15 text-white' : 'bg-paper-100 text-ink-600'} px-1.5 py-0.5 text-[10px] font-semibold">${tab.count}</span>
+        <span class="font-mono-num text-[10px] ${active ? 'text-ivory/75' : 'text-ink-500'}">${tab.count}</span>
       </button>
     `
   }).join('')
 }
 
 function renderTagFilters () {
+  const wrap = $('#filter-tags')
+  if (!wrap) return
   const tagCount = new Map()
   state.programs.forEach((program) => program.__tags.forEach((tag) => {
     tagCount.set(tag, (tagCount.get(tag) || 0) + 1)
   }))
   const sorted = Array.from(tagCount.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  $('#filter-tags').innerHTML = sorted.map(([tag, count]) => `
-    <button type="button" data-filter-tag="${escapeHtml(tag)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium shadow-soft transition ${state.filters.tags.has(tag) ? 'border-ink-950 bg-ink-950 text-white' : 'border-paper-200 bg-white text-ink-800 hover:bg-paper-100'}">
-      <span>${escapeHtml(tag)}</span>
-      <span class="rounded-full ${state.filters.tags.has(tag) ? 'bg-white/15 text-white' : 'bg-paper-100 text-ink-600'} px-1.5 py-0.5 text-[10px] font-semibold">${count}</span>
-    </button>
-  `).join('')
+  const limit = 10
+  const visible = state.tagsExpanded
+    ? sorted
+    : sorted.filter(([tag], index) => index < limit || state.filters.tags.has(tag))
+  const hiddenCount = sorted.length - visible.length
+
+  const tagsHtml = visible.map(([tag, count]) => {
+    const active = state.filters.tags.has(tag)
+    return `
+      <button type="button" data-filter-tag="${escapeHtml(tag)}" class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border px-2 py-0.5 text-[11px] font-medium transition-colors ${active ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100'}">
+        <span>${escapeHtml(tag)}</span>
+        <span class="font-mono-num text-[10px] ${active ? 'text-brand-700/75' : 'text-ink-500'}">${count}</span>
+      </button>
+    `
+  }).join('')
+
+  const toggleHtml = (hiddenCount > 0 || (state.tagsExpanded && sorted.length > limit))
+    ? `<button type="button" data-toggle-tags-expand class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-dashed border-paper-300 bg-transparent px-2 py-0.5 text-[11px] font-medium text-ink-600 hover:border-brand-500 hover:text-brand-700 transition-colors">${state.tagsExpanded ? '收起' : `+ 更多方向 (${hiddenCount})`}</button>`
+    : ''
+
+  wrap.innerHTML = tagsHtml + toggleHtml
   const countEl = $('#filter-tags-count')
   if (countEl) countEl.textContent = `共 ${sorted.length} 个标签`
 }
@@ -1523,7 +1539,7 @@ function renderHeroQuickTags () {
   const top = Array.from(tagCount.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6)
   wrap.innerHTML = top.map(([tag, count]) => {
     const active = state.filters.tags.has(tag)
-    return `<button type="button" class="chip chip-compact" aria-pressed="${active ? 'true' : 'false'}" data-filter-tag="${escapeHtml(tag)}">${escapeHtml(tag)} <span class="text-[10px] opacity-70">${count}</span></button>`
+    return `<button type="button" class="chip chip-compact" aria-pressed="${active ? 'true' : 'false'}" data-filter-tag="${escapeHtml(tag)}">${escapeHtml(tag)} <span class="font-mono-num text-[10px] opacity-70">${count}</span></button>`
   }).join('')
 }
 
@@ -1550,14 +1566,14 @@ function renderPppHighlight () {
     const cny = getTuitionCny(program)
     const rank = program?.qs?.rank
     return `
-      <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left rounded-xl border border-emerald-200 bg-white p-3 shadow-soft transition hover:-translate-y-0.5 hover:shadow-pop">
+      <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left rounded-[4px] border border-sage-100 bg-ivory p-3 transition-colors hover:border-sage-600/50">
         <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-bold text-white">${index + 1}</span>
+          <span class="inline-flex h-5 w-5 items-center justify-center rounded-[2px] bg-sage-600 font-mono-num text-[11px] font-semibold text-ivory">${index + 1}</span>
           ${makeQsBadge(program.qs)}
         </div>
-        <div class="mt-2 text-sm font-semibold text-ink-950 line-clamp-2">${escapeHtml(program.__name)}</div>
+        <div class="mt-2 text-xs font-semibold text-ink-950 line-clamp-2">${escapeHtml(program.__name)}</div>
         <div class="mt-1 text-[11px] text-ink-600 line-clamp-1">${escapeHtml(program.__uni)}</div>
-        <div class="mt-2 flex items-center justify-between text-[11px] text-emerald-800">
+        <div class="mt-2 flex items-center justify-between font-mono-num text-[11px] text-sage-700">
           <span>约 ${escapeHtml(formatCnyShort(cny))}</span>
           <span>QS #${escapeHtml(rank ?? '—')}</span>
         </div>
@@ -1579,14 +1595,14 @@ function renderPppPageFilters () {
   const regionOptions = Object.keys(REGION_LABELS)
   regionsWrap.innerHTML = regionOptions.map((region) => {
     const active = state.pppFilters.regions.has(region)
-    return `<button type="button" data-ppp-region="${escapeHtml(region)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium shadow-soft transition ${active ? 'border-ink-950 bg-ink-950 text-white' : 'border-paper-200 bg-white text-ink-800 hover:bg-paper-100'}">${escapeHtml(REGION_LABELS[region] || region)}</button>`
+    return `<button type="button" data-ppp-region="${escapeHtml(region)}" class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-2.5 py-1 text-xs font-medium transition-colors ${active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-800 hover:bg-paper-100'}">${escapeHtml(REGION_LABELS[region] || region)}</button>`
   }).join('')
 
   const tierOptions = ['S', 'A', 'B', 'C']
   tiersWrap.innerHTML = tierOptions.map((tier) => {
     const active = state.pppFilters.tiers.has(tier)
-    const style = PPP_TIER_STYLES[tier] || { label: `${tier} 档`, cls: 'border-paper-200 bg-white text-ink-800' }
-    return `<button type="button" data-ppp-tier="${escapeHtml(tier)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold shadow-soft transition ${active ? 'border-ink-950 bg-ink-950 text-white' : style.cls + ' hover:opacity-90'}">${escapeHtml(style.label)}</button>`
+    const style = PPP_TIER_STYLES[tier] || { label: `${tier} 档`, cls: 'border-paper-200 bg-ivory text-ink-800' }
+    return `<button type="button" data-ppp-tier="${escapeHtml(tier)}" class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-2.5 py-1 font-mono-num text-xs font-medium transition-colors ${active ? 'border-ink-950 bg-ink-950 text-ivory' : style.cls + ' hover:opacity-85'}">${escapeHtml(style.label)}</button>`
   }).join('')
 
   const pppPrograms = getPppEligiblePrograms()
@@ -1600,9 +1616,9 @@ function renderPppPageFilters () {
     const count = directionCount.get(option.value) || 0
     const active = state.pppFilters.directions.has(option.value)
     const disabled = count === 0
-    return `<button type="button" data-ppp-direction="${escapeHtml(option.value)}" ${disabled ? 'disabled' : ''} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium shadow-soft transition ${disabled ? 'cursor-not-allowed border-paper-200 bg-paper-50 text-ink-400' : active ? 'border-ink-950 bg-ink-950 text-white' : 'border-paper-200 bg-white text-ink-800 hover:bg-paper-100'}">
+    return `<button type="button" data-ppp-direction="${escapeHtml(option.value)}" ${disabled ? 'disabled' : ''} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-2.5 py-1 text-xs font-medium transition-colors ${disabled ? 'cursor-not-allowed border-paper-200 bg-paper-50 text-ink-400' : active ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-paper-200 bg-ivory text-ink-800 hover:bg-paper-100'}">
       <span>${escapeHtml(option.label)}</span>
-      <span class="rounded-full ${active ? 'bg-white/15 text-white' : 'bg-paper-100 text-ink-600'} px-1.5 py-0.5 text-[10px] font-semibold">${count}</span>
+      <span class="font-mono-num text-[10px] opacity-70">${count}</span>
     </button>`
   }).join('')
 
@@ -1633,40 +1649,39 @@ function renderPppPageList () {
   if (countEl) countEl.textContent = String(ranked.length)
 
   if (!ranked.length) {
-    slot.innerHTML = '<div class="rounded-2xl border border-dashed border-paper-200 bg-paper-50 p-6 text-sm text-ink-600">当前筛选条件下没有可计算 PPP 的项目。你可以点击「重置」，或调整地区 / 专业方向 / PPP 档位。</div>'
+    slot.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-ivory p-6 text-xs text-ink-600">当前筛选条件下没有可计算 PPP 的项目。你可以点击「重置」，或调整地区 / 专业方向 / PPP 档位。</div>'
     return
   }
 
   slot.innerHTML = `
-    <div class="rounded-2xl border border-paper-200 bg-white shadow-soft overflow-hidden">
+    <div class="rounded-[4px] border border-paper-200 bg-ivory overflow-hidden">
       <div class="overflow-x-auto nice-scrollbar smooth-x-scroll">
-        <table class="min-w-[980px] w-full border-separate border-spacing-0">
-          <thead class="border-b border-paper-200 bg-paper-50">
-            <tr class="text-left text-xs font-semibold text-ink-700">
-              <th class="px-4 py-3 whitespace-nowrap">#</th>
-              <th class="px-4 py-3 whitespace-nowrap">项目</th>
-              <th class="px-4 py-3 whitespace-nowrap">地区</th>
-              <th class="px-4 py-3 whitespace-nowrap">PPP</th>
-              <th class="px-4 py-3 whitespace-nowrap">学费（约 RMB）</th>
-              <th class="px-4 py-3 whitespace-nowrap">QS</th>
+        <table class="min-w-[960px] w-full border-separate border-spacing-0">
+          <thead class="border-b border-paper-200 bg-paper-100">
+            <tr class="text-left text-[11px] font-semibold text-ink-700">
+              <th class="px-3.5 py-2.5 whitespace-nowrap">#</th>
+              <th class="px-3.5 py-2.5 whitespace-nowrap">项目</th>
+              <th class="px-3.5 py-2.5 whitespace-nowrap">地区</th>
+              <th class="px-3.5 py-2.5 whitespace-nowrap">PPP</th>
+              <th class="px-3.5 py-2.5 text-right whitespace-nowrap">学费（约 RMB）</th>
+              <th class="px-3.5 py-2.5 whitespace-nowrap">QS</th>
             </tr>
           </thead>
           <tbody>
             ${ranked.map((program) => {
               const cny = getTuitionCny(program)
-              const qs = program?.qs?.rank
               return `
-                <tr class="table-row cursor-pointer border-t border-paper-200 align-top hover:bg-paper-50" data-open-program="${escapeHtml(program.id)}">
-                  <td class="px-4 py-3 text-sm font-semibold text-ink-900 whitespace-nowrap">#${escapeHtml(program.__ppp.position)}</td>
-                  <td class="px-4 py-3">
-                    <div class="text-sm font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-                    <div class="mt-1 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
-                    <div class="mt-2 flex flex-wrap gap-2">${renderPppBadge(program)}${program.__tags.slice(0, 3).map((tag) => makePill(tag)).join('')}</div>
+                <tr class="table-row cursor-pointer border-t border-paper-200/80 align-top transition-colors" data-open-program="${escapeHtml(program.id)}">
+                  <td class="px-3.5 py-2.5 font-mono-num text-xs font-semibold text-ink-900 whitespace-nowrap">#${escapeHtml(program.__ppp.position)}</td>
+                  <td class="px-3.5 py-2.5">
+                    <div class="text-[13px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
+                    <div class="mt-0.5 text-[11.5px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
+                    <div class="mt-1.5 flex flex-wrap gap-1">${renderPppBadge(program, true)}${program.__tags.slice(0, 3).map((tag) => makePill(tag)).join('')}</div>
                   </td>
-                  <td class="px-4 py-3 text-sm text-ink-700 whitespace-nowrap">${escapeHtml(program.__regionLabel)}</td>
-                  <td class="px-4 py-3 whitespace-nowrap">${renderPppBadge(program, true)}</td>
-                  <td class="px-4 py-3 text-sm font-medium text-ink-900 whitespace-nowrap">${escapeHtml(formatCnyShort(cny))}</td>
-                  <td class="px-4 py-3 whitespace-nowrap">${makeQsBadge(program.qs)}</td>
+                  <td class="px-3.5 py-2.5 text-xs text-ink-700 whitespace-nowrap">${escapeHtml(program.__regionLabel)}</td>
+                  <td class="px-3.5 py-2.5 whitespace-nowrap">${renderPppBadge(program, true)}</td>
+                  <td class="px-3.5 py-2.5 text-right font-mono-num text-[13px] font-semibold text-ink-950 whitespace-nowrap">${escapeHtml(formatCnyShort(cny))}</td>
+                  <td class="px-3.5 py-2.5 whitespace-nowrap">${makeQsBadge(program.qs)}</td>
                 </tr>
               `
             }).join('')}
@@ -1731,17 +1746,18 @@ function renderHeroStats () {
 
 function renderFavoritesPreview () {
   const wrap = $('#favorites-preview')
+  if (!wrap) return
   if (!state.favorites.length) {
-    wrap.innerHTML = '<div class="rounded-xl border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-xs text-ink-600">还没有收藏项目。可在表格、卡片或详情页中点击“收藏”。</div>'
+    wrap.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-xs text-ink-600">还没有收藏项目。</div>'
     return
   }
   wrap.innerHTML = state.favorites.slice(0, 6).map((id) => {
     const program = getProgramById(id)
     if (!program) return ''
     return `
-      <div class="rounded-xl border border-paper-200 bg-paper-50 px-3 py-3">
-        <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-sm font-medium text-ink-900 hover:text-brand-600">${escapeHtml(program.__name)}</button>
-        <div class="mt-1 text-xs text-ink-600">${escapeHtml(program.__uni)}</div>
+      <div class="rounded-[4px] border border-paper-200 bg-paper-50 px-3 py-2.5">
+        <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-xs font-medium text-ink-950 hover:text-brand-600">${escapeHtml(program.__name)}</button>
+        <div class="mt-0.5 text-[11px] text-ink-600">${escapeHtml(program.__uni)}</div>
       </div>
     `
   }).join('')
@@ -1749,20 +1765,21 @@ function renderFavoritesPreview () {
 
 function renderComparePreview () {
   const wrap = $('#compare-preview')
+  if (!wrap) return
   if (!state.compareIds.length) {
-    wrap.innerHTML = '<div class="rounded-xl border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-xs text-ink-600">对比队列为空。加入 2-4 个项目后可以在同屏表格中查看差异。</div>'
+    wrap.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-xs text-ink-600">对比队列为空。</div>'
     return
   }
   wrap.innerHTML = state.compareIds.map((id, index) => {
     const program = getProgramById(id)
     if (!program) return ''
     return `
-      <div class="flex items-start justify-between gap-3 rounded-xl border border-paper-200 bg-paper-50 px-3 py-3">
+      <div class="flex items-start justify-between gap-3 rounded-[4px] border border-paper-200 bg-paper-50 px-3 py-2.5">
         <div class="min-w-0">
-          <div class="text-xs text-ink-600">对比位 ${index + 1}</div>
-          <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="mt-1 text-left text-sm font-medium text-ink-900 hover:text-brand-600">${escapeHtml(program.__name)}</button>
+          <div class="font-mono-num text-[11px] text-ink-500">#${index + 1}</div>
+          <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="mt-0.5 text-left text-xs font-medium text-ink-950 hover:text-brand-600">${escapeHtml(program.__name)}</button>
         </div>
-        <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-2.5 py-1 text-[11px] font-medium text-ink-700 hover:bg-paper-100">移除</button>
+        <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2 py-0.5 text-[11px]">移除</button>
       </div>
     `
   }).join('')
@@ -1770,24 +1787,25 @@ function renderComparePreview () {
 
 function renderFavoriteModalBody () {
   const container = $('#favorites-modal-body')
+  if (!container) return
   if (!state.favorites.length) {
-    container.innerHTML = '<div class="rounded-2xl border border-dashed border-paper-200 bg-paper-50 p-6 text-sm text-ink-600">当前还没有收藏项目。</div>'
+    container.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-ivory p-6 text-xs text-ink-600">当前还没有收藏项目。</div>'
     return
   }
-  container.innerHTML = `<div class="space-y-3">${state.favorites.map((id) => {
+  container.innerHTML = `<div class="space-y-2.5">${state.favorites.map((id) => {
     const program = getProgramById(id)
     if (!program) return ''
     return `
-      <div class="rounded-2xl border border-paper-200 bg-paper-50 p-4">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div class="rounded-[4px] border border-paper-200 bg-ivory p-3.5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
             <div class="text-sm font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-            <div class="mt-1 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
+            <div class="mt-0.5 text-xs text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-paper-100">查看详情</button>
-            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-paper-100">${escapeHtml(isCompared(program.id) ? '移出对比' : '加入对比')}</button>
-            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-paper-100">取消收藏</button>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-xs">查看详情</button>
+            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-xs">${escapeHtml(isCompared(program.id) ? '移出对比' : '加入对比')}</button>
+            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-xs text-brand-700">取消收藏</button>
           </div>
         </div>
       </div>
@@ -1799,7 +1817,7 @@ function renderCompareModalBody () {
   const container = $('#compare-modal-body')
   const programs = state.compareIds.map((id) => getProgramById(id)).filter(Boolean)
   if (!programs.length) {
-    container.innerHTML = '<div class="rounded-2xl border border-dashed border-paper-200 bg-paper-50 p-6 text-sm text-ink-600">当前对比队列为空。你可以从表格、卡片或详情页中加入项目。</div>'
+    container.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 p-6 text-xs text-ink-600">当前对比队列为空。你可以从表格、卡片或详情页中加入项目。</div>'
     return
   }
 
@@ -1822,38 +1840,37 @@ function renderCompareModalBody () {
   ]
 
   container.innerHTML = `
-    <div class="rounded-xl border border-brand-100 bg-brand-50 p-3 text-sm text-ink-800">说明：对比表支持横向滚动与 sticky 首列；数据仅保存在当前浏览器。</div>
-    <div class="scroll-shell mt-4 rounded-2xl border border-paper-200 bg-paper-50" data-scroll-shell>
-      <div class="scroll-shell__notice"><span>左右滑动即可同屏查看最多 4 个项目的关键字段。</span></div>
+    <div class="rounded-[4px] border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-xs text-ink-800">说明：对比表支持横向滚动与 sticky 首列；数据仅保存在当前浏览器。</div>
+    <div class="scroll-shell mt-3 rounded-[4px] border border-paper-200 bg-ivory overflow-hidden" data-scroll-shell>
       <div class="scroll-shell__fade scroll-shell__fade--left"></div>
       <div class="scroll-shell__fade scroll-shell__fade--right"></div>
-      <div class="overflow-x-auto nice-scrollbar smooth-x-scroll pb-3" data-scroll-area>
-        <table class="min-w-[900px] w-full border-separate border-spacing-0 text-sm">
-          <thead>
+      <div class="overflow-x-auto nice-scrollbar smooth-x-scroll" data-scroll-area>
+        <table class="min-w-[880px] w-full border-separate border-spacing-0 text-xs">
+          <thead class="bg-paper-100 border-b border-paper-200">
             <tr>
-              <th class="sticky-key-col sticky-key-col--head px-4 py-3 text-left text-xs font-semibold text-ink-700">字段</th>
+              <th class="sticky-key-col sticky-key-col--head px-3.5 py-2.5 text-left text-[11px] font-semibold text-ink-700">字段</th>
               ${programs.map((program) => `
-                <th class="px-4 py-3 text-left align-top text-xs font-semibold text-ink-700 min-w-[240px]">
-                  <div class="text-sm font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-                  <div class="mt-1 text-xs font-normal text-ink-600">${escapeHtml(program.__uni)}</div>
-                  <div class="mt-2 flex flex-wrap gap-2">
-                    <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-2.5 py-1 text-[11px] font-medium text-ink-700 hover:bg-paper-100">详情</button>
-                    <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="rounded-lg border border-paper-200 bg-white px-2.5 py-1 text-[11px] font-medium text-ink-700 hover:bg-paper-100">移除</button>
+                <th class="px-3.5 py-2.5 text-left align-top text-xs font-semibold text-ink-700 min-w-[230px]">
+                  <div class="text-[13px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
+                  <div class="mt-0.5 text-[11px] font-normal text-ink-600">${escapeHtml(program.__uni)}</div>
+                  <div class="mt-2 flex flex-wrap gap-1.5">
+                    <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-2 py-0.5 text-[11px]">详情</button>
+                    <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2 py-0.5 text-[11px] text-brand-700">移除</button>
                   </div>
                 </th>
               `).join('')}
             </tr>
           </thead>
-          <tbody class="bg-white">
+          <tbody class="bg-ivory">
             ${rows.map(([label, render]) => `
               <tr class="border-t border-paper-200 align-top">
-                <td class="sticky-key-col px-4 py-3 font-medium text-ink-950 whitespace-nowrap">${escapeHtml(label)}</td>
+                <td class="sticky-key-col px-3.5 py-2.5 font-medium text-ink-950 whitespace-nowrap">${escapeHtml(label)}</td>
                 ${programs.map((program) => {
                   const content = render(program)
                   if (label === '官网' && program?.website?.program_url) {
-                    return `<td class="px-4 py-3 text-ink-700"><a class="break-all text-brand-600 hover:underline" href="${escapeHtml(program.website.program_url)}" target="_blank" rel="noreferrer">打开官网</a></td>`
+                    return `<td class="px-3.5 py-2.5 text-ink-700"><a class="break-all text-brand-600 hover:underline" href="${escapeHtml(program.website.program_url)}" target="_blank" rel="noreferrer">打开官网</a></td>`
                   }
-                  return `<td class="px-4 py-3 text-ink-700 whitespace-pre-wrap">${escapeHtml(content)}</td>`
+                  return `<td class="px-3.5 py-2.5 text-ink-700 whitespace-pre-wrap">${escapeHtml(content)}</td>`
                 }).join('')}
               </tr>
             `).join('')}
@@ -1867,12 +1884,12 @@ function renderCompareModalBody () {
 function buildFieldRow (label, value, url) {
   const val = value === null || value === undefined || value === '' ? '数据缺失' : value
   return `
-    <div class="rounded-xl border border-paper-200 bg-paper-50 px-3 py-3">
+    <div class="rounded-[4px] border border-paper-200 bg-ivory px-3 py-2.5">
       <div class="flex items-start justify-between gap-3">
         <div class="text-xs font-semibold text-ink-700">${escapeHtml(label)}</div>
-        ${url ? `<a class="text-xs text-brand-600 hover:underline" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">来源</a>` : '<span class="text-xs text-ink-600">来源：数据缺失</span>'}
+        ${url ? `<a class="text-xs text-brand-600 hover:underline" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">来源</a>` : '<span class="text-[11px] text-ink-500">来源缺失</span>'}
       </div>
-      <div class="mt-2 text-sm text-ink-950 whitespace-pre-wrap">${escapeHtml(String(val))}</div>
+      <div class="mt-1.5 text-[13px] text-ink-950 whitespace-pre-wrap">${escapeHtml(String(val))}</div>
     </div>
   `
 }
@@ -1888,28 +1905,28 @@ function openModal (program) {
 
   const sections = []
   sections.push(`
-    <section class="rounded-2xl border border-paper-200 bg-white p-4 shadow-soft">
-      <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <div class="rounded-xl border border-paper-200 bg-paper-50 p-3"> <div class="text-xs text-ink-600">QS</div><div class="mt-2">${makeQsBadge(program.qs)}</div> </div>
-        <div class="rounded-xl border border-paper-200 bg-paper-50 p-3"> <div class="text-xs text-ink-600">学费</div><div class="mt-2">${renderTuitionDisplay(program.tuition, { context: 'detail' })}</div> </div>
-        <div class="rounded-xl border border-paper-200 bg-paper-50 p-3"> <div class="text-xs text-ink-600">学制</div><div class="mt-2 text-sm font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div> </div>
-        <div class="rounded-xl border border-paper-200 bg-paper-50 p-3"> <div class="text-xs text-ink-600">地区 / 城市</div><div class="mt-2 text-sm font-semibold text-ink-950">${escapeHtml(`${program.__regionLabel} · ${program.city || '城市未知'}`)}</div> </div>
+    <section class="rounded-[4px] border border-paper-200 bg-ivory p-4">
+      <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[11px] text-ink-600">QS</div><div class="mt-1.5">${makeQsBadge(program.qs)}</div></div>
+        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-2">${renderTuitionDisplay(program.tuition, { context: 'detail' })}</div>
+        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[11px] text-ink-600">学制</div><div class="mt-1.5 font-mono-num text-sm font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div></div>
+        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[11px] text-ink-600">地区 / 城市</div><div class="mt-1.5 text-sm font-semibold text-ink-950">${escapeHtml(`${program.__regionLabel} · ${program.city || '城市未知'}`)}</div></div>
       </div>
-      <div class="mt-4 rounded-xl border border-paper-200 bg-paper-50 p-3">
+      <div class="mt-3 rounded-[4px] border border-paper-200 bg-paper-50 p-3">
         <div class="text-xs font-semibold text-ink-700">项目简介</div>
-        <div class="mt-2 text-sm text-ink-950 whitespace-pre-wrap">${escapeHtml(program.program?.summary_zh || '数据缺失')}</div>
+        <div class="mt-1.5 text-[13px] leading-relaxed text-ink-950 whitespace-pre-wrap">${escapeHtml(program.program?.summary_zh || '数据缺失')}</div>
       </div>
-      <div class="mt-4 flex flex-wrap gap-2">${makeSelectivityTierBadge(program)} ${renderPppBadge(program)} ${program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : ''} ${renderUserEvaluationBadge(program)}</div>
+      <div class="mt-3 flex flex-wrap gap-1.5">${makeSelectivityTierBadge(program)} ${renderPppBadge(program)} ${program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : ''} ${renderUserEvaluationBadge(program)}</div>
       ${renderUserEvaluationDetail(program)}
-      ${!state.hasEvaluated ? '<div class="mt-4 rounded-xl border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-xs text-ink-600">当前尚未运行背景评估。点击页面顶部“填写档案并评估”后，可查看该项目的个人匹配说明。</div>' : ''}
+      ${!state.hasEvaluated ? '<div class="mt-3 rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3 py-2.5 text-xs text-ink-600">当前尚未运行背景评估。点击顶部「去评估」完成档案后，可查看该项目的个人匹配说明。</div>' : ''}
     </section>
   `)
 
   sections.push(`
     <section>
-      <h4 class="text-sm font-semibold">申请要求</h4>
-      <p class="mt-1 text-xs text-ink-600">这里展示的是项目公开要求或官方说明，实际录取通常高于最低门槛。</p>
-      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <h4 class="text-sm font-semibold text-ink-950">申请要求</h4>
+      <p class="mt-0.5 text-xs text-ink-600">展示项目公开要求或官方说明，实际录取通常高于最低门槛。</p>
+      <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         ${buildFieldRow('语言要求', formatLanguageRequirement(program), Array.isArray(program?.language_requirement?.source_urls) ? program.language_requirement.source_urls[0] : null)}
         ${buildFieldRow('GPA / 学术门槛', formatGpaRequirement(program), program?.gpa?.source_url || null)}
         ${buildFieldRow('GRE / GMAT', formatGreGmat(program), program?.gre_gmat?.source_url || (Array.isArray(program?.gre_gmat?.source_urls) ? program.gre_gmat.source_urls[0] : null))}
@@ -1922,8 +1939,8 @@ function openModal (program) {
 
   sections.push(`
     <section>
-      <h4 class="text-sm font-semibold">就业与去向</h4>
-      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <h4 class="text-sm font-semibold text-ink-950">就业与去向</h4>
+      <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         ${buildFieldRow('就业方向', getEmploymentSummary(program), program?.employment_direction?.source_url || null)}
         ${buildFieldRow('项目官网', program?.website?.program_url || '数据缺失', program?.website?.program_url || null)}
       </div>
@@ -1952,12 +1969,16 @@ function openSimpleOverlay (id) {
 
 function apply () {
   const programs = getFilteredPrograms()
-  $('#stat-count').textContent = `${programs.length}/${state.programs.length}`
+  $('#stat-count').textContent = `显示 ${programs.length} / ${state.programs.length}`
   const browseSummary = $('#browse-stat-summary')
   if (browseSummary) browseSummary.textContent = String(state.programs.length)
   $('#favorites-count-badge').textContent = String(state.favorites.length)
   $('#compare-count-badge').textContent = `${state.compareIds.length}/4`
-  $('#toggle-favorite-filter').textContent = `仅看收藏：${state.filters.onlyFavorites ? '开' : '关'}`
+  const favFilterBtn = $('#toggle-favorite-filter')
+  if (favFilterBtn) {
+    favFilterBtn.textContent = `仅看收藏：${state.filters.onlyFavorites ? '开' : '关'}`
+    favFilterBtn.setAttribute('aria-pressed', state.filters.onlyFavorites ? 'true' : 'false')
+  }
   $('#sort-key').value = state.filters.sortKey
   $('#sort-dir').value = state.filters.sortDir
 
@@ -1973,8 +1994,8 @@ function apply () {
   const cardsView = $('#cards-view')
   cardsView.classList.toggle('hidden', isTable)
   cardsView.classList.toggle('grid', !isTable)
-  $('#view-mode-table').className = `rounded-md border px-2.5 py-1 text-[11px] font-medium ${isTable ? 'border-ink-950 bg-ink-950 text-white' : 'border-paper-200 bg-white text-ink-700'}`
-  $('#view-mode-cards').className = `rounded-md border px-2.5 py-1 text-[11px] font-medium ${!isTable ? 'border-ink-950 bg-ink-950 text-white' : 'border-paper-200 bg-white text-ink-700'}`
+  $('#view-mode-table').className = `h-[28px] px-2.5 text-[11px] font-medium transition-colors ${isTable ? 'bg-ink-950 text-ivory' : 'bg-ivory text-ink-600 hover:bg-paper-100'}`
+  $('#view-mode-cards').className = `h-[28px] px-2.5 text-[11px] font-medium transition-colors ${!isTable ? 'bg-ink-950 text-ivory' : 'bg-ivory text-ink-600 hover:bg-paper-100'}`
 
   if (state.currentView === 'browse') {
     renderFavoritesPreview()
@@ -2045,12 +2066,12 @@ async function main () {
   const loading = $('#loading')
 
   if (location.protocol === 'file:') {
-    loading.innerHTML = `<div class="rounded-2xl border border-amber-200 bg-amber-50 p-6 shadow-soft"><div class="text-sm font-semibold text-amber-900">请用本地服务器打开</div><p class="mt-2 text-sm text-ink-700">直接双击 HTML 无法加载项目数据。请在 study-program-finder 目录运行 <code class="rounded bg-white px-1.5 py-0.5 text-xs">python3 -m http.server 8000</code>，再访问 <code class="rounded bg-white px-1.5 py-0.5 text-xs">http://127.0.0.1:8000/</code></p></div>`
+    loading.innerHTML = `<div class="rounded-[4px] border border-[#DFCEAE] bg-[#F6EFE0] p-5"><div class="text-sm font-semibold text-[#7A561E]">请用本地服务器打开</div><p class="mt-2 text-xs text-ink-700">直接双击 HTML 无法加载项目数据。请在 study-program-finder 目录运行 <code class="rounded-[2px] bg-ivory px-1.5 py-0.5 font-mono-num text-xs">python3 -m http.server 8000</code>，再访问 <code class="rounded-[2px] bg-ivory px-1.5 py-0.5 font-mono-num text-xs">http://127.0.0.1:8000/</code></p></div>`
     return
   }
 
   try {
-    const res = await fetch('./data/programs.json')
+    const res = await fetch('./data/programs.json', { cache: 'no-store' })
     const raw = await res.text()
     if (!res.ok) {
       let message = `无法加载项目数据（HTTP ${res.status}）。`
@@ -2073,9 +2094,9 @@ async function main () {
     state.programs = (payload.programs || []).map(normalizeProgram)
   } catch (error) {
     const hint = error?.message?.includes('Netlify')
-      ? '<p class="mt-3 text-sm text-ink-600">本地预览：<code class="rounded bg-paper-100 px-1.5 py-0.5 text-xs">cd study-program-finder && python3 -m http.server 8000</code>，再打开 <code class="rounded bg-paper-100 px-1.5 py-0.5 text-xs">http://127.0.0.1:8000/</code></p>'
-      : '<p class="mt-3 text-sm text-ink-600">请确认未用 file:// 直接打开；在项目目录启动本地 HTTP 服务后再访问。</p>'
-    loading.innerHTML = `<div class="rounded-2xl border border-paper-200 bg-white p-6 shadow-soft"><div class="text-sm font-semibold">加载失败</div><p class="mt-2 text-sm text-ink-700">${escapeHtml(String(error?.message || error))}</p>${hint}</div>`
+      ? '<p class="mt-2.5 text-xs text-ink-600">本地预览：<code class="rounded-[2px] bg-paper-100 px-1.5 py-0.5 font-mono-num text-xs">cd study-program-finder && python3 -m http.server 8000</code>，再打开 <code class="rounded-[2px] bg-paper-100 px-1.5 py-0.5 font-mono-num text-xs">http://127.0.0.1:8000/</code></p>'
+      : '<p class="mt-2.5 text-xs text-ink-600">请确认未用 file:// 直接打开；在项目目录启动本地 HTTP 服务后再访问。</p>'
+    loading.innerHTML = `<div class="rounded-[4px] border border-paper-200 bg-ivory p-5"><div class="text-sm font-semibold text-ink-950">加载失败</div><p class="mt-2 text-xs text-ink-700">${escapeHtml(String(error?.message || error))}</p>${hint}</div>`
     return
   }
 
@@ -2207,6 +2228,13 @@ async function main () {
       else state.filters.tags.add(key)
       renderTagFilters()
       apply()
+      return
+    }
+
+    const expandTagsBtn = event.target.closest('[data-toggle-tags-expand]')
+    if (expandTagsBtn) {
+      state.tagsExpanded = !state.tagsExpanded
+      renderTagFilters()
       return
     }
 
