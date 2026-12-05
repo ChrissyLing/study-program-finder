@@ -20,7 +20,7 @@ VERIFIED = "2026-06-05"
 
 
 def merge_inferred_tags(program: dict) -> None:
-    """Apply existing inferred tag rules plus PublicPolicy / SocialScience / FinTech."""
+    """Apply existing inferred tag rules (genuine MKT keywords only, no generic 'market'/'市场') plus PublicPolicy / SocialScience / FinTech."""
     _base_merge_inferred_tags(program)
     explicit = list(program.get("program", {}).get("tags") or [])
     text = " ".join(

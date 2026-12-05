@@ -201,7 +201,7 @@ NEW_PROGRAMS = [
         "US", "United States", "Los Angeles",
         "University of Southern California (USC)", "南加州大学（USC）",
         "MA in Communication Management", "传播管理硕士（MA）",
-        ["Media", "MKT"],
+        ["Media", "Management"],
         "USC Annenberg 传播管理硕士，品牌传播、数字媒体与战略沟通。",
         116, "https://www.topuniversities.com/universities/university-southern-california",
         "USD", 65000,
@@ -477,7 +477,7 @@ def merge_inferred_tags(program: dict) -> None:
     rules = [
         ("BA", ["business analytics", "msba", "mban", "商业分析"]),
         ("Finance", ["finance", "mfin", "financial", "金融"]),
-        ("MKT", ["marketing", "mkt", "market", "市场"]),
+        ("MKT", ["marketing", "mkt", "市场营销", "数字营销", "品牌营销", "整合营销", "营销科学", "营销分析"]),
         ("Management", ["management", "strategy", "管理", "mba"]),
         ("Economics", ["economics", "econ", "经济"]),
         ("MIS", ["information systems", "mis", "mism", "信息系统"]),

@@ -13,7 +13,7 @@ const REGION_LABELS = {
 const DIRECTION_OPTIONS = [
   { value: 'BA', label: '商业分析', keywords: ['business analytics', 'msba', 'mban', '商业分析', 'analytics and business'] },
   { value: 'Finance', label: 'Finance', keywords: ['finance', 'mfin', 'financial', '金融', 'quantitative finance'] },
-  { value: 'MKT', label: 'MKT', keywords: ['marketing', 'mkt', 'market', '市场', 'brand management'] },
+  { value: 'MKT', label: 'MKT', keywords: ['marketing', 'mkt', '市场营销', '数字营销', '品牌营销', 'brand management'] },
   { value: 'Management', label: 'Management', keywords: ['management', 'strategy', 'management science', '管理', '战略', 'mba'] },
   { value: 'Economics', label: 'Economics', keywords: ['economics', 'econ', '经济'] },
   { value: 'MIS', label: 'MIS', keywords: ['mis', 'mism', 'information systems', 'business information systems', '资讯系统', '信息系统'] },
@@ -992,7 +992,7 @@ function getProgramFocus (program) {
   if (/\blaw\b|legal|llm|法学|法律|juris/.test(text)) return 'law'
   if (/education|teaching|tesol|tefl|教育|教育学|pedagogy/.test(text)) return 'education'
   if (/finance|financial|mfin|金融|economics|econ|经济|analytics|business analytics|msba|mis|mism|data science|big data|statistics|数据科学|大数据|statistical/.test(text)) return 'quant'
-  if (/marketing|mkt|市场/.test(text)) return 'marketing'
+  if (/marketing|\bmkt\b|市场营销|数字营销|品牌营销|整合营销|营销科学/.test(text)) return 'marketing'
   return 'general'
 }
 
