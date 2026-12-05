@@ -22,13 +22,13 @@
           },
           colors: {
             ink: {
-              950: '#29202D',
-              900: '#332937',
-              800: '#463B49',
-              700: '#5B505D',
-              600: '#716771',
-              500: '#958A85',
-              400: '#B0A69E'
+              950: '#1F1823',
+              900: '#29202D',
+              800: '#3D3441',
+              700: '#4E4452',
+              600: '#544B56',
+              500: '#7A7075',
+              400: '#9B918D'
             },
             paper: {
               50: '#F5F1E9',
@@ -53,9 +53,9 @@
             }
           },
           boxShadow: {
-            soft: '0 1px 2px rgba(41, 32, 45, 0.04)',
-            card: '0 1px 3px rgba(41, 32, 45, 0.06)',
-            pop: '0 16px 40px -12px rgba(41, 32, 45, 0.22)'
+            soft: '0 1px 2px rgba(31, 24, 35, 0.04)',
+            card: '0 1px 3px rgba(31, 24, 35, 0.06)',
+            pop: '0 16px 40px -12px rgba(31, 24, 35, 0.22)'
           }
         }
       }
@@ -69,9 +69,9 @@
       --bg-ivory: #FAF8F3;
       --bg-subtle: #EFEAE0;
       --bg-hover: #F2ECE1;
-      --ink-main: #29202D;
-      --ink-muted: #716771;
-      --ink-subtle: #958A85;
+      --ink-main: #1F1823;
+      --ink-muted: #544B56;
+      --ink-subtle: #7A7075;
       --accent: #B7432B;
       --accent-hover: #953520;
       --accent-soft: #F4E6E0;
@@ -88,6 +88,8 @@
       background: var(--bg-paper);
       color: var(--ink-main);
       font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Inter', 'Noto Sans SC', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-wrap: anywhere;
     }
@@ -117,7 +119,7 @@
 
     /* === Unified Single Sticky Header & Underline Navigation === */
     .app-header {
-      background: rgba(245, 241, 233, 0.94);
+      background: rgba(245, 241, 233, 0.95);
       backdrop-filter: saturate(130%) blur(8px);
       -webkit-backdrop-filter: saturate(130%) blur(8px);
       border-bottom: 1px solid var(--line);
@@ -127,7 +129,7 @@
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 24px;
+      font-size: 26px;
       line-height: 1;
       letter-spacing: -0.05em;
       color: var(--ink-main);
@@ -142,11 +144,11 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 52px;
+      gap: 6px;
+      height: 58px;
       padding: 0 4px;
       border-bottom: 2px solid transparent;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -164,9 +166,9 @@
     }
 
     /* === Scrollbars & Horizontal Scroll Fade === */
-    .nice-scrollbar::-webkit-scrollbar { height: 7px; width: 7px; }
-    .nice-scrollbar::-webkit-scrollbar-thumb { background: rgba(41, 32, 45, 0.18); border-radius: 2px; }
-    .nice-scrollbar::-webkit-scrollbar-track { background: rgba(41, 32, 45, 0.04); }
+    .nice-scrollbar::-webkit-scrollbar { height: 8px; width: 8px; }
+    .nice-scrollbar::-webkit-scrollbar-thumb { background: rgba(31, 24, 35, 0.2); border-radius: 2px; }
+    .nice-scrollbar::-webkit-scrollbar-track { background: rgba(31, 24, 35, 0.04); }
     .smooth-x-scroll { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 
     .scroll-shell { position: relative; }
@@ -185,7 +187,7 @@
       border-right: 1px solid var(--line-soft);
     }
     .scroll-shell[data-left-shadow="true"] .sticky-first-col {
-      box-shadow: 6px 0 14px -4px rgba(41, 32, 45, 0.08);
+      box-shadow: 6px 0 14px -4px rgba(31, 24, 35, 0.08);
     }
     .sticky-first-col--head {
       background: var(--bg-subtle);
@@ -202,7 +204,7 @@
       border-right: 1px solid var(--line-soft);
     }
     .scroll-shell[data-left-shadow="true"] .sticky-key-col {
-      box-shadow: 6px 0 14px -4px rgba(41, 32, 45, 0.08);
+      box-shadow: 6px 0 14px -4px rgba(31, 24, 35, 0.08);
     }
     .sticky-key-col--head {
       background: var(--bg-subtle);
@@ -214,10 +216,10 @@
 
     /* === Editorial Controls & Chips === */
     .chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 3px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 3px;
       border: 1px solid var(--line); background: var(--bg-ivory); color: var(--ink-main);
-      font-size: 12px; font-weight: 500; transition: all .15s ease;
+      font-size: 13px; font-weight: 500; transition: all .15s ease;
       white-space: nowrap;
     }
     .chip:hover { background: var(--bg-subtle); border-color: #C7BDB3; }
@@ -225,9 +227,9 @@
       background: var(--accent-soft); color: var(--accent-hover); border-color: var(--accent-border);
     }
     .chip-compact {
-      height: 30px;
-      padding: 0 10px;
-      font-size: 12px;
+      height: 34px;
+      padding: 0 12px;
+      font-size: 13px;
     }
 
     /* === Editorial Buttons & Inputs === */
@@ -267,11 +269,11 @@
     /* === Scroll to Top === */
     #scroll-top {
       position: fixed; right: 20px; bottom: 24px; z-index: 30;
-      width: 36px; height: 36px; border-radius: 3px;
+      width: 38px; height: 38px; border-radius: 3px;
       background: var(--ink-main); color: var(--bg-ivory);
       border: 1px solid var(--ink-main);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 20px -8px rgba(41, 32, 45, 0.35);
+      box-shadow: 0 8px 20px -8px rgba(31, 24, 35, 0.35);
       opacity: 0; transform: translateY(8px);
       transition: opacity .2s ease, transform .2s ease, background-color .15s ease;
       pointer-events: none;
@@ -304,15 +306,15 @@
   <div class="min-h-screen flex flex-col">
     <a id="top"></a>
 
-    <!-- ============ Single Compact Sticky Header (~53px) ============ -->
+    <!-- ============ Single Compact Sticky Header (58px) ============ -->
     <header class="app-header sticky top-0 z-40">
       <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 sm:px-6">
-        <div class="flex h-[52px] items-center justify-between gap-4">
+        <div class="flex h-[58px] items-center justify-between gap-4">
           <!-- Left: Editorial Monogram -->
-          <a href="#top" data-nav-view="browse" class="flex items-baseline gap-2 shrink-0 group">
+          <a href="#top" data-nav-view="browse" class="flex items-baseline gap-2.5 shrink-0 group">
             <span class="brand-mark">SF<em>.</em></span>
-            <span class="hidden sm:inline-block h-3 w-px bg-paper-300 self-center"></span>
-            <span class="text-[13px] font-semibold tracking-tight text-ink-950 group-hover:text-brand-600 transition-colors">选校索引</span>
+            <span class="hidden sm:inline-block h-3.5 w-px bg-paper-300 self-center"></span>
+            <span class="text-[14px] font-medium tracking-tight text-ink-950 group-hover:text-brand-600 transition-colors">选校索引</span>
           </a>
 
           <!-- Center: Underline Navigation Tabs -->
@@ -320,18 +322,18 @@
             <button type="button" data-nav-view="browse" class="nav-tab nav-tab--active" aria-current="page">浏览项目</button>
             <button type="button" data-nav-view="assessment" class="nav-tab">背景评估</button>
             <button type="button" data-nav-view="ppp" class="nav-tab">性价比</button>
-            <button type="button" data-nav-view="favorites" class="nav-tab">收藏 <span id="favorites-count-badge" class="font-mono-num text-[11px] text-ink-500">0</span></button>
-            <button type="button" data-nav-view="compare" class="nav-tab">对比 <span id="compare-count-badge" class="font-mono-num text-[11px] text-ink-500">0/4</span></button>
+            <button type="button" data-nav-view="favorites" class="nav-tab">收藏 <span id="favorites-count-badge" class="font-mono-num text-[12px] text-ink-500">0</span></button>
+            <button type="button" data-nav-view="compare" class="nav-tab">对比 <span id="compare-count-badge" class="font-mono-num text-[12px] text-ink-500">0/4</span></button>
           </nav>
 
           <!-- Right: Lightweight Status & Utility Links -->
-          <div class="flex items-center gap-3 shrink-0 text-[12px]">
-            <button id="header-assessment-status" type="button" data-nav-view="assessment" class="hidden md:inline-flex items-center gap-1 rounded-[3px] border border-brand-100 bg-brand-50 px-2.5 py-1 text-[11px] font-medium text-brand-700 hover:border-brand-500 transition-colors">
+          <div class="flex items-center gap-3 shrink-0 text-[13px]">
+            <button id="header-assessment-status" type="button" data-nav-view="assessment" class="hidden md:inline-flex items-center gap-1 rounded-[3px] border border-brand-100 bg-brand-50 px-3 py-1.5 text-[12px] font-medium text-brand-700 hover:border-brand-500 transition-colors">
               未评估 · 去评估 →
             </button>
-            <button id="btn-help" type="button" class="text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap">说明</button>
+            <button id="btn-help" type="button" class="text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap font-medium">说明</button>
             <span class="hidden lg:inline text-paper-300">/</span>
-            <button id="btn-open-sources" type="button" class="hidden lg:inline text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap">来源</button>
+            <button id="btn-open-sources" type="button" class="hidden lg:inline text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap font-medium">来源</button>
           </div>
         </div>
       </div>
@@ -339,36 +341,36 @@
 
     <!-- ============ Browse Masthead & Flat 2-Row Toolbar ============ -->
     <section id="view-browse-toolbar" class="border-b border-paper-200 bg-paper-50">
-      <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 sm:px-6 pt-2.5 pb-2">
+      <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 sm:px-6 pt-3 pb-2.5">
         <!-- 1-Line Editorial Masthead Strip -->
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-2 border-b border-paper-200/80">
-          <div class="flex flex-wrap items-baseline gap-2.5 min-w-0">
-            <h1 class="font-editorial italic text-[17px] leading-none text-ink-950 tracking-[-0.02em]">Graduate Programs Index</h1>
-            <span class="text-paper-300 text-xs">·</span>
-            <p class="text-[12px] text-ink-600">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 pb-2.5 border-b border-paper-200/90">
+          <div class="flex flex-wrap items-baseline gap-3 min-w-0">
+            <h1 class="font-editorial italic text-[24px] sm:text-[26px] leading-tight text-ink-950 tracking-[-0.02em]">Graduate Programs Index</h1>
+            <span class="text-paper-300 text-sm">·</span>
+            <p class="text-[14px] text-ink-600">
               UK · US · HK · SG · 共 <span id="browse-stat-summary" class="font-mono-num font-semibold text-ink-950">—</span><span id="hero-total" class="hidden">—</span> 个项目
             </p>
             <div id="evaluation-counts-inline" class="hidden sm:inline-flex flex-wrap items-center gap-1.5 ml-1"></div>
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <button type="button" data-nav-view="assessment" class="md:hidden text-[11px] font-medium text-brand-600 hover:underline">去评估 →</button>
-            <span class="font-mono-num text-[11px] uppercase tracking-[0.12em] text-ink-500">2027 FALL · 27届申请季</span>
+            <button type="button" data-nav-view="assessment" class="md:hidden text-[12px] font-medium text-brand-600 hover:underline">去评估 →</button>
+            <span class="font-mono-num text-[12px] uppercase tracking-[0.1em] text-ink-500">2027 FALL · 27届申请季</span>
           </div>
         </div>
 
         <!-- Row 1: Search + Region Segmented Bar + Deadline + FX + View + Sort + Reset -->
-        <div id="browse-controls-row" class="flex flex-wrap items-center gap-2 py-2 border-b border-paper-200/60">
-          <div id="browse-search-block" class="relative w-full sm:w-56 lg:w-64 shrink-0">
+        <div id="browse-controls-row" class="flex flex-wrap items-center gap-2.5 py-2.5 border-b border-paper-200/70">
+          <div id="browse-search-block" class="relative w-full sm:w-60 lg:w-72 shrink-0">
             <label class="sr-only" for="search">搜索项目</label>
-            <input id="search" type="search" placeholder="搜索项目 / 院校 / 城市…" class="ed-input h-[30px] w-full pl-2.5 pr-7 text-[12px] placeholder:text-ink-500" />
-            <div class="pointer-events-none absolute inset-y-0 right-2 flex items-center text-ink-500">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
+            <input id="search" type="search" placeholder="搜索项目 / 院校 / 城市…" class="ed-input h-[34px] w-full pl-3 pr-8 text-[13px] placeholder:text-ink-500" />
+            <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-ink-500">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4">
                 <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 4.091 12.119l4.52 4.52a.75.75 0 0 0 1.06-1.06l-4.52-4.52A6.75 6.75 0 0 0 10.5 3.75Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z" clip-rule="evenodd" />
               </svg>
             </div>
           </div>
 
-          <div id="region-tabs" class="inline-flex flex-wrap items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200"></div>
+          <div id="region-tabs" class="inline-flex h-[34px] flex-wrap items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200"></div>
 
           <button id="filter-deadline-soon" type="button" class="chip chip-compact" aria-pressed="false">
             <span>临近截止</span>
@@ -379,13 +381,13 @@
           <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
             <div id="fx-global-toggle"></div>
 
-            <div class="inline-flex items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200">
-              <button id="view-mode-table" type="button" class="h-[28px] px-2.5 text-[11px] font-medium bg-ink-950 text-ivory">表格</button>
-              <button id="view-mode-cards" type="button" class="h-[28px] px-2.5 text-[11px] font-medium bg-ivory text-ink-600 hover:bg-paper-100">卡片</button>
+            <div class="inline-flex h-[34px] items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200">
+              <button id="view-mode-table" type="button" class="h-full px-3 text-[13px] font-medium bg-ink-950 text-ivory">表格</button>
+              <button id="view-mode-cards" type="button" class="h-full px-3 text-[13px] font-medium bg-ivory text-ink-600 hover:bg-paper-100">卡片</button>
             </div>
 
-            <div class="inline-flex items-center gap-1">
-              <select id="sort-key" aria-label="排序字段" class="ed-select h-[30px] px-2 text-[12px]">
+            <div class="inline-flex items-center gap-1.5">
+              <select id="sort-key" aria-label="排序字段" class="ed-select h-[34px] px-2.5 text-[13px]">
                 <option value="qs">QS 排名</option>
                 <option value="usnews">US 排名</option>
                 <option value="ppp">性价比 PPP</option>
@@ -394,71 +396,71 @@
                 <option value="deadline">申请截止</option>
                 <option value="name">项目名</option>
               </select>
-              <select id="sort-dir" aria-label="排序方向" class="ed-select h-[30px] px-2 text-[12px]">
+              <select id="sort-dir" aria-label="排序方向" class="ed-select h-[34px] px-2.5 text-[13px]">
                 <option value="asc">升序</option>
                 <option value="desc">降序</option>
               </select>
             </div>
 
-            <button id="btn-reset" type="button" class="px-2 py-1 text-[12px] text-ink-600 hover:text-brand-600 transition-colors">重置</button>
+            <button id="btn-reset" type="button" class="h-[34px] px-2.5 text-[13px] font-medium text-ink-600 hover:text-brand-600 transition-colors">重置</button>
           </div>
         </div>
 
         <!-- Row 2: Flat Direction Tags + Live Result Count Summary -->
-        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pt-2">
-          <div class="flex flex-wrap items-center gap-1 min-w-0 flex-1">
-            <span class="text-[11px] text-ink-500 mr-1 shrink-0">方向</span>
-            <div id="filter-tags" class="flex flex-wrap items-center gap-1"></div>
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2.5">
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+            <span class="text-[13px] font-medium text-ink-600 mr-1 shrink-0">方向</span>
+            <div id="filter-tags" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span id="stat-count" class="font-mono-num text-[11px] text-ink-600">—</span>
+            <span id="stat-count" class="font-mono-num text-[13px] font-medium text-ink-600">—</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ Main Content ============ -->
-    <main class="flex-1 mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 py-3 sm:px-6">
-      <div id="app-message" class="mb-3 hidden rounded-[4px] border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-950"></div>
+    <main class="flex-1 mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 py-4 sm:px-6">
+      <div id="app-message" class="mb-3.5 hidden rounded-[4px] border border-brand-100 bg-brand-50 px-4 py-3 text-[14px] text-ink-950"></div>
 
-      <div id="loading" class="rounded-[4px] border border-paper-200 bg-ivory p-5">
+      <div id="loading" class="rounded-[4px] border border-paper-200 bg-ivory p-6">
         <div class="space-y-3">
           <div class="h-4 w-44 rounded-[2px] skeleton"></div>
-          <div class="h-10 w-full rounded-[2px] skeleton"></div>
-          <div class="h-10 w-full rounded-[2px] skeleton"></div>
-          <div class="h-10 w-3/4 rounded-[2px] skeleton"></div>
+          <div class="h-12 w-full rounded-[2px] skeleton"></div>
+          <div class="h-12 w-full rounded-[2px] skeleton"></div>
+          <div class="h-12 w-3/4 rounded-[2px] skeleton"></div>
         </div>
       </div>
 
-      <div id="app" class="hidden space-y-4">
+      <div id="app" class="hidden space-y-5">
         <!-- Assessment panel (moved into #assessment-page-slot by app.js) -->
         <details id="assessment-panel" class="overflow-hidden rounded-[4px] border border-paper-200 bg-ivory">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
             <div class="min-w-0">
-              <h2 class="text-sm font-semibold text-ink-950 sm:text-base">申请者档案与匹配评估</h2>
-              <p class="mt-0.5 text-xs text-ink-600">填一次档案，自动得到每个项目的 Reach / Match / Safety 分档，附理由说明。结果仅保存在本机。</p>
+              <h2 class="text-base font-semibold text-ink-950">申请者档案与匹配评估</h2>
+              <p class="mt-0.5 text-[13px] text-ink-600">填一次档案，自动得到每个项目的 Reach / Match / Safety 分档，附理由说明。结果仅保存在本机。</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="assessment-status" class="rounded-[3px] border border-paper-200 bg-paper-100 px-2.5 py-1 text-xs font-medium text-ink-700">尚未评估</span>
+              <span id="assessment-status" class="rounded-[3px] border border-paper-200 bg-paper-100 px-3 py-1 text-[12px] font-medium text-ink-700">尚未评估</span>
             </div>
           </summary>
 
           <div class="border-t border-paper-200 px-5 pb-5 pt-4">
-            <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+            <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_330px]">
               <form id="assessment-form" class="space-y-4">
                 <section class="rounded-[4px] border border-paper-200 bg-paper-50 p-4">
                   <div class="flex items-center justify-between gap-3">
                     <div>
-                      <h3 class="text-sm font-semibold text-ink-950">基础背景</h3>
-                      <p class="mt-0.5 text-xs text-ink-600">尽量按实际情况填写；本工具不连接后端，也不会输出录取概率。</p>
+                      <h3 class="text-[15px] font-semibold text-ink-950">基础背景</h3>
+                      <p class="mt-0.5 text-[13px] text-ink-600">尽量按实际情况填写；本工具不连接后端，也不会输出录取概率。</p>
                     </div>
-                    <span class="rounded-[3px] border border-paper-200 bg-ivory px-2.5 py-1 text-[11px] text-ink-600">本地浏览器保存</span>
+                    <span class="rounded-[3px] border border-paper-200 bg-ivory px-2.5 py-1 text-[12px] text-ink-600">本地浏览器保存</span>
                   </div>
 
                   <div class="mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">本科院校层级</span>
-                      <select id="assessment-school-tier" class="ed-select mt-1.5 w-full px-3 py-2 text-sm">
+                      <span class="text-[13px] font-semibold text-ink-700">本科院校层级</span>
+                      <select id="assessment-school-tier" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
                         <option value="C9">C9</option>
                         <option value="985">985</option>
                         <option value="211">211</option>
@@ -471,12 +473,12 @@
                       </select>
                     </label>
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">学校名称（选填）</span>
-                      <input id="assessment-school-name" type="text" placeholder="例如：复旦大学 / Nottingham / HKU" class="ed-input mt-1.5 w-full px-3 py-2 text-sm" />
+                      <span class="text-[13px] font-semibold text-ink-700">学校名称（选填）</span>
+                      <input id="assessment-school-name" type="text" placeholder="例如：复旦大学 / Nottingham / HKU" class="ed-input mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">本科专业背景</span>
-                      <select id="assessment-major" class="ed-select mt-1.5 w-full px-3 py-2 text-sm">
+                      <span class="text-[13px] font-semibold text-ink-700">本科专业背景</span>
+                      <select id="assessment-major" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
                         <option value="商科" selected>商科</option>
                         <option value="经济学">经济学</option>
                         <option value="数学统计">数学 / 统计</option>
@@ -490,47 +492,47 @@
                 </section>
 
                 <section class="rounded-[4px] border border-paper-200 bg-paper-50 p-4">
-                  <h3 class="text-sm font-semibold text-ink-950">学术与标化</h3>
-                  <div class="mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-[180px_minmax(0,1fr)] xl:grid-cols-[180px_minmax(0,1fr)_220px]">
+                  <h3 class="text-[15px] font-semibold text-ink-950">学术与标化</h3>
+                  <div class="mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-[190px_minmax(0,1fr)] xl:grid-cols-[190px_minmax(0,1fr)_220px]">
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">GPA 制式</span>
-                      <select id="assessment-gpa-mode" class="ed-select mt-1.5 w-full px-3 py-2 text-sm">
+                      <span class="text-[13px] font-semibold text-ink-700">GPA 制式</span>
+                      <select id="assessment-gpa-mode" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
                         <option value="4.0" selected>4.0 制</option>
                         <option value="100">百分制</option>
                         <option value="uk">英制等级</option>
                       </select>
                     </label>
                     <label id="assessment-gpa-value-wrap" class="block">
-                      <span class="text-xs font-semibold text-ink-700">GPA</span>
-                      <input id="assessment-gpa-value" type="number" step="0.01" min="0" placeholder="例如 3.7 / 88" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-sm" />
+                      <span class="text-[13px] font-semibold text-ink-700">GPA</span>
+                      <input id="assessment-gpa-value" type="number" step="0.01" min="0" placeholder="例如 3.7 / 88" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label id="assessment-gpa-uk-wrap" class="hidden block">
-                      <span class="text-xs font-semibold text-ink-700">英制等级</span>
-                      <select id="assessment-gpa-uk-class" class="ed-select mt-1.5 w-full px-3 py-2 text-sm">
+                      <span class="text-[13px] font-semibold text-ink-700">英制等级</span>
+                      <select id="assessment-gpa-uk-class" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
                         <option value="First Class">First Class</option>
                         <option value="2:1" selected>2:1</option>
                         <option value="2:2">2:2</option>
                       </select>
                     </label>
                   </div>
-                  <p id="assessment-gpa-helper" class="mt-2 text-xs text-ink-600">当前按 4.0 制输入；硬门槛只在项目给出可量化 GPA 时做精确比较。</p>
+                  <p id="assessment-gpa-helper" class="mt-2 text-[13px] text-ink-600">当前按 4.0 制输入；硬门槛只在项目给出可量化 GPA 时做精确比较。</p>
 
                   <div class="mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-4">
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">雅思总分</span>
-                      <input id="assessment-ielts" type="number" min="0" max="9" step="0.5" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-sm" />
+                      <span class="text-[13px] font-semibold text-ink-700">雅思总分</span>
+                      <input id="assessment-ielts" type="number" min="0" max="9" step="0.5" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">托福总分</span>
-                      <input id="assessment-toefl" type="number" min="0" max="120" step="1" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-sm" />
+                      <span class="text-[13px] font-semibold text-ink-700">托福总分</span>
+                      <input id="assessment-toefl" type="number" min="0" max="120" step="1" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">GRE（选填）</span>
-                      <input id="assessment-gre" type="number" min="260" max="340" step="1" placeholder="260-340" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-sm" />
+                      <span class="text-[13px] font-semibold text-ink-700">GRE（选填）</span>
+                      <input id="assessment-gre" type="number" min="260" max="340" step="1" placeholder="260-340" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-xs font-semibold text-ink-700">GMAT（选填）</span>
-                      <input id="assessment-gmat" type="number" min="200" max="800" step="1" placeholder="200-800" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-sm" />
+                      <span class="text-[13px] font-semibold text-ink-700">GMAT（选填）</span>
+                      <input id="assessment-gmat" type="number" min="200" max="800" step="1" placeholder="200-800" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                   </div>
                 </section>
@@ -539,57 +541,57 @@
                   <div class="grid grid-cols-1 gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
                     <div>
                       <label class="block">
-                        <span class="text-xs font-semibold text-ink-700">软背景强弱</span>
-                        <select id="assessment-soft-level" class="ed-select mt-1.5 w-full px-3 py-2 text-sm">
+                        <span class="text-[13px] font-semibold text-ink-700">软背景强弱</span>
+                        <select id="assessment-soft-level" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
                           <option value="basic">基础</option>
                           <option value="balanced" selected>均衡</option>
                           <option value="strong">突出</option>
                         </select>
                       </label>
-                      <p id="assessment-soft-helper" class="mt-2 text-xs text-ink-600">基础：经历较少；均衡：有一定相关经历；突出：有多段强相关经历或更强科研 / 头部平台经历。</p>
+                      <p id="assessment-soft-helper" class="mt-2 text-[13px] text-ink-600">基础：经历较少；均衡：有一定相关经历；突出：有多段强相关经历或更强科研 / 头部平台经历。</p>
                     </div>
                     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                       <div>
-                        <span class="text-xs font-semibold text-ink-700">目标方向（可多选）</span>
-                        <div id="assessment-target-directions" class="mt-2 flex flex-wrap gap-1.5"></div>
+                        <span class="text-[13px] font-semibold text-ink-700">目标方向（可多选）</span>
+                        <div id="assessment-target-directions" class="mt-2 flex flex-wrap gap-2"></div>
                       </div>
                       <div>
-                        <span class="text-xs font-semibold text-ink-700">目标地区（可多选）</span>
-                        <div id="assessment-target-regions" class="mt-2 flex flex-wrap gap-1.5"></div>
+                        <span class="text-[13px] font-semibold text-ink-700">目标地区（可多选）</span>
+                        <div id="assessment-target-regions" class="mt-2 flex flex-wrap gap-2"></div>
                       </div>
                     </div>
                   </div>
                 </section>
 
                 <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-                  <button id="assessment-run" type="button" class="ed-btn ed-btn-primary px-4 py-2.5 text-sm">保存并评估</button>
-                  <button id="profile-save" type="button" class="ed-btn px-4 py-2.5 text-sm">仅保存档案</button>
-                  <button id="profile-clear" type="button" class="ed-btn px-4 py-2.5 text-sm text-ink-700">清空档案</button>
-                  <p class="text-xs text-ink-500 sm:ml-auto">档案与评估结果仅保存在本机。</p>
+                  <button id="assessment-run" type="button" class="ed-btn ed-btn-primary px-5 py-2.5 text-[14px]">保存并评估</button>
+                  <button id="profile-save" type="button" class="ed-btn px-4 py-2.5 text-[14px]">仅保存档案</button>
+                  <button id="profile-clear" type="button" class="ed-btn px-4 py-2.5 text-[14px] text-ink-700">清空档案</button>
+                  <p class="text-[13px] text-ink-500 sm:ml-auto">档案与评估结果仅保存在本机。</p>
                 </div>
               </form>
 
               <aside class="space-y-3">
                 <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-4">
                   <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-sm font-semibold text-ink-950">评估状态</h3>
-                    <span class="rounded-[2px] border border-paper-200 bg-ivory px-2 py-0.5 font-mono-num text-[10px] text-ink-600">localStorage</span>
+                    <h3 class="text-[14px] font-semibold text-ink-950">评估状态</h3>
+                    <span class="rounded-[2px] border border-paper-200 bg-ivory px-2 py-0.5 font-mono-num text-[12px] text-ink-600">localStorage</span>
                   </div>
-                  <div id="assessment-summary" class="mt-3 rounded-[3px] border border-paper-200 bg-ivory p-3 text-xs text-ink-700">尚未评估。已保存的档案会自动载入，但不会自动计算结果。</div>
-                  <p id="profile-storage-status" class="mt-2.5 text-[11px] text-ink-600">未检测到已保存档案</p>
+                  <div id="assessment-summary" class="mt-3 rounded-[3px] border border-paper-200 bg-ivory p-3 text-[13px] text-ink-700">尚未评估。已保存的档案会自动载入，但不会自动计算结果。</div>
+                  <p id="profile-storage-status" class="mt-2.5 text-[12px] text-ink-600">未检测到已保存档案</p>
                 </div>
 
-                <div class="rounded-[4px] border border-brand-100 bg-brand-50 p-4 text-xs text-ink-800">
+                <div class="rounded-[4px] border border-brand-100 bg-brand-50 p-4 text-[13px] text-ink-800">
                   <p class="font-semibold text-brand-700">关于分档</p>
                   <p class="mt-1.5 leading-relaxed">Reach / Match / Safety 只用于辅助排序与理解门槛，不代表真实录取概率。语言、GPA、截止、学费等仍以官网为准。</p>
                 </div>
 
-                <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-4 text-xs text-ink-700">
+                <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-4 text-[13px] text-ink-700">
                   <p class="font-semibold text-ink-950">档案自动载入</p>
                   <p class="mt-1.5 leading-relaxed">下次打开页面会自动回填你这里填的内容，但匹配结果不会自动恢复，需要手动点击“保存并评估”。</p>
                 </div>
 
-                <div id="evaluation-banner" class="rounded-[4px] border border-paper-200 bg-ivory p-3.5 text-xs text-ink-700">尚未评估。</div>
+                <div id="evaluation-banner" class="rounded-[4px] border border-paper-200 bg-ivory p-3.5 text-[13px] text-ink-700">尚未评估。</div>
               </aside>
             </div>
           </div>
@@ -599,47 +601,47 @@
         <section id="ppp-highlight" class="hidden rounded-[4px] border border-sage-100 bg-sage-50/70 p-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-semibold text-sage-700">性价比 TOP 5</h3>
-              <p class="mt-0.5 text-xs text-ink-700">学费换算到人民币后 ÷ QS 声望分；数值越低代表“每单位声望”花费越少。</p>
+              <h3 class="text-[15px] font-semibold text-sage-700">性价比 TOP 5</h3>
+              <p class="mt-0.5 text-[13px] text-ink-700">学费换算到人民币后 ÷ QS 声望分；数值越低代表“每单位声望”花费越少。</p>
             </div>
-            <button id="ppp-sort-shortcut" type="button" class="ed-btn px-3 py-1.5 text-xs border-sage-600/30 text-sage-700">按性价比排序</button>
+            <button id="ppp-sort-shortcut" type="button" class="ed-btn px-3 py-1.5 text-[13px] border-sage-600/30 text-sage-700">按性价比排序</button>
           </div>
           <div id="ppp-highlight-list" class="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-5"></div>
         </section>
 
         <!-- ============ Full-Width Results Area ============ -->
-        <section class="space-y-3">
+        <section class="space-y-3.5">
           <div id="table-view" class="rounded-[4px] border border-paper-200 bg-ivory overflow-hidden">
             <div class="scroll-shell" data-scroll-shell>
               <div class="scroll-shell__fade scroll-shell__fade--left"></div>
               <div class="scroll-shell__fade scroll-shell__fade--right"></div>
               <div class="overflow-x-auto nice-scrollbar smooth-x-scroll" data-scroll-area>
-                <table class="min-w-[1120px] w-full border-separate border-spacing-0">
-                  <thead class="sticky top-0 z-20 border-b border-paper-200 bg-paper-100">
-                    <tr class="text-left text-[11px] font-semibold tracking-wide text-ink-700">
-                      <th class="sticky-first-col sticky-first-col--head min-w-[275px] max-w-[340px] px-3.5 py-2.5 whitespace-nowrap">项目 / 院校</th>
-                      <th class="px-3 py-2.5 whitespace-nowrap">QS</th>
-                      <th class="px-3 py-2.5 whitespace-nowrap">US 排名</th>
-                      <th class="px-3 py-2.5 text-right whitespace-nowrap">学费</th>
-                      <th class="px-3 py-2.5 whitespace-nowrap">学制</th>
-                      <th class="px-3 py-2.5 whitespace-nowrap">梯队 / 性价比</th>
-                      <th class="px-3 py-2.5 whitespace-nowrap">地区 / 城市</th>
-                      <th class="px-3 py-2.5 whitespace-nowrap">申请截止</th>
-                      <th class="px-3 py-2.5 whitespace-nowrap min-w-[180px]">就业方向</th>
+                <table class="min-w-[1140px] w-full border-separate border-spacing-0">
+                  <thead class="sticky top-0 z-20 bg-paper-100">
+                    <tr class="text-left text-[13px] font-semibold text-ink-700">
+                      <th class="sticky-first-col sticky-first-col--head min-w-[270px] max-w-[340px] border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">项目与院校</th>
+                      <th class="w-[78px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">QS</th>
+                      <th class="w-[82px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">US</th>
+                      <th class="w-[150px] border-b-2 border-[#CFC5BA] px-3 py-3 text-right whitespace-nowrap">学费</th>
+                      <th class="w-[86px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">学制</th>
+                      <th class="w-[110px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">语言</th>
+                      <th class="w-[138px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">申请截止</th>
+                      <th class="w-[130px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">定位 / 性价比</th>
+                      <th class="w-[116px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">操作</th>
                     </tr>
                   </thead>
-                  <tbody id="table-body" class="divide-y divide-paper-200/80"></tbody>
+                  <tbody id="table-body"></tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          <div id="cards-view" class="hidden grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"></div>
+          <div id="cards-view" class="hidden grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"></div>
 
           <div id="fx-meta-banner" class="pt-1"></div>
 
           <!-- Compact Editorial Data Notice -->
-          <div class="rounded-[4px] border border-paper-200 bg-ivory px-4 py-3 text-xs text-ink-600">
+          <div class="rounded-[4px] border border-paper-200 bg-ivory px-4 py-3 text-[13px] text-ink-600">
             <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <span class="font-semibold text-ink-950">数据声明：</span>
@@ -670,7 +672,7 @@
     </main>
 
     <footer class="border-t border-paper-200 bg-ivory mt-auto">
-      <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 py-4 text-xs text-ink-500 sm:px-6">
+      <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 py-4 text-[13px] text-ink-500 sm:px-6">
         <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div><span class="font-editorial italic text-ink-950 mr-1.5">Study Program Finder</span> · 纯前端静态索引 · 数据来源于学校官网公开页与公开汇率 API。</div>
           <div class="flex flex-wrap items-center gap-3">
@@ -694,16 +696,16 @@
     <div class="absolute inset-0 bg-ink-950/45 backdrop-blur-[2px]"></div>
     <div class="absolute inset-0 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-4xl sm:rounded-[6px]">
-        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-3.5">
+        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div class="min-w-0">
-            <h3 id="modal-title" class="truncate text-base font-semibold text-ink-950">—</h3>
-            <p id="modal-sub" class="mt-0.5 truncate text-xs text-ink-600">—</p>
+            <h3 id="modal-title" class="truncate text-lg font-semibold text-ink-950">—</h3>
+            <p id="modal-sub" class="mt-0.5 truncate text-[13px] text-ink-600">—</p>
           </div>
-          <button id="modal-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-xs">关闭</button>
+          <button id="modal-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
 
         <div class="max-h-[76vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50">
-          <div class="rounded-[4px] border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-xs text-ink-800">
+          <div class="rounded-[4px] border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-800">
             <span class="font-semibold text-brand-700">说明：</span>
             收藏、对比、背景评估均仅保存在当前浏览器；学费、语言、截止等请以项目官网为准。
           </div>
@@ -711,11 +713,11 @@
         </div>
 
         <div class="flex flex-col gap-3 border-t border-paper-200 bg-ivory px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div class="text-xs text-ink-600">支持收藏与加入对比（最多 4 个同屏比较）。</div>
+          <div class="text-[13px] text-ink-600">支持收藏与加入对比（最多 4 个同屏比较）。</div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="modal-favorite" type="button" class="ed-btn px-3.5 py-1.5 text-xs">收藏</button>
-            <button id="modal-compare" type="button" class="ed-btn px-3.5 py-1.5 text-xs">加入对比</button>
-            <a id="modal-program-url" href="#" target="_blank" rel="noreferrer" class="ed-btn ed-btn-primary px-4 py-1.5 text-xs">打开官网 →</a>
+            <button id="modal-favorite" type="button" class="ed-btn px-3.5 py-1.5 text-[13px]">收藏</button>
+            <button id="modal-compare" type="button" class="ed-btn px-3.5 py-1.5 text-[13px]">加入对比</button>
+            <a id="modal-program-url" href="#" target="_blank" rel="noreferrer" class="ed-btn ed-btn-primary px-4 py-1.5 text-[13px]">打开官网 →</a>
           </div>
         </div>
       </div>
@@ -726,20 +728,20 @@
     <div class="absolute inset-0 bg-ink-950/45 backdrop-blur-[2px]"></div>
     <div class="absolute inset-0 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-2xl sm:rounded-[6px]">
-        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-3.5">
+        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-base font-semibold text-ink-950">使用说明</h3>
-            <p class="mt-0.5 text-xs text-ink-600">先浏览项目，再按需评估、收藏和对比。</p>
+            <h3 class="text-lg font-semibold text-ink-950">使用说明</h3>
+            <p class="mt-0.5 text-[13px] text-ink-600">先浏览项目，再按需评估、收藏和对比。</p>
           </div>
-          <button id="help-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-xs">关闭</button>
+          <button id="help-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
-        <div class="space-y-3 px-5 py-4 text-[13px] leading-relaxed text-ink-800 bg-paper-50">
+        <div class="space-y-3 px-5 py-4 text-[14px] leading-relaxed text-ink-800 bg-paper-50">
           <p><span class="font-semibold text-ink-950">背景评估：</span>保存或自动载入档案后，需手动点击「保存并评估」，页面才会显示 Reach / Match / Safety 结果。</p>
           <p><span class="font-semibold text-ink-950">收藏与对比：</span>支持在表格、卡片、详情页中收藏或加入对比（最多 4 个项目，使用 sticky 首列横向对比关键字段）。</p>
           <p><span class="font-semibold text-ink-950">截止筛选：</span>顶部「临近截止」筛选未来 45 天内截止或仍处于 Rolling 阶段的项目。</p>
           <p><span class="font-semibold text-ink-950">学费与汇率：</span>切换到「¥ RMB」时按公开 API 参考中间价折算学费，具体以学校官网与缴费时实际汇率为准。</p>
           <p><span class="font-semibold text-ink-950">性价比 PPP：</span>学费换算为人民币后除以 QS 声望分（220 − 排名）；数值越低代表“每单位声望”花费越少。</p>
-          <div class="rounded-[4px] border border-paper-200 bg-ivory p-3 text-xs text-ink-700">
+          <div class="rounded-[4px] border border-paper-200 bg-ivory p-3.5 text-[13px] text-ink-700">
             <p class="font-semibold text-ink-950">数据声明</p>
             <p class="mt-1">页面不连接后端服务；数据来自本地静态 JSON。若某字段缺失，会直接显示“数据缺失”，不会为了完整而补造。</p>
           </div>
@@ -752,15 +754,15 @@
     <div class="absolute inset-0 bg-ink-950/45 backdrop-blur-[2px]"></div>
     <div class="absolute inset-0 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-3xl sm:rounded-[6px]">
-        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-3.5">
+        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-base font-semibold text-ink-950">字段来源清单</h3>
-            <p class="mt-0.5 text-xs text-ink-600">用于追踪字段来源与复核日期。</p>
+            <h3 class="text-lg font-semibold text-ink-950">字段来源清单</h3>
+            <p class="mt-0.5 text-[13px] text-ink-600">用于追踪字段来源与复核日期。</p>
           </div>
-          <button id="sources-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-xs">关闭</button>
+          <button id="sources-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
         <div class="max-h-[75vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50">
-          <pre id="sources-content" class="whitespace-pre-wrap rounded-[4px] border border-paper-200 bg-ivory p-4 font-mono-num text-xs text-ink-800">加载中…</pre>
+          <pre id="sources-content" class="whitespace-pre-wrap rounded-[4px] border border-paper-200 bg-ivory p-4 font-mono-num text-[13px] text-ink-800">加载中…</pre>
         </div>
       </div>
     </div>
@@ -770,12 +772,12 @@
     <div class="absolute inset-0 bg-ink-950/45 backdrop-blur-[2px]"></div>
     <div class="absolute inset-0 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-3xl sm:rounded-[6px]">
-        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-3.5">
+        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-base font-semibold text-ink-950">收藏项目</h3>
-            <p class="mt-0.5 text-xs text-ink-600">仅保存在当前浏览器。</p>
+            <h3 class="text-lg font-semibold text-ink-950">收藏项目</h3>
+            <p class="mt-0.5 text-[13px] text-ink-600">仅保存在当前浏览器。</p>
           </div>
-          <button id="favorites-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-xs">关闭</button>
+          <button id="favorites-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
         <div id="favorites-modal-body" class="max-h-[72vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50"></div>
       </div>
@@ -786,20 +788,20 @@
     <div class="absolute inset-0 bg-ink-950/45 backdrop-blur-[2px]"></div>
     <div class="absolute inset-0 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-6xl sm:rounded-[6px]">
-        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-3.5">
+        <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-base font-semibold text-ink-950">项目对比</h3>
-            <p class="mt-0.5 text-xs text-ink-600">同屏并列展示关键字段；最多 4 个项目。</p>
+            <h3 class="text-lg font-semibold text-ink-950">项目对比</h3>
+            <p class="mt-0.5 text-[13px] text-ink-600">同屏并列展示关键字段；最多 4 个项目。</p>
           </div>
-          <button id="compare-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-xs">关闭</button>
+          <button id="compare-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
         <div id="compare-modal-body" class="max-h-[78vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50"></div>
       </div>
     </div>
   </div>
 
-  <script src="./deadline-ui.js?v=2027a"></script>
-  <script src="./fx-ui.js?v=2027a"></script>
-  <script src="./app.js?v=2027a"></script>
+  <script src="./deadline-ui.js?v=2027b"></script>
+  <script src="./fx-ui.js?v=2027b"></script>
+  <script src="./app.js?v=2027b"></script>
 </body>
 </html>

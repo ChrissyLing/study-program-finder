@@ -175,8 +175,8 @@
     const label = showingRmb ? currency || '原币' : '¥';
     const title = showingRmb ? `切回 ${currency || '原币'}` : '折算为人民币';
     const baseClass = compact
-      ? 'inline-flex items-center rounded-[2px] border border-paper-200 bg-paper-50 px-1.5 py-0.5 font-mono-num text-[10px] font-medium text-ink-600 hover:border-brand-300 hover:text-brand-600 transition-colors'
-      : 'inline-flex items-center rounded-[3px] border border-paper-200 bg-ivory px-2.5 py-1 text-xs font-medium text-ink-700 hover:bg-paper-100 transition-colors';
+      ? 'inline-flex items-center rounded-[2px] border border-paper-200 bg-paper-50 px-1.5 py-0.5 font-mono-num text-[12px] font-medium text-ink-600 hover:border-brand-300 hover:text-brand-600 transition-colors'
+      : 'inline-flex items-center rounded-[3px] border border-paper-200 bg-ivory px-3 py-1 text-[13px] font-medium text-ink-700 hover:bg-paper-100 transition-colors';
 
     return `<button type="button" data-stop-row-click data-fx-toggle data-fx-next="${escapeHtml(nextMode)}" title="${escapeHtml(title)}" class="${baseClass}">${escapeHtml(compact ? label : (showingRmb ? `切回 ${currency || '原币'}` : '切换 ¥ RMB'))}</button>`;
   }
@@ -200,8 +200,8 @@
 
     if (!hints.length) return '';
     const cls = compact
-      ? 'mt-0.5 text-[11px] text-ink-500 font-mono-num'
-      : 'mt-1.5 text-xs text-ink-600';
+      ? 'mt-1 text-[12px] text-[#6A6068] font-mono-num'
+      : 'mt-1.5 text-[13px] text-ink-600';
     return `<div class="${cls}">${escapeHtml(hints.join(' · '))}</div>`;
   }
 
@@ -215,7 +215,7 @@
     if (!tuition || !Number.isFinite(Number(tuition.amount))) {
       return `
         <div class="${context === 'table' ? 'text-right' : ''}">
-          <div class="text-[12px] text-ink-500">数据缺失</div>
+          <div class="text-[13px] text-ink-500">数据缺失</div>
         </div>
       `;
     }
@@ -225,8 +225,8 @@
         <div class="rounded-[4px] border border-paper-200 bg-ivory p-3">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="text-xs font-semibold text-ink-700">学费</div>
-              <div class="mt-1 font-mono-num text-base font-semibold tracking-tight text-ink-950">${escapeHtml(display.label)}</div>
+              <div class="text-[13px] font-semibold text-ink-700">学费</div>
+              <div class="mt-1 font-mono-num text-[17px] font-semibold tracking-tight text-ink-950">${escapeHtml(display.label)}</div>
             </div>
             <div class="shrink-0" data-stop-row-click>${buttonHtml}</div>
           </div>
@@ -239,10 +239,10 @@
       return `
         <div>
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-ink-600">学费</span>
+            <span class="text-[12px] text-ink-600">学费</span>
             <span data-stop-row-click>${buttonHtml}</span>
           </div>
-          <div class="mt-1 font-mono-num text-[13px] font-semibold text-ink-950">${escapeHtml(display.label)}</div>
+          <div class="mt-1 font-mono-num text-[15px] font-semibold text-ink-950">${escapeHtml(display.label)}</div>
           ${hintHtml}
         </div>
       `;
@@ -251,7 +251,7 @@
     return `
       <div class="text-right">
         <div class="inline-flex items-center justify-end gap-1.5">
-          <span class="font-mono-num text-[13px] font-semibold text-ink-950">${escapeHtml(display.label)}</span>
+          <span class="font-mono-num text-[15px] font-semibold text-ink-950">${escapeHtml(display.label)}</span>
           <span class="shrink-0" data-stop-row-click>${buttonHtml}</span>
         </div>
         ${hintHtml}
@@ -269,9 +269,9 @@
     const idleCls = 'bg-ivory text-ink-600 hover:bg-paper-100';
 
     container.innerHTML = `
-      <div class="inline-flex shrink-0 items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200">
-        <button type="button" data-fx-toggle data-fx-next="original" class="h-[28px] px-2.5 text-[11px] font-medium transition-colors ${originalActive ? activeCls : idleCls}">原币种</button>
-        <button type="button" data-fx-toggle data-fx-next="rmb" class="h-[28px] px-2.5 text-[11px] font-medium transition-colors ${rmbActive ? activeCls : idleCls}">¥ RMB</button>
+      <div class="inline-flex h-[34px] shrink-0 items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200">
+        <button type="button" data-fx-toggle data-fx-next="original" class="h-full px-3 text-[13px] font-medium transition-colors ${originalActive ? activeCls : idleCls}">原币种</button>
+        <button type="button" data-fx-toggle data-fx-next="rmb" class="h-full px-3 text-[13px] font-medium transition-colors ${rmbActive ? activeCls : idleCls}">¥ RMB</button>
       </div>
     `;
   }
@@ -281,7 +281,7 @@
     if (!container) return;
 
     if (!state.meta) {
-      container.innerHTML = '<div class="rounded-[3px] border border-paper-200 bg-ivory px-3 py-1.5 text-[11px] text-ink-500">汇率加载中…</div>';
+      container.innerHTML = '<div class="rounded-[3px] border border-paper-200 bg-ivory px-3.5 py-2 text-[13px] text-ink-500">汇率加载中…</div>';
       return;
     }
 
@@ -298,19 +298,19 @@
       .join(' · ');
 
     const extraLine = state.meta.isFallback && state.meta.fallbackNote
-      ? `<div class="mt-1.5 text-xs text-[#7A561E]">${escapeHtml(state.meta.fallbackNote)}</div>`
+      ? `<div class="mt-1.5 text-[13px] text-[#7A561E]">${escapeHtml(state.meta.fallbackNote)}</div>`
       : '';
 
     container.innerHTML = `
-      <details class="fx-meta-details rounded-[4px] border ${state.meta.isFallback ? 'border-[#DFCEAE] bg-[#F6EFE0]/70' : 'border-paper-200 bg-ivory'} px-3 py-2">
-        <summary class="fx-meta-details__summary cursor-pointer text-[11px] leading-snug text-ink-600 flex flex-wrap items-center gap-x-2 gap-y-1">
+      <details class="fx-meta-details rounded-[4px] border ${state.meta.isFallback ? 'border-[#DFCEAE] bg-[#F6EFE0]/70' : 'border-paper-200 bg-ivory'} px-3.5 py-2.5">
+        <summary class="fx-meta-details__summary cursor-pointer text-[13px] leading-snug text-ink-600 flex flex-wrap items-center gap-x-2 gap-y-1">
           <span class="font-semibold text-ink-800">参考汇率</span>
           <span class="font-mono-num text-ink-500">${escapeHtml(state.meta.fetchedDate)}</span>
           <span>·</span>
           <span>切换 ¥ RMB 时按参考价折算</span>
           <span class="text-brand-600 hover:underline ml-auto">展开各币种汇率</span>
         </summary>
-        <div class="mt-2 space-y-1.5 border-t border-paper-200 pt-2 text-[11px] leading-relaxed text-ink-600">
+        <div class="mt-2.5 space-y-1.5 border-t border-paper-200 pt-2.5 text-[13px] leading-relaxed text-ink-600">
           <div>${header} · 来源：<a class="text-brand-600 hover:underline" href="${escapeHtml(state.meta.providerUrl)}" target="_blank" rel="noreferrer">${escapeHtml(state.meta.providerLabel)}</a> · <a class="text-brand-600 hover:underline" href="${escapeHtml(state.meta.documentationUrl)}" target="_blank" rel="noreferrer">API 说明</a></div>
           <div class="break-words font-mono-num">${escapeHtml(referenceText)}</div>
           <div>汇率仅供参考，请以最终缴费时实际汇率为准。</div>
