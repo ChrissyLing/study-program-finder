@@ -313,6 +313,7 @@ function renderFavoritesPage () {
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
             <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
+            ${renderProgramNameEn(program, 'mt-0.5 text-[13px] text-[#4D4450]')}
             <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
@@ -541,12 +542,14 @@ function getDeadlineUrgency (program) {
 
 function normalizeProgram (program) {
   const name = program?.program?.name_zh || program?.program?.name_en || '未命名项目'
+  const nameEn = String(program?.program?.name_en || '').trim()
   const university = program?.university?.name_zh || program?.university?.name_en || '未命名学校'
   const region = program?.region || '—'
   const tags = inferProgramTags(program)
   const haystack = [
+    program?.id,
     name,
-    program?.program?.name_en,
+    nameEn,
     university,
     program?.university?.name_en,
     program?.city,
@@ -562,6 +565,7 @@ function normalizeProgram (program) {
   return {
     ...program,
     __name: name,
+    __nameEn: nameEn,
     __uni: university,
     __regionLabel: REGION_LABELS[region] || region,
     __tags: tags,
@@ -569,6 +573,12 @@ function normalizeProgram (program) {
     __deadlineMs: deadlineMs,
     __urgency: urgency
   }
+}
+
+function renderProgramNameEn (program, className = 'mt-0.5 text-[12.5px] leading-snug text-[#4D4450]') {
+  const nameEn = program?.__nameEn
+  if (!nameEn || nameEn === program?.__name) return ''
+  return `<div class="${className}">${escapeHtml(nameEn)}</div>`
 }
 
 function getProgramById (id) {
@@ -1331,8 +1341,9 @@ function renderTable (programs) {
       <tr class="table-row cursor-pointer align-top transition-colors" data-open-program="${escapeHtml(program.id)}">
         <td class="sticky-first-col border-b border-[#E5DDD3] px-3.5 py-3.5 align-top">
           <div class="min-w-0">
-            <div class="text-[15px] font-semibold leading-snug text-ink-950">${escapeHtml(program.__name)}</div>
-            <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[13px] text-ink-600">
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[15px] font-semibold leading-snug text-ink-950 hover:text-brand-600 transition-colors">${escapeHtml(program.__name)}</button>
+            ${renderProgramNameEn(program, 'mt-0.5 text-[12.5px] leading-snug text-[#4D4450]')}
+            <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#6A6068]">
               <span>${escapeHtml(program.__uni)}</span>
               <span class="text-paper-300">·</span>
               <span>${escapeHtml(program.city || '城市未知')}</span>
@@ -1383,6 +1394,7 @@ function renderCards (programs) {
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[15px] font-semibold leading-snug text-ink-950 hover:text-brand-600 transition-colors">${escapeHtml(program.__name)}</button>
+            ${renderProgramNameEn(program, 'mt-0.5 text-[13px] leading-snug text-ink-600')}
             <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
             <div class="mt-2 flex flex-wrap items-center gap-1.5">${renderRegionChip(program.region, program.__regionLabel)}${renderDeadlineBadge(program)}</div>
           </div>
@@ -1594,6 +1606,7 @@ function renderPppHighlight () {
           ${makeQsBadge(program.qs)}
         </div>
         <div class="mt-2 text-[14px] font-semibold text-ink-950 line-clamp-2">${escapeHtml(program.__name)}</div>
+        ${renderProgramNameEn(program, 'mt-0.5 text-[12px] leading-snug text-[#4D4450] line-clamp-1')}
         <div class="mt-1 text-[12.5px] text-ink-600 line-clamp-1">${escapeHtml(program.__uni)}</div>
         <div class="mt-2.5 flex items-center justify-between font-mono-num text-[12.5px] text-sage-700">
           <span>约 ${escapeHtml(formatCnyShort(cny))}</span>
@@ -1697,6 +1710,7 @@ function renderPppPageList () {
                   <td class="border-b border-[#E5DDD3] px-3.5 py-3.5 font-mono-num text-[13px] font-semibold text-ink-900 whitespace-nowrap">#${escapeHtml(program.__ppp.position)}</td>
                   <td class="border-b border-[#E5DDD3] px-3.5 py-3.5">
                     <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
+                    ${renderProgramNameEn(program, 'mt-0.5 text-[12.5px] leading-snug text-[#4D4450]')}
                     <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
                     <div class="mt-2 flex flex-wrap gap-1.5">${renderPppBadge(program, true)}${program.__tags.slice(0, 3).map((tag) => makePill(tag)).join('')}</div>
                   </td>
@@ -1822,6 +1836,7 @@ function renderFavoriteModalBody () {
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
             <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
+            ${renderProgramNameEn(program, 'mt-0.5 text-[13px] leading-snug text-[#4D4450]')}
             <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
@@ -1844,7 +1859,7 @@ function renderCompareModalBody () {
   }
 
   const rows = [
-    ['项目 / 院校', (program) => `${program.__name}\n${program.__uni}`],
+    ['项目 / 院校', (program) => [program.__name, program.__nameEn && program.__nameEn !== program.__name ? program.__nameEn : '', program.__uni].filter(Boolean).join('\n')],
     ['QS', (program) => program?.qs?.rank ? `#${program.qs.rank}` : '数据缺失'],
     ['US 排名（US News）', (program) => program?.region === 'US' ? (program?.university?.us_rank?.rank ? `#${program.university.us_rank.rank}` : '数据缺失') : '—'],
     ['地区 / 城市', (program) => `${program.__regionLabel} · ${program.city || '城市未知'}`],
@@ -1874,6 +1889,7 @@ function renderCompareModalBody () {
               ${programs.map((program) => `
                 <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 text-left align-top text-[13px] font-semibold text-ink-700 min-w-[240px]">
                   <div class="text-[14px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
+                  ${renderProgramNameEn(program, 'mt-0.5 text-[12.5px] font-normal leading-snug text-[#4D4450]')}
                   <div class="mt-0.5 text-[12px] font-normal text-ink-600">${escapeHtml(program.__uni)}</div>
                   <div class="mt-2.5 flex flex-wrap gap-1.5">
                     <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-[12px]">详情</button>
@@ -1920,7 +1936,10 @@ function openModal (program) {
   if (!program) return
   state.currentModalProgramId = program.id
   $('#modal-title').textContent = program.__name
-  $('#modal-sub').textContent = `${program.__uni} · ${program.city || '城市未知'} · ${program.__regionLabel}`
+  $('#modal-sub').textContent = [
+    program.__nameEn && program.__nameEn !== program.__name ? program.__nameEn : '',
+    `${program.__uni} · ${program.city || '城市未知'} · ${program.__regionLabel}`
+  ].filter(Boolean).join(' · ')
   $('#modal-program-url').setAttribute('href', program?.website?.program_url || '#')
   $('#modal-favorite').textContent = isFavorite(program.id) ? '已收藏' : '收藏'
   $('#modal-compare').textContent = isCompared(program.id) ? '已加入对比' : '加入对比'
