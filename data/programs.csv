@@ -1,0 +1,431 @@
+program_id,region,country,city,university_en,program_en,tags,qs_rank,us_rank,tuition_currency,tuition_amount,tuition_period,duration_value,duration_unit,min_ielts,min_toefl,gre_required,selectivity_tier,last_verified
+lse-msc-marketing,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Marketing,MKT,56,,GBP,39900,total,12,months,7,100,optional,high,2026-04-27
+ucl-msc-management,UK,United Kingdom,London,University College London (UCL),Management MSc,Management|Finance,9,,GBP,42700,total,1,year,7,,,top,2026-04-27
+hkust-msba,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in Business Analytics,BA|MSBA,44,,HKD,395000,total,1,year,6.5,80,False,high,2026-04-27
+columbia-msba,US,United States,New York City,Columbia University,MS in Business Analytics (MSBA),BA|MSBA|DataScience,38,15,USD,,unknown,3,semesters,,,optional,high,2026-04-27
+nus-msba,Singapore,Singapore,Singapore,National University of Singapore (NUS),Master of Science in Business Analytics,BA|MSBA,8,,SGD,,unknown,,,,,,top,2026-04-27
+oxford-msc-financial-economics,UK,United Kingdom,Oxford,University of Oxford,MSc Financial Economics,Finance|Economics,4,,GBP,52000,total,9,months,7.5,110,True,top,2026-04-27
+oxford-msc-marketing-consumer-analytics,UK,United Kingdom,Oxford,University of Oxford,MSc Marketing and Consumer Analytics,Analytics|MKT,4,,,,unknown,,unknown,,,,top,2026-04-27
+cambridge-mphil-management,UK,United Kingdom,Cambridge,University of Cambridge,MPhil in Management,Management,6,,GBP,42468,total,9,months,7.5,110,False,top,2026-04-27
+cambridge-mphil-finance,UK,United Kingdom,Cambridge,University of Cambridge,MPhil in Finance,Finance,6,,GBP,48192,total,9,months,7.5,110,optional,top,2026-04-27
+imperial-msc-business-analytics-ai,UK,United Kingdom,London,Imperial College London,MSc Business Analytics & AI,BA|AI,2,,GBP,47000,total,12,months,7,100,optional,top,2026-04-27
+imperial-msc-strategic-marketing,UK,United Kingdom,London,Imperial College London,MSc Strategic Marketing,MKT,2,,GBP,45500,total,12,months,7,100,optional,top,2026-04-27
+warwick-msc-business-analytics-ai,UK,United Kingdom,Coventry,University of Warwick,MSc Business Analytics & Artificial Intelligence,BA|AI|CS,74,,GBP,38150,total,1,year,7,100,False,mid,2026-04-27
+warwick-msc-marketing-strategy,UK,United Kingdom,Coventry,University of Warwick,MSc Marketing & Strategy,MKT|Strategy|Management,74,,GBP,37450,total,1,year,7,100,False,mid,2026-04-27
+manchester-msc-business-analytics-ai,UK,United Kingdom,Manchester,University of Manchester,MSc Business Analytics and Artificial Intelligence,BA|AI|CS,35,,GBP,35700,total,1,year,7,100,False,high,2026-04-27
+manchester-msc-marketing,UK,United Kingdom,Manchester,University of Manchester,MSc Marketing,MKT,35,,GBP,33100,total,1,year,7,100,False,high,2026-04-27
+edinburgh-msc-business-analytics,UK,United Kingdom,Edinburgh,The University of Edinburgh,MSc Business Analytics,BA,34,,GBP,34800,total,1,year,7,100,False,high,2026-04-27
+edinburgh-msc-marketing,UK,United Kingdom,Edinburgh,The University of Edinburgh,MSc Marketing,MKT,34,,GBP,33200,total,1,year,7,100,False,high,2026-04-27
+mit-mban,US,United States,Cambridge,Massachusetts Institute of Technology (MIT),Master of Business Analytics (MBAn),BA|MSBA|Management|DataScience,1,2,USD,91250,total,12,months,,,optional,top,2026-04-27
+cmu-tepper-msba,US,United States,Pittsburgh,Carnegie Mellon University,Master of Science in Business Analytics (MSBA),BA|MSBA,52,20,USD,,unknown,9,months,7,100,True,high,2026-04-27
+cmu-heinz-mism,US,United States,Pittsburgh,Carnegie Mellon University,Master of Information Systems Management (MISM),MIS|Analytics|Management,52,20,USD,,unknown,16,months,7,100,True,high,2026-04-27
+duke-mqm-business-analytics,US,United States,Durham,Duke University,Master of Quantitative Management (MQM): Business Analytics,BA|Quant|Management,62,7,USD,75000,total,10,months,,,True,mid,2026-04-27
+nyu-stern-msbai,US,United States,New York City,New York University (NYU),MS in Business Analytics and AI (MSBAi),BA|AI,55,32,USD,93100,total,1,year,,,False,mid,2026-04-27
+nyu-shanghai-mrs,US,United States,New York City & Shanghai,New York University (NYU),MS in Marketing and Retail Science (MRS),MKT|Analytics,55,32,USD,75000,total,12,months,7,90,True,mid,2026-04-27
+usc-ms-business-analytics,US,United States,Los Angeles,University of Southern California (USC),MS in Business Analytics (MSBA),BA|MSBA,146,28,USD,,unknown,18,months,7,100,False,mid,2026-04-27
+usc-ms-marketing,US,United States,Los Angeles,University of Southern California (USC),MS in Marketing,MKT,146,28,USD,,unknown,16,months,7,100,True,mid,2026-04-27
+umich-ross-mban,US,United States,Ann Arbor,University of Michigan-Ann Arbor,Master of Business Analytics (MBAn),BA|MSBA|Management,45,20,USD,62000,total,10,months,7,100,True,high,2026-04-27
+ucla-msba,US,United States,Los Angeles,"University of California, Los Angeles (UCLA)",MS in Business Analytics (MSBA),BA|MSBA,46,17,USD,75000,total,15,months,7,87,True,high,2026-04-27
+northwestern-mlds,US,United States,Evanston,Northwestern University,MS in Machine Learning and Data Science (MLDS),DataScience|AI|CS,42,7,USD,,unknown,15,months,7,95,True,high,2026-04-27
+ut-austin-msba,US,United States,Austin,The University of Texas at Austin,MS in Business Analytics (MSBA),BA|MSBA,68,30,USD,58000,total,10,months,6.5,79,optional,mid,2026-04-27
+emory-msba,US,United States,Atlanta,Emory University,MS in Business Analytics (MSBA),BA|MSBA,182,24,USD,69900,total,10,months,7,100,True,accessible,2026-04-27
+hku-msc-business-analytics,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong,MSc in Business Analytics,BA|MSBA,11,,HKD,398000,total,12,months,6,80,optional,top,2026-04-27
+hku-msc-marketing,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong,MSc in Marketing,MKT,11,,HKD,,unknown,12,months,6,80,optional,top,2026-04-27
+hku-master-of-finance,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong,Master of Finance,Finance,11,,HKD,462000,total,12,months,6,80,optional,top,2026-04-27
+cuhk-msc-management,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MSc in Management,Management,32,,HKD,405000,total,12,months,,,optional,high,2026-04-27
+cuhk-msc-marketing,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MSc in Marketing,MKT,32,,HKD,390000,total,12,months,6.5,79,optional,high,2026-04-27
+cuhk-msc-business-analytics,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MSc in Business Analytics,BA|MSBA,32,,HKD,360000,total,12,months,6.5,79,optional,high,2026-04-27
+polyu-msc-business-management,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong Polytechnic University,MSc in Business Management,Management,54,,HKD,351000,total,1,year,6,80,False,mid,2026-04-27
+polyu-msc-marketing-management,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong Polytechnic University,MSc in Marketing Management,MKT|Management,54,,HKD,360000,total,1.5,year,6,80,False,mid,2026-04-27
+cityu-msc-business-information-systems,HongKong,Hong Kong SAR,Hong Kong,City University of Hong Kong,MSc Business Information Systems,MIS|Analytics,63,,HKD,,unknown,12,months,6.5,79,False,mid,2026-04-27
+nus-msc-marketing-analytics-insights,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Marketing Analytics and Insights (MAI),MKT|Analytics,8,,SGD,75210,total,12,months,7,100,optional,top,2026-04-27
+nus-msc-finance,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Finance,Finance,8,,SGD,75210,total,14,months,7,100,optional,top,2026-04-27
+ntu-msc-marketing-science,Singapore,Singapore,Singapore,"Nanyang Technological University, Singapore (NTU)",MSc in Marketing Science,MKT|Analytics,12,,SGD,69760,total,12,months,,,optional,top,2026-04-27
+ntu-msc-business-analytics,Singapore,Singapore,Singapore,"Nanyang Technological University, Singapore (NTU)",MSc in Business Analytics,BA|MSBA,12,,SGD,71940,total,12,months,6.5,100,True,top,2026-04-27
+ntu-msc-financial-engineering,Singapore,Singapore,Singapore,"Nanyang Technological University, Singapore (NTU)",MSc in Financial Engineering,Finance|Quant,12,,SGD,69760,total,12,months,,,True,top,2026-04-27
+us-cornell-aem,US,United States,Ithaca,Cornell University,MPS in Applied Economics and Management,Management|经济/泛商|Economics,16,12,USD,71266,total,10,months,7,100,True,top,2026-04-28
+us-cornell-mps-management,US,United States,Ithaca,Cornell University,MPS in Management,Management,16,12,USD,71266,total,10,months,7,100,optional,top,2026-04-28
+us-cornell-ms-business-analytics,US,United States,New York City,Cornell University,MS in Business Analytics (NYC / MSBA),BA,16,12,USD,87500,total,10,months,7,100,optional,top,2026-04-28
+us-yale-mam,US,United States,New Haven,Yale University,Master of Advanced Management (MAM),Management,21,4,USD,90900,total,9,months,7,100,True,high,2026-04-28
+us-yale-mms-asset-management,US,United States,New Haven,Yale University,MMS in Asset Management,Finance|Management,21,4,USD,90900,total,9,months,7,100,True,high,2026-04-28
+us-jhu-ms-finance,US,United States,Baltimore / Washington D.C.,Johns Hopkins University,MS in Finance,Finance,25,7,USD,94500,total,12,months,7,100,optional,high,2026-04-28
+us-jhu-ms-marketing,US,United States,Baltimore / Washington D.C.,Johns Hopkins University,MS in Marketing,MKT,25,7,USD,94500,total,12,months,7,100,optional,high,2026-04-28
+us-usc-ms-finance,US,United States,Los Angeles,University of Southern California,MS in Finance,Finance,146,28,USD,91476,total,16,months,7,100,True,mid,2026-04-28
+us-uva-ms-commerce,US,United States,Charlottesville,University of Virginia,M.S. in Commerce,Management|经济/泛商,275,26,USD,63000,total,1,year,7,100,True,accessible,2026-04-28
+uk-lse-msc-management-strategy,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Management and Strategy,Management|Economics,56,,GBP,39900,total,12,months,7,100,True,high,2026-04-28
+uk-lse-msc-finance,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Finance (full-time),Finance,56,,GBP,51000,total,10,months,7,100,True,high,2026-04-28
+uk-lse-msc-economics,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Economics,经济/泛商|Economics,56,,GBP,41000,total,10,months,7,100,True,high,2026-04-28
+uk-imperial-msc-economics-strategy-business,UK,United Kingdom,London,Imperial College London,MSc Economics & Strategy for Business,经济/泛商|Management|Finance|Economics,2,,GBP,45500,total,1,year,7,100,optional,top,2026-04-28
+uk-imperial-msc-risk-management-financial-engineering,UK,United Kingdom,London,Imperial College London,MSc Risk Management & Financial Engineering,Finance|Management,2,,GBP,51000,total,1,year,7,100,optional,top,2026-04-28
+uk-ucl-msc-economics,UK,United Kingdom,London,University College London (UCL),Economics MSc,经济/泛商|Economics,9,,GBP,39200,total,1,year,7,96,True,top,2026-04-28
+uk-warwick-msc-business-finance,UK,United Kingdom,Coventry,University of Warwick,MSc Business & Finance,Finance|Management,74,,GBP,39950,total,1,year,7,100,optional,mid,2026-04-28
+uk-edinburgh-msc-finance-investment,UK,United Kingdom,Edinburgh,University of Edinburgh,MSc Finance and Investment,Finance,34,,GBP,39500,total,1,year,7,100,optional,high,2026-04-28
+hongkong-hku-mecon,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong,Master of Economics (MEcon),经济/泛商|Economics,11,,HKD,398000,total,1,year,6,80,optional,top,2026-04-28
+hongkong-hkust-msc-finance,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology,MSc in Finance,Finance|Management,44,,HKD,448800,total,1,year,6.5,80,optional,high,2026-04-28
+singapore-ntu-msc-applied-economics,Singapore,Singapore,Singapore,"Nanyang Technological University, Singapore (NTU)",MSc in Applied Economics,经济/泛商|Economics,12,,SGD,45450,total,1,year,6.5,85,False,top,2026-04-28
+singapore-nus-mecon,Singapore,Singapore,Singapore,National University of Singapore (NUS),Master of Economics,经济/泛商|Economics,8,,SGD,56650,total,1,year,6,85,optional,top,2026-04-28
+singapore-smu-msc-wealth-management,Singapore,Singapore,Singapore,Singapore Management University,MSc in Wealth Management,Finance|Management,511,,SGD,74120,total,1,year,6.5,90,True,accessible,2026-04-28
+singapore-smu-msc-applied-finance,Singapore,Singapore,Singapore,Singapore Management University,MSc in Applied Finance,Finance,511,,SGD,63220,total,1,year,6.5,90,True,accessible,2026-04-28
+uk-kcl-msc-marketing,UK,United Kingdom,London,King's College London (KCL),MSc Marketing,MKT,40,,GBP,35800,total,12,months,7.0,100,,high,2026-05-19
+uk-bristol-msc-marketing,UK,United Kingdom,Bristol,University of Bristol,MSc Marketing,MKT|Management,51,,GBP,32500,total,12,months,7.0,95,,mid,2026-05-19
+uk-bath-msc-marketing,UK,United Kingdom,Bath,University of Bath,MSc Marketing,MKT|Analytics|Management,148,,GBP,30750,total,12,months,6.5,90,,accessible,2026-05-19
+uk-leeds-msc-marketing,UK,United Kingdom,Leeds,University of Leeds,MSc International Marketing Management,MKT|Management,86,,GBP,32500,total,12,months,6.5,88,,mid,2026-05-19
+uk-birmingham-msc-marketing,UK,United Kingdom,Birmingham,University of Birmingham,MSc Marketing,MKT,76,,GBP,31860,total,12,months,6.5,88,,mid,2026-05-19
+uk-lbs-msc-marketing,UK,United Kingdom,London,London Business School (LBS),Masters in Marketing Analytics,MKT|Analytics|BA,6,,GBP,48500,total,12,months,7.0,100,optional,top,2026-05-19
+uk-kcl-msc-finance-analytics,UK,United Kingdom,London,King's College London (KCL),MSc Finance Analytics,Finance|BA|Analytics,40,,GBP,39800,total,12,months,7.0,100,,high,2026-05-19
+uk-bristol-msc-finance-investment,UK,United Kingdom,Bristol,University of Bristol,MSc Finance and Investment,Finance,51,,GBP,33900,total,12,months,7.0,95,,mid,2026-05-19
+uk-manchester-msc-finance,UK,United Kingdom,Manchester,University of Manchester,MSc Finance,Finance,35,,GBP,35000,total,12,months,7.0,100,,high,2026-05-19
+uk-lse-msc-accounting-finance,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Accounting and Finance,Finance,56,,GBP,39900,total,12,months,7.0,100,optional,high,2026-05-19
+uk-kcl-msc-business-analytics,UK,United Kingdom,London,King's College London (KCL),MSc Business Analytics,BA|MSBA|Analytics|DataScience,40,,GBP,35800,total,12,months,7.0,100,,high,2026-05-19
+uk-bristol-msc-business-analytics,UK,United Kingdom,Bristol,University of Bristol,MSc Business Analytics,BA|MSBA,51,,GBP,32500,total,12,months,7.0,95,,mid,2026-05-19
+uk-glasgow-msc-data-analytics,UK,United Kingdom,Glasgow,University of Glasgow,MSc Data Analytics for Business,BA|Analytics|DataScience,79,,GBP,31800,total,12,months,6.5,90,,accessible,2026-05-19
+uk-kcl-msc-international-management,UK,United Kingdom,London,King's College London (KCL),MSc International Management,Management,40,,GBP,35800,total,12,months,7.0,100,,high,2026-05-19
+uk-bristol-msc-management,UK,United Kingdom,Bristol,University of Bristol,MSc Management,Management,51,,GBP,32500,total,12,months,7.0,95,,mid,2026-05-19
+uk-leeds-msc-management,UK,United Kingdom,Leeds,University of Leeds,MSc International Business,Management|经济/泛商,86,,GBP,30250,total,12,months,6.5,88,,accessible,2026-05-19
+uk-birmingham-msc-economics,UK,United Kingdom,Birmingham,University of Birmingham,MSc Economics,经济/泛商|Economics,76,,GBP,26640,total,12,months,6.5,88,,mid,2026-05-19
+uk-manchester-msc-economics,UK,United Kingdom,Manchester,University of Manchester,MSc Economics,经济/泛商|Economics,35,,GBP,28000,total,12,months,7.0,100,,high,2026-05-19
+uk-kcl-msc-digital-marketing,UK,United Kingdom,London,King's College London (KCL),MSc Digital Marketing,MKT|Analytics,40,,GBP,35800,total,12,months,7.0,100,,high,2026-05-19
+us-northwestern-ms-marketing,US,United States,Evanston,Northwestern University,MS in Integrated Marketing Communications (IMC),MKT|Analytics|Media,42,7,USD,68960,total,15,months,7.0,100,optional,high,2026-05-19
+us-usc-ms-marketing-analytics,US,United States,Los Angeles,University of Southern California (USC),MS in Marketing Analytics,MKT|Analytics|BA|DataScience,146,28,USD,65000,total,12,months,7.0,100,optional,mid,2026-05-19
+us-georgetown-ms-marketing,US,United States,"Washington, D.C.",Georgetown University,MS in Marketing,MKT,301,24,USD,72000,total,10,months,7.0,100,optional,mid,2026-05-19
+us-indiana-ms-marketing,US,United States,Bloomington,Indiana University Bloomington,MS in Marketing,MKT,355,73,USD,55000,total,10,months,7.0,100,optional,accessible,2026-05-19
+us-uva-ms-commerce-marketing,US,United States,Charlottesville,University of Virginia,MS in Commerce — Marketing & Management Track,MKT|Management,275,26,USD,63000,total,10,months,7.0,100,optional,mid,2026-05-19
+us-wisconsin-ms-finance,US,United States,Madison,University of Wisconsin-Madison,MS in Finance,Finance|Management,116,36,USD,52000,total,12,months,7.0,100,optional,mid,2026-05-19
+us-boston-college-ms-finance,US,United States,Chestnut Hill,Boston College,MS in Finance,Finance|Management,631,36,USD,58000,total,12,months,7.0,100,optional,mid,2026-05-19
+us-nyu-msba,US,United States,New York,New York University (NYU),MS in Business Analytics,BA|MSBA|DataScience,55,32,USD,82000,total,12,months,7.0,100,optional,high,2026-05-19
+us-usc-msba,US,United States,Los Angeles,University of Southern California (USC),MS in Business Analytics,BA|MSBA,146,28,USD,65000,total,12,months,7.0,100,optional,mid,2026-05-19
+us-georgetown-msba,US,United States,"Washington, D.C.",Georgetown University,MS in Business Analytics,BA|MSBA,301,24,USD,72000,total,12,months,7.0,100,optional,mid,2026-05-19
+us-columbia-ms-marketing-science,US,United States,New York,Columbia University,MS in Marketing Science,MKT|Analytics|BA,38,15,USD,85000,total,12,months,7.0,100,optional,high,2026-05-19
+hk-hku-msc-digital-marketing,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),MSc Digital Marketing,MKT|Analytics,11,,HKD,390000,total,12,months,7.0,90,,high,2026-05-19
+hk-hkust-msc-marketing,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in Marketing,MKT,44,,HKD,395000,total,12,months,6.5,80,,high,2026-05-19
+hk-cityu-msc-marketing,HongKong,Hong Kong SAR,Hong Kong,City University of Hong Kong,MSc Marketing,MKT|Management,63,,HKD,312000,total,12,months,6.5,79,,mid,2026-05-19
+hk-hku-msc-economics,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),MSc Economics,经济/泛商|Economics,11,,HKD,398000,total,12,months,6.5,90,,high,2026-05-19
+hk-hkust-msc-information-systems,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in Information Systems Management,MIS|Analytics|Management,44,,HKD,395000,total,12,months,6.5,80,,high,2026-05-19
+hk-polyu-msc-global-marketing,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong Polytechnic University,MSc Global Marketing Management,MKT|Management,54,,HKD,360000,total,12,months,6.5,80,,mid,2026-05-19
+sg-smu-msc-marketing,Singapore,Singapore,Singapore,Singapore Management University (SMU),MSc in Marketing,MKT,511,,SGD,58000,total,12,months,6.5,90,,mid,2026-05-19
+sg-nus-msc-management,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Management (MIM),Management,8,,SGD,65000,total,12,months,7.0,100,,high,2026-05-19
+sg-ntu-msc-finance,Singapore,Singapore,Singapore,"Nanyang Technological University, Singapore (NTU)",MSc Finance,Finance|Management,12,,SGD,69760,total,12,months,6.5,90,,high,2026-05-19
+sg-nus-msc-digital-marketing,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Digital Marketing Analytics,MKT|Analytics|BA|DataScience,8,,SGD,75210,total,12,months,6.5,90,,high,2026-05-19
+sg-smu-msc-business-analytics,Singapore,Singapore,Singapore,Singapore Management University (SMU),MSc in Business Analytics,BA|MSBA|Analytics,511,,SGD,58000,total,12,months,6.5,90,,mid,2026-05-19
+uk-imperial-msc-computing,UK,United Kingdom,London,Imperial College London,MSc Computing (Artificial Intelligence),CS|DataScience,2,,GBP,42500,total,12,months,7.0,100,,top,2026-05-19
+uk-ucl-msc-data-science,UK,United Kingdom,London,University College London (UCL),MSc Data Science,DataScience|CS,9,,GBP,36500,total,12,months,7.0,96,,top,2026-05-19
+uk-lse-msc-media-communications,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Media and Communications,Media|Economics,56,,GBP,28900,total,12,months,7.0,100,,high,2026-05-19
+uk-edinburgh-msc-design-informatics,UK,United Kingdom,Edinburgh,The University of Edinburgh,MSc Design Informatics,HCI|CS,34,,GBP,40300,total,12,months,7.0,100,,high,2026-05-19
+uk-warwick-msc-cs,UK,United Kingdom,Coventry,University of Warwick,MSc Computer Science,CS,74,,GBP,35340,total,12,months,6.5,92,,mid,2026-05-19
+us-cmu-mscs,US,United States,Pittsburgh,Carnegie Mellon University,Master of Science in Computer Science (MSCS),CS,52,20,USD,54000,total,16,months,7.0,100,,top,2026-05-19
+us-nyu-ms-data-science,US,United States,New York,New York University (NYU),MS in Data Science,DataScience|CS,43,32,USD,62000,total,12,months,7.0,100,,top,2026-05-19
+us-usc-ma-communication-management,US,United States,Los Angeles,University of Southern California (USC),MA in Communication Management,Media|Management,116,28,USD,65000,total,12,months,7.0,100,,high,2026-05-19
+us-gatech-ms-cs,US,United States,Atlanta,Georgia Institute of Technology,MS in Computer Science,CS,114,32,USD,32000,total,12,months,7.0,100,,high,2026-05-19
+us-northwestern-msj,US,United States,Evanston,Northwestern University,MS in Journalism,Media,32,7,USD,72000,total,12,months,7.0,100,,top,2026-05-19
+hk-hku-msc-cs,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),MSc in Computer Science,CS|Finance,26,,HKD,320000,total,12,months,6.5,80,,top,2026-05-19
+hk-cuhk-msc-journalism,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MA in Journalism,Media,47,,HKD,180000,total,12,months,6.5,79,,high,2026-05-19
+hk-hkust-msc-big-data,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in Big Data Technology,DataScience|CS,44,,HKD,350000,total,12,months,6.5,80,,top,2026-05-19
+hk-cityu-ma-communication,HongKong,Hong Kong SAR,Hong Kong,City University of Hong Kong,MA in Communication and New Media,Media,62,,HKD,198000,total,12,months,6.5,79,,mid,2026-05-19
+sg-nus-msc-cs,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Computer Science,CS,8,,SGD,55000,total,12,months,6.5,90,,top,2026-05-19
+sg-ntu-wkwsci-ma-communication,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MA in Communication Studies,Media,12,,SGD,42000,total,12,months,6.5,90,,high,2026-05-19
+sg-smu-msc-computing,Singapore,Singapore,Singapore,Singapore Management University (SMU),MSc in Computing,CS|DataScience|MIS,511,,SGD,52000,total,12,months,6.5,90,,mid,2026-05-19
+uk-kcl-llm,UK,United Kingdom,London,King's College London (KCL),LLM (Master of Laws),Law,40,,GBP,35800,total,12,months,7.0,100,,high,2026-05-19
+uk-ucl-llm,UK,United Kingdom,London,University College London (UCL),LLM (Master of Laws),Law,9,,GBP,36500,total,12,months,7.5,109,,top,2026-05-19
+uk-lse-llm,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),LLM (Master of Laws),Law,56,,GBP,28900,total,12,months,7.0,100,,high,2026-05-19
+uk-edinburgh-llm,UK,United Kingdom,Edinburgh,The University of Edinburgh,LLM in Law,Law,34,,GBP,28000,total,12,months,7.0,100,,high,2026-05-19
+uk-manchester-llm,UK,United Kingdom,Manchester,The University of Manchester,LLM (Master of Laws),Law|Finance,35,,GBP,29500,total,12,months,7.0,100,,high,2026-05-19
+uk-ucl-ma-education,UK,United Kingdom,London,University College London (UCL),MA in Education,Education,9,,GBP,32100,total,12,months,7.0,96,,top,2026-05-19
+uk-oxford-msc-education,UK,United Kingdom,Oxford,University of Oxford,MSc in Education (Child Development and Education),Education,3,,GBP,32520,total,12,months,7.5,110,,top,2026-05-19
+uk-cambridge-mphil-education,UK,United Kingdom,Cambridge,University of Cambridge,MPhil in Education,Education,5,,GBP,32000,total,10,months,7.5,110,,top,2026-05-19
+uk-bristol-msc-education,UK,United Kingdom,Bristol,University of Bristol,MSc Education,Education,51,,GBP,28700,total,12,months,6.5,95,,mid,2026-05-19
+uk-kcl-ma-education,UK,United Kingdom,London,King's College London (KCL),MA Education,Education,40,,GBP,25200,total,12,months,7.0,100,,high,2026-05-19
+us-nyu-llm,US,United States,New York,New York University (NYU),LLM (Master of Laws),Law,43,32,USD,78000,total,12,months,7.0,100,,top,2026-05-19
+us-columbia-llm,US,United States,New York,Columbia University,LLM (Master of Laws),Law,34,15,USD,82000,total,12,months,7.0,100,,top,2026-05-19
+us-georgetown-llm,US,United States,Washington DC,Georgetown University,LLM in International Business and Economic Law,Law|Economics,301,24,USD,75000,total,12,months,7.0,100,,high,2026-05-19
+us-harvard-edm,US,United States,Cambridge,Harvard University,Ed.M. in Education Policy and Analysis,Education,4,3,USD,58000,total,12,months,7.0,100,,top,2026-05-19
+us-stanford-ma-education,US,United States,Stanford,Stanford University,"MA in Education (Policy, Organization and Leadership Studies)",Education,6,4,USD,62000,total,12,months,7.0,100,,top,2026-05-19
+us-columbia-ma-tesol,US,United States,New York,Columbia University,MA in TESOL (Teaching English to Speakers of Other Languages),Education,34,15,USD,68000,total,12,months,7.0,100,,top,2026-05-19
+us-penn-med,US,United States,Philadelphia,University of Pennsylvania,"M.S.Ed. in Teaching, Learning, and Leadership",Education,12,7,USD,60000,total,12,months,7.0,100,,top,2026-05-19
+hk-hku-llm,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),LLM in Common Law,Law,26,,HKD,220000,total,12,months,6.5,80,,top,2026-05-19
+hk-cuhk-llm,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),LLM in Common Law,Law,47,,HKD,180000,total,12,months,6.5,79,,high,2026-05-19
+hk-hku-med,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),MEd (Master of Education),Education,26,,HKD,198000,total,12,months,6.5,80,,top,2026-05-19
+hk-cuhk-med,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MA in Education,Education,47,,HKD,175000,total,12,months,6.5,79,,high,2026-05-19
+hk-eduhk-ma-education,HongKong,Hong Kong SAR,Hong Kong,The Education University of Hong Kong (EdUHK),MA in Education (various specializations),Education,530,,HKD,145000,total,12,months,6.5,79,,accessible,2026-05-19
+sg-nus-llm,Singapore,Singapore,Singapore,National University of Singapore (NUS),LLM (Master of Laws),Law,8,,SGD,45000,total,12,months,7.0,100,,top,2026-05-19
+sg-smu-llm,Singapore,Singapore,Singapore,Singapore Management University (SMU),Master of Laws (LLM),Law,511,,SGD,48000,total,12,months,6.5,90,,mid,2026-05-19
+sg-nus-med,Singapore,Singapore,Singapore,National University of Singapore (NUS),Master of Education (MEd),Education,8,,SGD,42000,total,12,months,6.5,90,,top,2026-05-19
+sg-ntu-ma-education,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MA in Education,Education,12,,SGD,38000,total,12,months,6.5,90,,high,2026-05-19
+uk-durham-llm,UK,United Kingdom,Durham,Durham University,LLM (Master of Laws),Law,89,,GBP,26900,total,12,months,7.0,100,,mid,2026-05-19
+uk-nottingham-ma-education,UK,United Kingdom,Nottingham,University of Nottingham,MA in Education,Education,97,,GBP,24300,total,12,months,6.5,90,,mid,2026-05-19
+us-usc-llm,US,United States,Los Angeles,University of Southern California (USC),LLM (Master of Laws),Law,116,28,USD,72000,total,12,months,7.0,100,,high,2026-05-19
+us-ucla-med,US,United States,Los Angeles,"University of California, Los Angeles (UCLA)",M.Ed. in Educational Leadership,Education,46,17,USD,55000,total,12,months,7.0,100,,high,2026-05-19
+hk-cityu-llm,HongKong,Hong Kong SAR,Hong Kong,City University of Hong Kong,Master of Laws (LLM),Law,62,,HKD,192000,total,12,months,6.5,79,,mid,2026-05-19
+uk-oxford-msc-statistical-science,UK,United Kingdom,Oxford,University of Oxford,MSc in Statistical Science,DataScience,3,,GBP,32520,total,12,months,7.5,110,,top,2026-05-19
+uk-cambridge-mphil-mlmi,UK,United Kingdom,Cambridge,University of Cambridge,MPhil in Machine Learning and Machine Intelligence,DataScience|CS,5,,GBP,35000,total,11,months,7.5,110,,top,2026-05-19
+uk-kcl-msc-data-science,UK,United Kingdom,London,King's College London (KCL),MSc Data Science,DataScience,40,,GBP,33250,total,12,months,7.0,100,,high,2026-05-19
+uk-edinburgh-msc-statistics-data-science,UK,United Kingdom,Edinburgh,The University of Edinburgh,MSc Statistics and Data Science,DataScience,34,,GBP,28000,total,12,months,7.0,100,,high,2026-05-19
+uk-manchester-msc-data-science,UK,United Kingdom,Manchester,The University of Manchester,MSc Data Science,DataScience,35,,GBP,31000,total,12,months,7.0,100,,high,2026-05-19
+uk-warwick-msc-statistics,UK,United Kingdom,Coventry,University of Warwick,MSc Statistics,DataScience,74,,GBP,30750,total,12,months,6.5,92,,mid,2026-05-19
+us-berkeley-mids,US,United States,Berkeley,"University of California, Berkeley",Master of Information and Data Science (MIDS),DataScience,12,15,USD,75000,total,20,months,7.0,100,,top,2026-05-19
+us-cmu-msds,US,United States,Pittsburgh,Carnegie Mellon University (CMU),Master of Science in Data Science (MSDS),DataScience|CS,52,20,USD,58000,total,16,months,7.0,100,,top,2026-05-19
+us-duke-mids,US,United States,Durham,Duke University,Master in Interdisciplinary Data Science (MIDS),DataScience,61,7,USD,65000,total,24,months,7.0,100,,top,2026-05-19
+us-ucla-ms-dse,US,United States,Los Angeles,"University of California, Los Angeles (UCLA)",Master of Science in Data Science Engineering,DataScience|CS,46,17,USD,52000,total,12,months,7.0,100,,high,2026-05-19
+hk-hku-msc-data-science,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),MSc in Data Science,DataScience,26,,HKD,288000,total,12,months,6.5,80,,top,2026-05-19
+hk-cuhk-msc-data-science,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MSc in Data Science,DataScience|BA,47,,HKD,260000,total,12,months,6.5,79,,high,2026-05-19
+sg-ntu-msc-data-science,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MSc in Data Science,DataScience,12,,SGD,45000,total,12,months,6.5,90,,high,2026-05-19
+uk-kcl-ma-global-media,UK,United Kingdom,London,King's College London (KCL),MA Global Media Industries,Media|Economics,40,,GBP,29800,total,12,months,7.0,100,,high,2026-05-19
+uk-goldsmiths-ma-media-communications,UK,United Kingdom,London,"Goldsmiths, University of London",MA in Media and Communications,Media,511,,GBP,22000,total,12,months,6.5,92,,mid,2026-05-19
+uk-leeds-ma-communication-media,UK,United Kingdom,Leeds,University of Leeds,MA Communication and Media,Media,82,,GBP,25500,total,12,months,6.5,92,,mid,2026-05-19
+uk-warwick-ma-global-media,UK,United Kingdom,Coventry,University of Warwick,MA in Global Media and Communication,Media,74,,GBP,27650,total,12,months,7.0,100,,mid,2026-05-19
+uk-cardiff-ma-journalism,UK,United Kingdom,Cardiff,Cardiff University,MA International Journalism,Media,181,,GBP,22900,total,12,months,7.0,100,,mid,2026-05-19
+us-columbia-ms-journalism,US,United States,New York,Columbia University,MS in Journalism,Media,34,15,USD,78000,total,12,months,7.0,100,,top,2026-05-19
+us-nyu-ms-journalism,US,United States,New York,New York University (NYU),MA in Journalism,Media,43,32,USD,72000,total,12,months,7.0,100,,top,2026-05-19
+us-georgetown-ma-communication,US,United States,Washington DC,Georgetown University,"MA in Communication, Culture and Technology (CCT)",Media,301,24,USD,62000,total,12,months,7.0,100,,high,2026-05-19
+hk-hku-ma-media-culture-creative-cities,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),"MA in Media, Culture and Creative Cities",Media|Economics,26,,HKD,198000,total,12,months,6.5,80,,top,2026-05-19
+hk-polyu-ma-communication,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong Polytechnic University (PolyU),MA in Communication and New Media,Media,65,,HKD,175000,total,12,months,6.5,79,,mid,2026-05-19
+sg-nus-ma-communication,Singapore,Singapore,Singapore,National University of Singapore (NUS),MA in Communications and New Media,Media,8,,SGD,42000,total,12,months,6.5,90,,top,2026-05-19
+uk-ucl-msc-hci,UK,United Kingdom,London,University College London (UCL),MSc Human-Computer Interaction,HCI|CS,9,,GBP,36500,total,12,months,7.0,96,,top,2026-05-19
+uk-goldsmiths-ma-interaction-design,UK,United Kingdom,London,"Goldsmiths, University of London",MA in Interaction Design,HCI,511,,GBP,24000,total,15,months,6.5,92,,mid,2026-05-19
+uk-loughborough-msc-ux-design,UK,United Kingdom,Loughborough,Loughborough University,MSc User Experience Design,HCI,224,,GBP,25500,total,12,months,6.5,92,,mid,2026-05-19
+us-cmu-mhci,US,United States,Pittsburgh,Carnegie Mellon University (CMU),Master of Human-Computer Interaction (MHCI),HCI,52,20,USD,58000,total,12,months,7.0,100,,top,2026-05-19
+us-gatech-ms-hci,US,United States,Atlanta,Georgia Institute of Technology,MS in Human-Computer Interaction,HCI,114,32,USD,42000,total,24,months,7.0,100,,top,2026-05-19
+us-uw-ms-hcde,US,United States,Seattle,University of Washington,MS in Human Centered Design and Engineering (HCDE),HCI,76,42,USD,48000,total,18,months,7.0,100,,high,2026-05-19
+us-umich-msi,US,United States,Ann Arbor,University of Michigan,Master of Science in Information (MSI) — HCI Specialization,HCI,33,20,USD,56000,total,24,months,7.0,100,,top,2026-05-19
+hk-polyu-msc-ux,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong Polytechnic University (PolyU),MSc in Multimedia and Entertainment Technology (Interaction Design stream),HCI|Media,65,,HKD,168000,total,12,months,6.5,79,,mid,2026-05-19
+sg-ntu-ma-design,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MA in Design (Interaction Design),HCI,12,,SGD,38000,total,12,months,6.5,90,,mid,2026-05-19
+us-uchicago-macss,US,United States,Chicago,University of Chicago,MA in Computational Social Science (MACSS),DataScience|PublicPolicy|SocialScience,13,6,USD,68700,total,21,months,7.0,104,optional,top,2026-05-19
+us-uchicago-mscapp,US,United States,Chicago,University of Chicago,MS in Computational Analysis and Public Policy (MSCAPP),DataScience|PublicPolicy|CS|Analytics,13,6,USD,64000,total,21,months,7.0,100,optional,top,2026-05-19
+us-uchicago-harris-mpp,US,United States,Chicago,University of Chicago,Master of Public Policy (MPP),PublicPolicy|Economics|Analytics,13,6,USD,61500,total,21,months,7.0,100,optional,top,2026-05-19
+us-uchicago-msads,US,United States,Chicago,University of Chicago,MS in Applied Data Science (MS-ADS / MSADS),DataScience|Analytics,13,6,USD,71000,total,15,months,7.0,104,optional,top,2026-05-19
+us-uchicago-booth-mif,US,United States,Chicago,University of Chicago,Master in Finance (MiF),Finance,13,6,USD,67980,total,10,months,7.0,104,True,top,2026-05-19
+us-uchicago-mpcs,US,United States,Chicago,University of Chicago,Masters Program in Computer Science (MPCS),CS|Analytics,13,6,USD,69000,total,12,months,7.0,104,optional,top,2026-05-19
+us-harvard-hks-mpp,US,United States,Cambridge,Harvard University,Master in Public Policy (MPP),PublicPolicy|Economics,4,3,USD,62000,total,24,months,7.0,100,True,top,2026-05-19
+us-harvard-ms-data-science,US,United States,Cambridge,Harvard University,SM in Data Science,DataScience|CS,4,3,USD,65500,total,18,months,7.5,100,False,top,2026-05-19
+us-stanford-ms-mse,US,United States,Stanford,Stanford University,MS in Management Science and Engineering (MS&E),Management|Analytics|CS|Finance,6,4,USD,65000,total,18,months,7.0,89,True,top,2026-05-19
+us-stanford-ms-data-science,US,United States,Stanford,Stanford University,MS in Statistics: Data Science,DataScience,6,4,USD,63000,total,18,months,7.0,89,optional,top,2026-05-19
+us-stanford-ma-media-studies,US,United States,Stanford,Stanford University,MA in Media Studies,Media,6,4,USD,62000,total,12,months,7.0,100,optional,top,2026-05-19
+us-mit-mfin,US,United States,Cambridge,Massachusetts Institute of Technology (MIT),Master of Finance (MFin),Finance|Quant,1,2,USD,93000,total,18,months,7.0,100,True,top,2026-05-19
+us-mit-dedp,US,United States,Cambridge,Massachusetts Institute of Technology (MIT),"MASc in Data, Economics, and Design of Policy (DEDP)",Economics|PublicPolicy|DataScience,1,2,USD,44000,total,10,months,7.0,100,optional,top,2026-05-19
+us-penn-mcit,US,United States,Philadelphia,University of Pennsylvania,Master of Computer and Information Technology (MCIT),CS,12,7,USD,78000,total,20,months,7.5,100,optional,top,2026-05-19
+us-penn-ms-data-science,US,United States,Philadelphia,University of Pennsylvania,MSE in Data Science,DataScience|CS,12,7,USD,78000,total,18,months,7.5,100,optional,top,2026-05-19
+us-penn-mbds,US,United States,Philadelphia,University of Pennsylvania,Master of Behavioral and Decision Sciences (MBDS),SocialScience|Economics|PublicPolicy|Analytics,12,7,USD,68000,total,12,months,7.0,100,optional,high,2026-05-19
+us-berkeley-mims,US,United States,Berkeley,"University of California, Berkeley",Master of Information Management and Systems (MIMS),MIS|DataScience|HCI|Management,12,15,USD,68000,total,21,months,7.0,90,False,top,2026-05-19
+us-berkeley-goldman-mpp,US,United States,Berkeley,"University of California, Berkeley",Master of Public Policy (MPP),PublicPolicy|Economics,12,15,USD,60000,total,21,months,7.0,90,optional,top,2026-05-19
+us-columbia-sipa-mpa,US,United States,New York,Columbia University,Master of Public Administration (MPA),PublicPolicy|Economics|Finance|Management,34,15,USD,72000,total,21,months,7.0,100,optional,top,2026-05-19
+us-columbia-ms-data-science,US,United States,New York,Columbia University,MS in Data Science,DataScience|CS,34,15,USD,76000,total,16,months,7.0,100,optional,top,2026-05-19
+us-columbia-ms-financial-economics,US,United States,New York,Columbia University,MS in Financial Economics,Finance|Economics,34,15,USD,84000,total,21,months,7.5,105,True,top,2026-05-19
+us-cornell-mpa,US,United States,Ithaca,Cornell University,Master of Public Administration (MPA),PublicPolicy|Management|Economics,16,12,USD,65000,total,21,months,7.0,100,optional,high,2026-05-19
+us-cornell-mps-info-sci,US,United States,Ithaca,Cornell University,Master of Professional Studies in Information Science (MPS in IS),MIS|HCI|DataScience,16,12,USD,66000,total,10,months,7.0,100,False,high,2026-05-19
+us-yale-jackson-mpp,US,United States,New Haven,Yale University,Master in Public Policy (MPP) in Global Affairs,PublicPolicy,21,4,USD,59000,total,21,months,7.0,100,optional,top,2026-05-19
+us-yale-ms-sds,US,United States,New Haven,Yale University,MS in Statistics and Data Science,DataScience,21,4,USD,51000,total,12,months,7.0,100,optional,top,2026-05-19
+us-duke-sanford-mpp,US,United States,Durham,Duke University,Master of Public Policy (MPP),PublicPolicy|Economics|Analytics,61,7,USD,62000,total,21,months,7.0,90,optional,high,2026-05-19
+us-brown-scm-data-science,US,United States,Providence,Brown University,ScM in Data Science,DataScience|CS,69,13,USD,72000,total,16,months,7.0,100,False,top,2026-05-19
+us-brown-mpa,US,United States,Providence,Brown University,Master of Public Affairs (MPA),PublicPolicy|Analytics,69,13,USD,68000,total,12,months,7.0,100,False,high,2026-05-19
+us-dartmouth-mem,US,United States,Hanover,Dartmouth College,Master of Engineering Management (MEM),Management|Analytics,247,13,USD,68000,total,15,months,7.0,100,optional,top,2026-05-19
+us-rice-mds,US,United States,Houston,Rice University,Master of Data Science (MDS),DataScience|CS,119,17,USD,62000,total,16,months,7.0,90,optional,high,2026-05-19
+us-rice-mcs,US,United States,Houston,Rice University,Master of Computer Science (MCS),CS,119,17,USD,62000,total,16,months,7.0,90,optional,high,2026-05-19
+us-vanderbilt-ms-data-science,US,United States,Nashville,Vanderbilt University,MS in Data Science,DataScience,250,17,USD,65000,total,21,months,7.0,100,False,high,2026-05-19
+us-washu-msba,US,United States,St. Louis,Washington University in St. Louis,MS in Business Analytics (MSBA),BA|MSBA|Analytics|Finance|FinTech,167,20,USD,73000,total,18,months,7.0,100,optional,high,2026-05-19
+us-notre-dame-msba,US,United States,Notre Dame,University of Notre Dame,MS in Business Analytics (MSBA),BA|MSBA|Analytics,294,20,USD,65000,total,10,months,7.0,100,optional,mid,2026-05-19
+us-ucsd-rady-msba,US,United States,La Jolla,"University of California, San Diego (UCSD)",MS in Business Analytics (MSBA),BA|MSBA|Analytics|Management,66,29,USD,64000,total,12,months,7.0,90,optional,high,2026-05-19
+us-uci-msba,US,United States,Irvine,"University of California, Irvine (UC Irvine)",MS in Business Analytics (MSBA),BA|MSBA|Analytics,293,32,USD,58000,total,12,months,7.0,90,optional,mid,2026-05-19
+us-uiuc-msim,US,United States,Champaign,University of Illinois Urbana-Champaign (UIUC),MS in Information Management (MSIM),MIS|DataScience|Management|Analytics,70,36,USD,44000,total,18,months,7.5,103,False,high,2026-05-19
+us-uiuc-mcs,US,United States,Champaign,University of Illinois Urbana-Champaign (UIUC),Master of Computer Science (MCS),CS,70,36,USD,48000,total,16,months,7.5,103,optional,top,2026-05-19
+us-bu-msba,US,United States,Boston,Boston University,MS in Business Analytics (MSBA),BA|MSBA|Analytics|DataScience,88,42,USD,66000,total,10,months,7.0,95,optional,mid,2026-05-19
+us-northeastern-ms-data-science,US,United States,Boston,Northeastern University,MS in Data Science,DataScience|CS,384,46,USD,59000,total,24,months,7.0,100,False,mid,2026-05-19
+us-northeastern-mscs,US,United States,Boston,Northeastern University,MS in Computer Science,CS,384,46,USD,59000,total,24,months,7.0,100,False,mid,2026-05-19
+us-umich-ford-mpp,US,United States,Ann Arbor,University of Michigan-Ann Arbor,Master of Public Policy (MPP),PublicPolicy|Economics,45,20,USD,56000,total,21,months,7.0,100,optional,high,2026-05-19
+us-nyu-wagner-mpa,US,United States,New York,New York University (NYU),MPA in Public and Nonprofit Management and Policy,PublicPolicy|Management|Finance|Analytics,43,32,USD,75000,total,21,months,7.0,100,optional,high,2026-05-19
+us-georgetown-msdspp,US,United States,"Washington, D.C.",Georgetown University,MS in Data Science for Public Policy (MS-DSPP),DataScience|PublicPolicy,301,24,USD,64000,total,21,months,7.5,100,optional,high,2026-05-19
+us-cmu-heinz-msppm,US,United States,Pittsburgh,Carnegie Mellon University,Master of Science in Public Policy & Management (MSPPM),PublicPolicy|Management|Analytics,52,20,USD,56000,total,21,months,6.5,100,True,top,2026-05-19
+uk-lbs-mfa,UK,United Kingdom,London,London Business School (LBS),Masters in Financial Analysis (MFA),Finance|Analytics,6,,GBP,48950,total,12,months,7.0,100,True,top,2026-05-19
+uk-lbs-mim,UK,United Kingdom,London,London Business School (LBS),Masters in Management (MiM),Management,6,,GBP,46500,total,12,months,7.0,100,True,top,2026-05-19
+uk-lbs-mam,UK,United Kingdom,London,London Business School (LBS),Masters in Analytics and Management (MAM),Analytics|BA|Management,6,,GBP,48950,total,12,months,7.0,100,True,top,2026-05-19
+uk-oxford-mpp,UK,United Kingdom,Oxford,University of Oxford,Master of Public Policy (MPP),PublicPolicy,3,,GBP,56460,total,12,months,7.5,110,False,top,2026-05-19
+uk-oxford-msc-social-data-science,UK,United Kingdom,Oxford,University of Oxford,MSc in Social Data Science,DataScience|SocialScience|CS,3,,GBP,36250,total,10,months,7.5,110,False,top,2026-05-19
+uk-cambridge-mphil-tech-policy,UK,United Kingdom,Cambridge,University of Cambridge,MPhil in Technology Policy,PublicPolicy|Management,5,,GBP,38640,total,9,months,7.5,110,False,top,2026-05-19
+uk-cambridge-mphil-finance-economics,UK,United Kingdom,Cambridge,University of Cambridge,MPhil in Finance and Economics,Finance|Economics,5,,GBP,39900,total,9,months,7.5,110,True,top,2026-05-19
+uk-imperial-msc-fintech,UK,United Kingdom,London,Imperial College London,MSc Financial Technology,Finance|FinTech|DataScience,2,,GBP,45000,total,12,months,7.0,100,optional,top,2026-05-19
+uk-imperial-msc-finance,UK,United Kingdom,London,Imperial College London,MSc Finance,Finance,2,,GBP,45500,total,12,months,7.0,100,optional,top,2026-05-19
+uk-lse-msc-data-science,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Data Science,DataScience|CS|Economics,56,,GBP,38000,total,12,months,7.0,100,optional,top,2026-05-19
+uk-lse-mpa,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),Master of Public Administration (MPA),PublicPolicy|Economics|Management,56,,GBP,35000,total,21,months,7.0,100,optional,top,2026-05-19
+uk-lse-mpp,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),Master of Public Policy (MPP),PublicPolicy,56,,GBP,44000,total,9,months,7.0,100,False,top,2026-05-19
+uk-ucl-msc-ds-public-policy,UK,United Kingdom,London,University College London (UCL),MSc Data Science and Public Policy,DataScience|PublicPolicy|Economics,9,,GBP,36500,total,12,months,7.0,96,False,top,2026-05-19
+uk-ucl-msc-business-analytics,UK,United Kingdom,London,University College London (UCL),MSc Business Analytics,BA|MSBA|Analytics|Management|CS,9,,GBP,43900,total,12,months,7.0,96,optional,top,2026-05-19
+uk-ucl-ma-digital-media,UK,United Kingdom,London,University College London (UCL),MA Digital Media,Media|Education,9,,GBP,33000,total,12,months,7.0,96,False,high,2026-05-19
+uk-edinburgh-msc-ai,UK,United Kingdom,Edinburgh,The University of Edinburgh,MSc Artificial Intelligence,CS|AI|DataScience,34,,GBP,43300,total,12,months,6.5,92,False,top,2026-05-19
+uk-edinburgh-mpp,UK,United Kingdom,Edinburgh,The University of Edinburgh,Master of Public Policy (MPP),PublicPolicy|Analytics,34,,GBP,30500,total,12,months,7.0,100,False,high,2026-05-19
+uk-warwick-msc-management,UK,United Kingdom,Coventry,University of Warwick,MSc Management,Management,74,,GBP,36950,total,12,months,7.0,100,optional,high,2026-05-19
+uk-manchester-msc-management,UK,United Kingdom,Manchester,University of Manchester,MSc Management,Management,35,,GBP,32000,total,12,months,7.0,100,False,high,2026-05-19
+uk-glasgow-msc-data-science,UK,United Kingdom,Glasgow,University of Glasgow,MSc Data Science,DataScience|CS,79,,GBP,33210,total,12,months,6.5,90,False,mid,2026-05-19
+uk-glasgow-msc-international-strategic-marketing,UK,United Kingdom,Glasgow,University of Glasgow,MSc International Strategic Marketing,MKT,79,,GBP,33210,total,12,months,6.5,90,False,mid,2026-05-19
+uk-durham-msc-business-analytics,UK,United Kingdom,Durham,Durham University,MSc Business Analytics,BA|MSBA|Analytics|CS,94,,GBP,34000,total,12,months,6.5,92,False,mid,2026-05-19
+uk-durham-msc-management,UK,United Kingdom,Durham,Durham University,MSc Management,Management,94,,GBP,34000,total,12,months,6.5,92,False,mid,2026-05-19
+uk-bath-msc-business-analytics,UK,United Kingdom,Bath,University of Bath,MSc Business Analytics,BA|MSBA|Analytics|Management,132,,GBP,32500,total,12,months,7.0,100,False,mid,2026-05-19
+uk-southampton-msc-data-science,UK,United Kingdom,Southampton,University of Southampton,MSc Data Science,DataScience|CS,87,,GBP,33500,total,12,months,6.5,92,False,mid,2026-05-19
+hk-hku-mj,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),Master of Journalism (MJ),Media,11,,HKD,230000,total,12,months,7.0,95,False,top,2026-05-19
+hk-hku-mpa,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),Master of Public Administration (MPA),PublicPolicy|Management,11,,HKD,210000,total,12,months,6.5,80,False,high,2026-05-19
+hk-hku-msc-fintech,HongKong,Hong Kong SAR,Hong Kong,The University of Hong Kong (HKU),MSc in Financial Technology and Data Analytics,Finance|FinTech|DataScience|CS|Law|Analytics,11,,HKD,390000,total,12,months,6.5,80,False,top,2026-05-19
+hk-cuhk-msc-finance,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MSc in Finance,Finance,32,,HKD,440000,total,12,months,6.5,79,True,top,2026-05-19
+hk-cuhk-ma-global-communication,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MA in Global Communication,Media,32,,HKD,195000,total,12,months,6.5,79,False,high,2026-05-19
+hk-cuhk-msc-fintech,HongKong,Hong Kong SAR,Hong Kong,The Chinese University of Hong Kong (CUHK),MSc in Financial Technology,Finance|FinTech|CS|DataScience,32,,HKD,330000,total,12,months,6.5,79,False,high,2026-05-19
+hk-hkust-msc-fintech,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in Financial Technology,Finance|FinTech|DataScience,44,,HKD,390000,total,12,months,6.5,80,optional,top,2026-05-19
+hk-hkust-msc-economics,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in Economics,Economics,44,,HKD,310000,total,12,months,6.5,80,optional,top,2026-05-19
+hk-hkust-mpp,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong University of Science and Technology (HKUST),Master of Public Policy (MPP),PublicPolicy,44,,HKD,336000,total,24,months,6.5,80,False,high,2026-05-19
+hk-cityu-msc-data-science,HongKong,Hong Kong SAR,Hong Kong,City University of Hong Kong,MSc in Data Science,DataScience|CS,63,,HKD,280000,total,12,months,6.5,79,False,high,2026-05-19
+hk-polyu-msc-data-science-analytics,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong Polytechnic University (PolyU),MSc in Data Science and Analytics,DataScience|Analytics,54,,HKD,290000,total,12,months,6.0,80,False,mid,2026-05-19
+hk-polyu-msc-business-analytics,HongKong,Hong Kong SAR,Hong Kong,The Hong Kong Polytechnic University (PolyU),MSc in Business Analytics,BA|MSBA|Analytics|Management,54,,HKD,336000,total,12,months,6.0,80,False,mid,2026-05-19
+hk-hkbu-ma-communication,HongKong,Hong Kong SAR,Hong Kong,Hong Kong Baptist University (HKBU),MA in Communication,Media,244,,HKD,170000,total,12,months,6.5,79,False,mid,2026-05-19
+hk-hkbu-msc-dabe,HongKong,Hong Kong SAR,Hong Kong,Hong Kong Baptist University (HKBU),MSc in Data Analytics and Business Economics,DataScience|Analytics|Economics,244,,HKD,238000,total,12,months,6.5,79,False,mid,2026-05-19
+sg-nus-lkyspp-mpp,Singapore,Singapore,Singapore,National University of Singapore (NUS),Master in Public Policy (MPP),PublicPolicy|Economics,8,,SGD,54000,total,24,months,7.0,100,False,top,2026-05-19
+sg-nus-msc-dsml,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Data Science and Machine Learning,DataScience|CS,8,,SGD,54000,total,12,months,6.0,85,False,top,2026-05-19
+sg-nus-msc-qfin,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Quantitative Finance,Finance|Quant|Management,8,,SGD,55000,total,12,months,6.0,85,optional,top,2026-05-19
+sg-nus-msc-dfin,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Digital Financial Technology,Finance|FinTech|CS,8,,SGD,58000,total,18,months,6.5,90,optional,top,2026-05-19
+sg-ntu-msc-ai,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MSc in Artificial Intelligence,CS|AI|DataScience,12,,SGD,52000,total,12,months,6.5,100,False,top,2026-05-19
+sg-ntu-mmc,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),Master of Media and Communication (MMC),Media,12,,SGD,43000,total,12,months,7.0,100,False,high,2026-05-19
+sg-ntu-msc-analytics,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MSc in Analytics,Analytics|DataScience|BA|Finance,12,,SGD,50000,total,12,months,6.5,90,False,high,2026-05-19
+sg-smu-mitb,Singapore,Singapore,Singapore,Singapore Management University (SMU),Master of IT in Business (MITB),MIS|DataScience|BA|FinTech|Analytics,511,,SGD,51000,total,12,months,6.5,90,optional,high,2026-05-19
+sg-smu-mqf,Singapore,Singapore,Singapore,Singapore Management University (SMU),MSc in Quantitative Finance (MQF),Finance|Quant|Management,511,,SGD,50000,total,12,months,6.5,90,optional,high,2026-05-19
+sg-smu-mim,Singapore,Singapore,Singapore,Singapore Management University (SMU),MSc in Management (MiM),Management,511,,SGD,49000,total,18,months,6.5,90,optional,mid,2026-05-19
+sg-sutd-mtd,Singapore,Singapore,Singapore,Singapore University of Technology and Design (SUTD),Master of Science in Technology and Design (MTD),CS|HCI|Management|DataScience,519,,SGD,46000,total,12,months,6.5,90,False,mid,2026-05-19
+us-princeton-mfin,US,United States,Princeton,Princeton University,Master in Finance (MFin),Finance|Quant,25,1,USD,130000,total,24,months,7.5,100,True,top,2026-12-05
+us-princeton-mpa,US,United States,Princeton,Princeton University,Master in Public Affairs (MPA — SPIA),PublicPolicy|Economics,25,1,USD,128000,total,21,months,7.5,105,True,top,2026-12-05
+us-mit-scm,US,United States,Cambridge,Massachusetts Institute of Technology (MIT),Master of Applied Science in Supply Chain Management (SCM),Management|Analytics,1,2,USD,89000,total,10,months,7.5,100,True,top,2026-12-05
+us-mit-mcp,US,United States,Cambridge,Massachusetts Institute of Technology (MIT),Master in City Planning (MCP),PublicPolicy|SocialScience|Analytics,1,2,USD,126000,total,24,months,7.0,100,False,top,2026-12-05
+us-harvard-cse,US,United States,Cambridge,Harvard University,MS in Computational Science and Engineering (CSE),CS|DataScience,4,3,USD,65500,total,12,months,7.5,100,False,top,2026-12-05
+us-harvard-hks-mpa,US,United States,Cambridge,Harvard University,Master in Public Administration (MPA — HKS),PublicPolicy|Management,4,3,USD,124000,total,24,months,7.0,100,True,top,2026-12-05
+us-stanford-mscs,US,United States,Stanford,Stanford University,MS in Computer Science (MSCS),CS|AI,6,4,USD,92000,total,18,months,7.0,89,False,top,2026-12-05
+us-stanford-msfm,US,United States,Stanford,Stanford University,MS in Financial Mathematics (MSFM),Finance|Quant,6,4,USD,94000,total,18,months,7.0,89,True,top,2026-12-05
+us-stanford-mip,US,United States,Stanford,Stanford University,MA in International Policy (MIP),PublicPolicy|Economics,6,4,USD,118000,total,21,months,7.0,100,True,top,2026-12-05
+us-uchicago-msfm,US,United States,Chicago,University of Chicago,MS in Financial Mathematics (MSFM),Finance|Quant,13,6,USD,79000,total,15,months,7.0,100,optional,top,2026-12-05
+us-uchicago-cir,US,United States,Chicago,University of Chicago,MA in International Relations (CIR),PublicPolicy|SocialScience|Economics,13,6,USD,68700,total,12,months,7.0,104,optional,top,2026-12-05
+us-yale-mem,US,United States,New Haven,Yale University,Master of Environmental Management (MEM),Management|PublicPolicy|Finance|Economics,21,4,USD,106000,total,24,months,7.0,100,optional,top,2026-12-05
+us-penn-mssp-da,US,United States,Philadelphia,University of Pennsylvania,MS in Social Policy + Data Analytics (MSSP+DA / SPDA),PublicPolicy|DataScience|SocialScience|Analytics,12,7,USD,72000,total,12,months,7.5,100,optional,high,2026-12-05
+us-penn-mse-cis,US,United States,Philadelphia,University of Pennsylvania,MSE in Computer and Information Science (MSE CIS),CS,12,7,USD,78000,total,18,months,7.5,100,optional,top,2026-12-05
+us-duke-mms,US,United States,Durham,Duke University,Master of Management Studies: Foundations of Business (MMS),Management,61,7,USD,71000,total,10,months,7.0,100,True,top,2026-12-05
+us-duke-meng-fintech,US,United States,Durham,Duke University,MEng in Financial Technology (MEng FinTech),FinTech|Finance|CS,61,7,USD,72000,total,18,months,7.0,90,optional,high,2026-12-05
+us-northwestern-mem,US,United States,Evanston,Northwestern University,Master of Engineering Management (MEM),Management|Analytics|BA,42,7,USD,68000,total,15,months,7.5,100,optional,high,2026-12-05
+us-northwestern-mscs,US,United States,Evanston,Northwestern University,MS in Computer Science (MSCS),CS|AI|HCI,42,7,USD,69000,total,15,months,7.0,90,optional,top,2026-12-05
+us-jhu-msbarm,US,United States,Baltimore,Johns Hopkins University,"MS in Business Analytics and Artificial Intelligence (MSBA & AI, formerly MSBARM)",BA|MSBA|Analytics|Management|AI,25,7,USD,88000,total,12,months,7.0,100,optional,high,2026-12-05
+us-jhu-sais-mief,US,United States,"Washington, D.C.",Johns Hopkins University,MA in International Economics and Finance (MIEF — SAIS),Economics|Finance,25,7,USD,72000,total,11,months,7.0,100,optional,high,2026-12-05
+us-columbia-qmss,US,United States,New York,Columbia University,MS in Quantitative Methods in the Social Sciences (QMSS),DataScience|SocialScience|Analytics|Economics,38,15,USD,72000,total,12,months,7.5,100,optional,high,2026-12-05
+us-columbia-msfe-ieor,US,United States,New York,Columbia University,MS in Financial Engineering (MSFE),Finance|Quant,38,15,USD,92000,total,12,months,7.0,100,optional,top,2026-12-05
+us-columbia-mscs,US,United States,New York,Columbia University,MS in Computer Science (MSCS),CS|AI,38,15,USD,78000,total,16,months,7.0,100,optional,top,2026-12-05
+us-cornell-cfem-mfe,US,United States,Ithaca,Cornell University,MEng in Financial Engineering (CFEM MFE),Finance|Quant,16,12,USD,96000,total,18,months,7.0,100,optional,top,2026-12-05
+us-cornell-meng-cs,US,United States,Ithaca,Cornell University,MEng in Computer Science (MEng CS),CS,16,12,USD,68000,total,10,months,7.0,100,False,top,2026-12-05
+us-brown-prime,US,United States,Providence,Brown University,ScM in Innovation Management and Entrepreneurship (PRIME),Management|Strategy,69,13,USD,71000,total,12,months,7.0,90,optional,high,2026-12-05
+us-dartmouth-mscs,US,United States,Hanover,Dartmouth College,MS in Computer Science (MSCS),CS|AI,247,13,USD,68000,total,18,months,7.0,100,optional,top,2026-12-05
+us-rice-mstat,US,United States,Houston,Rice University,MS in Statistics (MStat),DataScience|Analytics,119,17,USD,56000,total,18,months,7.0,90,optional,high,2026-12-05
+us-vanderbilt-owen-msf,US,United States,Nashville,Vanderbilt University,MS in Finance (Owen MSF),Finance,250,17,USD,72000,total,10,months,7.0,100,True,high,2026-12-05
+us-washu-olin-msf,US,United States,St. Louis,Washington University in St. Louis,MS in Finance (Olin MSF),Finance|Quant|Management,167,20,USD,74000,total,14,months,7.0,100,optional,high,2026-12-05
+us-washu-msdas,US,United States,St. Louis,Washington University in St. Louis,MS in Data Analytics and Statistics (MSDAS),DataScience|Analytics,167,20,USD,62000,total,18,months,7.0,100,optional,high,2026-12-05
+us-notre-dame-msf,US,United States,Notre Dame,University of Notre Dame,MS in Finance (Mendoza MSF),Finance|Management,294,20,USD,68000,total,10,months,7.0,100,optional,high,2026-12-05
+us-berkeley-haas-mfe,US,United States,Berkeley,"University of California, Berkeley",Master of Financial Engineering (Haas MFE),Finance|Quant|DataScience,12,15,USD,89000,total,12,months,7.0,90,True,top,2026-12-05
+us-berkeley-manalytics,US,United States,Berkeley,"University of California, Berkeley",Master of Analytics (IEOR MAnalytics),Analytics|BA|DataScience,12,15,USD,72000,total,11,months,7.0,90,False,top,2026-12-05
+us-ucla-anderson-mfe,US,United States,Los Angeles,"University of California, Los Angeles (UCLA)",Master of Financial Engineering (Anderson MFE),Finance|Quant|Management,46,17,USD,84000,total,15,months,7.0,87,True,top,2026-12-05
+us-ucla-mqe,US,United States,Los Angeles,"University of California, Los Angeles (UCLA)",Master of Quantitative Economics (MQE),Economics|Analytics|DataScience|Finance|PublicPolicy,46,17,USD,68000,total,12,months,7.0,87,True,high,2026-12-05
+us-cmu-mscf,US,United States,Pittsburgh,Carnegie Mellon University,MS in Computational Finance (MSCF),Finance|Quant|CS,52,20,USD,104000,total,16,months,7.5,100,True,top,2026-12-05
+us-cmu-msml,US,United States,Pittsburgh,Carnegie Mellon University,MS in Machine Learning (MSML),CS|AI|DataScience,52,20,USD,84000,total,16,months,7.5,100,True,top,2026-12-05
+us-umich-mads,US,United States,Ann Arbor,University of Michigan-Ann Arbor,Master of Applied Data Science (MADS),DataScience|Analytics,45,20,USD,56000,total,16,months,7.0,100,False,high,2026-12-05
+us-umich-quant,US,United States,Ann Arbor,University of Michigan-Ann Arbor,MS in Quantitative Finance and Risk Management (Quant),Finance|Quant|Management,45,20,USD,82000,total,18,months,6.5,84,optional,top,2026-12-05
+us-ut-austin-msf,US,United States,Austin,The University of Texas at Austin,MS in Finance (McCombs MSF),Finance,68,30,USD,56000,total,10,months,6.5,79,optional,high,2026-12-05
+us-ut-austin-msds,US,United States,Austin,The University of Texas at Austin,MS in Data Science (MSDS),DataScience|CS,68,30,USD,46000,total,18,months,6.5,79,optional,high,2026-12-05
+us-ut-austin-mscs,US,United States,Austin,The University of Texas at Austin,MS in Computer Science (MSCS),CS|AI,68,30,USD,42000,total,24,months,6.5,79,False,top,2026-12-05
+us-uva-msds,US,United States,Charlottesville,University of Virginia,MS in Data Science (MSDS),DataScience|Analytics,275,26,USD,60000,total,11,months,7.0,90,False,high,2026-12-05
+us-uva-batten-mpp,US,United States,Charlottesville,University of Virginia,Master of Public Policy (Batten MPP),PublicPolicy|Management|Analytics,275,26,USD,64000,total,21,months,7.0,90,optional,high,2026-12-05
+us-unc-msds,US,United States,Chapel Hill,University of North Carolina at Chapel Hill,MS in Data Science (MSDS),DataScience|CS,140,26,USD,52000,total,18,months,7.0,90,optional,high,2026-12-05
+us-unc-mac,US,United States,Chapel Hill,University of North Carolina at Chapel Hill,Master of Accounting (Kenan-Flagler MAC),Finance|Management,140,26,USD,65000,total,12,months,7.0,100,optional,high,2026-12-05
+us-unc-mpp,US,United States,Chapel Hill,University of North Carolina at Chapel Hill,Master of Public Policy (MPP),PublicPolicy|Economics|Education|Analytics,140,26,USD,56000,total,21,months,7.0,90,optional,mid,2026-12-05
+us-emory-mscs,US,United States,Atlanta,Emory University,MS in Computer Science (MSCS),CS|AI,182,24,USD,58000,total,21,months,7.0,90,optional,high,2026-12-05
+us-georgetown-ma-econ,US,United States,"Washington, D.C.",Georgetown University,MA in Economics,Economics,301,24,USD,66000,total,18,months,7.5,100,True,high,2026-12-05
+us-nyu-courant-mathfin,US,United States,New York,New York University (NYU),MS in Mathematics in Finance (Courant MathFin),Finance|Quant,43,32,USD,88000,total,18,months,7.0,100,optional,top,2026-12-05
+us-nyu-tandon-mfe,US,United States,New York,New York University (NYU),MS in Financial Engineering (Tandon MFE),Finance|Quant|FinTech,43,32,USD,78000,total,18,months,7.0,90,optional,high,2026-12-05
+us-usc-msads,US,United States,Los Angeles,University of Southern California (USC),MS in Applied Data Science (MSADS),DataScience|CS,146,28,USD,76000,total,21,months,6.5,90,False,high,2026-12-05
+us-usc-mscs,US,United States,Los Angeles,University of Southern California (USC),MS in Computer Science (MSCS),CS|AI|DataScience,146,28,USD,76000,total,21,months,6.5,90,False,high,2026-12-05
+us-gatech-qcf,US,United States,Atlanta,Georgia Institute of Technology,MS in Quantitative and Computational Finance (QCF),Finance|Quant|CS,114,32,USD,54000,total,18,months,7.0,100,True,top,2026-12-05
+us-ucsd-msds,US,United States,La Jolla,"University of California, San Diego (UCSD)",MS in Data Science (HDSI MSDS),DataScience|CS,66,29,USD,54000,total,18,months,7.0,85,optional,high,2026-12-05
+us-ucsd-rady-mfin,US,United States,La Jolla,"University of California, San Diego (UCSD)",Master of Finance (Rady MFin),Finance|Quant|Management|Analytics,66,29,USD,66000,total,12,months,7.0,85,optional,high,2026-12-05
+us-uci-mds,US,United States,Irvine,"University of California, Irvine (UC Irvine)",Master of Data Science (MDS),DataScience|CS,293,32,USD,56000,total,15,months,7.0,80,False,mid,2026-12-05
+us-uci-merage-mfin,US,United States,Irvine,"University of California, Irvine (UC Irvine)",Master of Finance (Merage MFin),Finance|Management|Analytics,293,32,USD,62000,total,12,months,7.0,80,optional,mid,2026-12-05
+us-ucdavis-msba,US,United States,Davis,"University of California, Davis (UC Davis)",MS in Business Analytics (MSBA),BA|MSBA|Analytics|Management,114,32,USD,67000,total,12,months,7.0,100,optional,high,2026-12-05
+us-ucdavis-ms-stats,US,United States,Davis,"University of California, Davis (UC Davis)",MS in Statistics,DataScience|Analytics,114,32,USD,52000,total,18,months,7.0,80,optional,high,2026-12-05
+us-uiuc-gies-msf,US,United States,Champaign,University of Illinois Urbana-Champaign (UIUC),MS in Finance (Gies MSF),Finance|Quant|Management,70,36,USD,66000,total,15,months,7.5,103,optional,high,2026-12-05
+us-uiuc-ms-stats,US,United States,Champaign,University of Illinois Urbana-Champaign (UIUC),MS in Statistics,DataScience|Analytics,70,36,USD,48000,total,18,months,7.5,103,False,high,2026-12-05
+us-uw-foster-msba,US,United States,Seattle,University of Washington,MS in Business Analytics (Foster MSBA),BA|MSBA|Analytics,76,42,USD,56000,total,12,months,7.0,92,optional,high,2026-12-05
+us-uw-msds,US,United States,Seattle,University of Washington,MS in Data Science (MSDS),DataScience|CS,76,42,USD,58000,total,18,months,7.0,92,False,top,2026-12-05
+us-wisconsin-msds,US,United States,Madison,University of Wisconsin-Madison,MS in Data Science (MSDS),DataScience|CS,116,36,USD,51000,total,18,months,7.0,92,False,high,2026-12-05
+us-wisconsin-msba,US,United States,Madison,University of Wisconsin-Madison,MS in Business Analytics (MSBA),BA|MSBA|Analytics,116,36,USD,54000,total,12,months,7.0,92,optional,mid,2026-12-05
+us-bu-msds,US,United States,Boston,Boston University,MS in Data Science (MSDS),DataScience|CS|Finance|FinTech,88,42,USD,67000,total,12,months,7.0,90,optional,high,2026-12-05
+us-bu-msfm,US,United States,Boston,Boston University,MS in Financial Management (MSFM),Finance|Management|Analytics,88,42,USD,65000,total,16,months,6.5,84,optional,mid,2026-12-05
+us-bc-ms-econ,US,United States,Chestnut Hill,Boston College,MS in Applied Economics,Economics|Analytics|Finance|DataScience,631,36,USD,56000,total,16,months,7.0,100,optional,mid,2026-12-05
+us-northeastern-msba,US,United States,Boston,Northeastern University,MS in Business Analytics (MSBA),BA|MSBA|Analytics,384,46,USD,58000,total,12,months,7.0,100,optional,mid,2026-12-05
+us-purdue-msbaim,US,United States,West Lafayette,Purdue University,MS in Business Analytics and Information Management (MSBAIM),BA|MSBA|MIS|Management|DataScience|Analytics,88,46,USD,46000,total,11,months,6.5,80,optional,high,2026-12-05
+us-purdue-mscs,US,United States,West Lafayette,Purdue University,MS in Computer Science (MSCS),CS|AI,88,46,USD,44000,total,21,months,6.5,80,optional,high,2026-12-05
+us-umd-smith-msba,US,United States,College Park,"University of Maryland, College Park",MS in Business Analytics (Smith MSBA),BA|MSBA|Analytics,207,42,USD,56000,total,16,months,7.0,96,optional,mid,2026-12-05
+us-umd-smith-mqf,US,United States,College Park,"University of Maryland, College Park",MS in Quantitative Finance (Smith MQF),Finance|Quant,207,42,USD,62000,total,16,months,7.0,96,optional,high,2026-12-05
+us-umd-msds,US,United States,College Park,"University of Maryland, College Park",MS in Data Science (MSDS),DataScience|CS,207,42,USD,49000,total,18,months,7.0,96,optional,high,2026-12-05
+us-rochester-simon-msba,US,United States,Rochester,University of Rochester,MS in Business Analytics (Simon MSBA),BA|MSBA|Analytics|Economics,236,46,USD,84000,total,15,months,7.0,100,optional,high,2026-12-05
+us-rochester-simon-msf,US,United States,Rochester,University of Rochester,MS in Finance (Simon MSF),Finance|Quant,236,46,USD,84000,total,15,months,7.0,100,optional,high,2026-12-05
+us-rochester-simon-msma,US,United States,Rochester,University of Rochester,MS in Marketing Analytics (Simon MSMA),MKT|Analytics|BA|Economics|DataScience,236,46,USD,84000,total,15,months,7.0,100,optional,mid,2026-12-05
+us-brandeis-msba,US,United States,Waltham,Brandeis University,MS in Business Analytics (MSBA),BA|MSBA|Analytics,741,63,USD,62000,total,16,months,7.0,100,optional,mid,2026-12-05
+us-brandeis-maief,US,United States,Waltham,Brandeis University,MA in International Economics and Finance (MAIEF),Economics|Finance|Analytics,741,63,USD,104000,total,21,months,7.0,100,optional,mid,2026-12-05
+us-tufts-msds,US,United States,Medford,Tufts University,MS in Data Science (MSDS),DataScience|CS,334,36,USD,56000,total,18,months,6.5,90,optional,high,2026-12-05
+us-tufts-fletcher-mald,US,United States,Medford,Tufts University,Master of Arts in Law and Diplomacy (Fletcher MALD),PublicPolicy|Law|Economics|Finance,334,36,USD,112000,total,21,months,7.0,100,optional,high,2026-12-05
+us-fordham-msqf,US,United States,New York,Fordham University,MS in Quantitative Finance (MSQF),Finance|Quant,1001,91,USD,68000,total,16,months,7.0,100,optional,mid,2026-12-05
+us-fordham-msba,US,United States,New York,Fordham University,MS in Business Analytics (MSBA),BA|MSBA|Analytics|Finance|FinTech,1001,91,USD,64000,total,12,months,7.0,100,optional,accessible,2026-12-05
+us-fordham-msmi,US,United States,New York,Fordham University,MS in Marketing Intelligence (MSMI),MKT|Analytics|BA,1001,91,USD,64000,total,12,months,7.0,100,optional,accessible,2026-12-05
+us-gwu-msba,US,United States,"Washington, D.C.",George Washington University,MS in Business Analytics (MSBA),BA|MSBA|Analytics,358,63,USD,64000,total,16,months,7.0,100,optional,mid,2026-12-05
+us-gwu-trachtenberg-mpp,US,United States,"Washington, D.C.",George Washington University,Master of Public Policy (Trachtenberg MPP),PublicPolicy|Economics,358,63,USD,78000,total,21,months,7.0,100,optional,mid,2026-12-05
+us-columbia-sps-msaa,US,United States,New York,Columbia University,MS in Applied Analytics (MSAA),Analytics|BA|DataScience|Management,34,15,USD,102888,total,16,months,7.0,100,optional,high,2026-12-05
+us-columbia-seas-msai,US,United States,New York,Columbia University,"MS in Artificial Intelligence (MSAI, on-campus)",AI|CS|DataScience,34,15,USD,86000,total,16,months,7.0,100,optional,top,2026-12-05
+us-columbia-ieor-msor,US,United States,New York,Columbia University,MS in Operations Research (MSOR),Analytics|Quant|DataScience|Management|Finance,34,15,USD,85800,total,12,months,7.0,100,optional,top,2026-12-05
+us-penn-mse-systems-engineering,US,United States,Philadelphia,University of Pennsylvania,MSE in Systems Engineering (SE),Management|Analytics|CS|DataScience,12,7,USD,88250,total,18,months,7.5,100,optional,top,2026-12-05
+us-cornell-tech-orie-meng,US,United States,New York City,Cornell University,MEng in Operations Research and Information Engineering (ORIE),Analytics|BA|DataScience|Quant,16,12,USD,73946,total,12,months,7.0,100,optional,top,2026-12-05
+us-cmu-mssm,US,United States,Mountain View,Carnegie Mellon University,MS in Software Management (MSSM),Management|CS|MIS,52,20,USD,92265,total,16,months,7.5,100,optional,top,2026-12-05
+us-cmu-heinz-aim,US,United States,Pittsburgh,Carnegie Mellon University,MS in Artificial Intelligence Systems Management (AIM / MSAISM),AI|MIS|Management|DataScience|CS,52,20,USD,82500,total,16,months,7.0,100,True,top,2026-12-05
+us-uchicago-booth-mim,US,United States,Chicago,University of Chicago,Master in Management (Booth MiM),Management|Finance|Analytics,13,6,USD,70296,total,10,months,7.0,100,True,top,2026-12-05
+us-berkeley-macss,US,United States,Berkeley,"University of California, Berkeley",Master of Computational Social Science (MaCSS),SocialScience|DataScience|Analytics,12,15,USD,64000,total,12,months,7.0,90,optional,top,2026-12-05
+us-berkeley-ieor-meng,US,United States,Berkeley,"University of California, Berkeley",MEng in Industrial Engineering & Operations Research — MS&E Track (IEOR MEng),Management|Analytics|DataScience|Quant|Finance|FinTech,12,15,USD,65000,total,9,months,7.0,90,True,top,2026-12-05
+us-uiuc-gies-msba,US,United States,Champaign,University of Illinois Urbana-Champaign (UIUC),MS in Business Analytics (Gies MSBA),BA|MSBA|Analytics|DataScience,70,36,USD,48000,total,9,months,7.5,103,optional,high,2026-12-05
+sg-nus-iss-mtech-ebac,Singapore,Singapore,Singapore,National University of Singapore (NUS),Master of Technology in Enterprise Business Analytics (MTech EBAC),BA|Analytics|DataScience|AI,8,,SGD,56000,total,12,months,6.5,85,False,high,2026-12-05
+sg-nus-msc-ai-innovation,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Artificial Intelligence and Innovation (MSc AI&I),AI|CS|Management|DataScience,8,,SGD,58860,total,12,months,6.5,85,False,top,2026-12-05
+sg-nus-msc-strategic-analysis-innovation,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Strategic Analysis and Innovation (MSI),Management|Strategy|Analytics,8,,SGD,77390,total,12,months,7.0,100,optional,top,2026-12-05
+sg-ntu-msc-tip,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MSc in Technopreneurship and Innovation (MSc TIP),Management|Strategy,12,,SGD,60000,total,12,months,6.5,90,False,high,2026-12-05
+hk-hku-msc-innovation-technology,HongKong,Hong Kong,Hong Kong,The University of Hong Kong (HKU),Master of Science in Innovation and Technology (MSc(I&T)),Management|CS|AI,11,,HKD,330000,total,12,months,6.0,80,False,top,2026-12-05
+hk-hku-maib,HongKong,Hong Kong,Hong Kong,The University of Hong Kong (HKU),Master of Artificial Intelligence in Business (MAIB),AI|BA|Analytics|Management|CS,11,,HKD,508000,total,12,months,6.5,80,optional,top,2026-12-05
+hk-hku-msc-ecom-icomp,HongKong,Hong Kong,Hong Kong,The University of Hong Kong (HKU),MSc in Electronic Commerce and Internet Computing (MSc(ECom&IComp)),CS|MIS|FinTech|DataScience|Finance,11,,HKD,334800,total,12,months,6.0,80,False,high,2026-12-05
+us-mit-sloan-msms,US,United States,Cambridge,Massachusetts Institute of Technology (MIT),Master of Science in Management Studies (MSMS),Management|Strategy|Analytics,1,2,USD,91892,total,9,months,7.0,100,True,top,2026-12-05
+us-columbia-ieor-mse,US,United States,New York,Columbia University,MS in Management Science and Engineering (MS&E),Management|Analytics|BA|Quant,34,15,USD,102700,total,12,months,7.0,100,optional,top,2026-12-05
+us-columbia-sps-erm,US,United States,New York,Columbia University,MS in Enterprise Risk Management (ERM),Finance|Management|Quant,34,15,USD,102888,total,16,months,7.0,100,optional,high,2026-12-05
+us-cmu-miips,US,United States,Pittsburgh,Carnegie Mellon University,Master of Integrated Innovation for Products & Services (MIIPS),Management|HCI|CS,52,20,USD,74000,total,16,months,7.5,100,optional,top,2026-12-05
+us-cmu-heinz-mism-bida,US,United States,Pittsburgh,Carnegie Mellon University,MISM: Business Intelligence & Data Analytics (MISM-BIDA),MIS|BA|Analytics|DataScience|AI|Management,52,20,USD,85000,total,16,months,7.0,100,True,top,2026-12-05
+us-cmu-lti-mcds,US,United States,Pittsburgh,Carnegie Mellon University,Master of Computational Data Science (MCDS),DataScience|CS|AI,52,20,USD,87000,total,16,months,7.5,100,True,top,2026-12-05
+us-cmu-lti-msaii,US,United States,Pittsburgh,Carnegie Mellon University,MS in Artificial Intelligence and Innovation (MSAII),AI|CS|DataScience,52,20,USD,89000,total,16,months,7.5,100,True,top,2026-12-05
+us-northwestern-kellogg-msms,US,United States,Evanston,Northwestern University,MS in Management Studies (Kellogg MSMS),Management|Strategy|Finance,42,7,USD,71724,total,10,months,7.0,100,True,top,2026-12-05
+us-northwestern-msai,US,United States,Evanston,Northwestern University,MS in Artificial Intelligence (MSAI),AI|CS|DataScience,42,7,USD,82000,total,15,months,7.0,100,optional,top,2026-12-05
+us-nyu-shanghai-msdabc,US,United States,New York City & Shanghai,New York University (NYU),MS in Data Analytics and Business Computing (MSDABC),BA|Analytics|DataScience|CS,43,32,USD,74000,total,12,months,7.0,100,optional,top,2026-12-05
+us-nyu-tandon-mot,US,United States,New York,New York University (NYU),MS in Management of Technology (MOT),Management|MIS,43,32,USD,69000,total,18,months,7.0,90,optional,high,2026-12-05
+us-nyu-sps-msim,US,United States,New York,New York University (NYU),MS in Integrated Marketing (MSIM),MKT|Analytics|Media|Management,43,32,USD,78000,total,18,months,7.0,100,False,high,2026-12-05
+us-cornell-tech-connective-media,US,United States,New York City,Cornell University,MS in Information Systems: Connective Media (Cornell Tech),MIS|HCI|Media|CS,16,12,USD,147892,total,24,months,7.0,100,optional,top,2026-12-05
+us-umich-ross-mscm,US,United States,Ann Arbor,University of Michigan-Ann Arbor,Master of Supply Chain Management (MSCM),Management|Analytics|BA,45,20,USD,58000,total,10,months,7.0,100,optional,high,2026-12-05
+us-umich-msds,US,United States,Ann Arbor,University of Michigan-Ann Arbor,MS in Data Science (MSDS),DataScience|CS|AI,45,20,USD,84000,total,18,months,6.5,84,False,top,2026-12-05
+us-usc-msgscm,US,United States,Los Angeles,University of Southern California (USC),MS in Global Supply Chain Management (MSGSCM),Management|Analytics|BA,146,28,USD,68000,total,16,months,6.5,90,optional,high,2026-12-05
+us-emory-goizueta-maf,US,United States,Atlanta,Emory University,Master of Analytical Finance (MAF),Finance|Quant|Analytics|Management|DataScience,182,24,USD,69500,total,10,months,7.0,100,optional,high,2026-12-05
+us-georgetown-mim,US,United States,"Washington, D.C.",Georgetown University,MS in Management (MiM),Management|Analytics|Strategy|BA,301,24,USD,63500,total,10,months,7.5,100,optional,high,2026-12-05
+us-georgetown-msf,US,United States,"Washington, D.C.",Georgetown University,MS in Finance (MSF),Finance|Quant,301,24,USD,69500,total,21,months,7.5,100,optional,high,2026-12-05
+us-jhu-carey-msis-ai,US,United States,Baltimore / Washington D.C.,Johns Hopkins University,MS in Information Systems and AI for Business (MSIS & AI),MIS|AI|BA|Analytics|Management,25,7,USD,73500,total,12,months,7.0,100,optional,high,2026-12-05
+us-ut-austin-msitm,US,United States,Austin,The University of Texas at Austin,MS in Information Technology and Management (MSITM),MIS|AI|DataScience|Management,68,30,USD,53000,total,10,months,7.5,105,True,high,2026-12-05
+us-washu-olin-msca,US,United States,St. Louis,Washington University in St. Louis,MS in Customer Analytics (MSCA),BA|Analytics|DataScience|Management,167,20,USD,69500,total,18,months,7.0,100,optional,high,2026-12-05
+us-gatech-mssce,US,United States,Atlanta,Georgia Institute of Technology,MS in Supply Chain Engineering (MSSCE),Management|Analytics|Quant,114,32,USD,47000,total,12,months,7.0,100,optional,top,2026-12-05
+uk-cambridge-judge-mfin,UK,United Kingdom,Cambridge,University of Cambridge,Master of Finance (MFin),Finance|Quant|Management,5,,GBP,56000,total,12,months,7.5,110,optional,top,2026-12-05
+uk-imperial-msc-management,UK,United Kingdom,London,Imperial College London,MSc Management (MiM),Management|Strategy|Analytics|Finance,2,,GBP,41200,total,12,months,7.0,100,optional,top,2026-12-05
+uk-imperial-msc-iem,UK,United Kingdom,London,Imperial College London,"MSc Innovation, Entrepreneurship & Management (IEM)",Management|Strategy,2,,GBP,41200,total,12,months,7.0,100,optional,top,2026-12-05
+uk-lse-msc-management,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Management (MiM),Management|Strategy|Economics|Analytics,56,,GBP,38000,total,24,months,7.0,100,True,top,2026-12-05
+uk-lse-msc-ora,UK,United Kingdom,London,The London School of Economics and Political Science (LSE),MSc Operations Research & Analytics (ORA),Analytics|Quant|DataScience|BA|Finance,56,,GBP,36100,total,12,months,7.0,100,True,top,2026-12-05
+uk-ucl-msc-machine-learning,UK,United Kingdom,London,University College London (UCL),MSc Machine Learning,AI|CS|DataScience,9,,GBP,41000,total,12,months,7.0,96,False,top,2026-12-05
+uk-warwick-msc-finance,UK,United Kingdom,Coventry,University of Warwick,MSc Finance,Finance|Quant,74,,GBP,41650,total,12,months,7.0,100,optional,top,2026-12-05
+hk-hku-mgm,HongKong,Hong Kong,Hong Kong,The University of Hong Kong (HKU),Master of Global Management (MGM),Management|Strategy,11,,HKD,396000,total,12,months,6.5,80,optional,top,2026-12-05
+hk-hku-macc,HongKong,Hong Kong,Hong Kong,The University of Hong Kong (HKU),Master of Accounting (MAcc),Finance|Management|Analytics,11,,HKD,396000,total,12,months,6.5,80,optional,top,2026-12-05
+hk-hkust-msgo,HongKong,Hong Kong,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in Global Operations (MSGO),Management|Analytics|BA,44,,HKD,365000,total,12,months,6.5,80,optional,high,2026-12-05
+hk-hkust-mimt,HongKong,Hong Kong,Hong Kong,The Hong Kong University of Science and Technology (HKUST),MSc in International Management (MIMT),Management|Strategy,44,,HKD,435000,total,12,months,7.0,100,True,top,2026-12-05
+hk-cuhk-msc-istm,HongKong,Hong Kong,Hong Kong,The Chinese University of Hong Kong (CUHK),MSc in Information Science and Technology Management (MSc ISTM),MIS|AI|Analytics|Management|BA,32,,HKD,305000,total,12,months,6.5,79,optional,high,2026-12-05
+sg-nus-rmi-mfe,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Financial Engineering (RMI MFE),Finance|Quant|DataScience|Management,8,,SGD,68000,total,16,months,6.5,85,True,top,2026-12-05
+sg-nus-msvc,Singapore,Singapore,Singapore,National University of Singapore (NUS),MSc in Venture Creation (MSVC),Management|Strategy,8,,SGD,59950,total,12,months,6.5,85,False,high,2026-12-05
+sg-ntu-msc-fintech,Singapore,Singapore,Singapore,Nanyang Technological University (NTU),MSc in Financial Technology (MSc FinTech),FinTech|Finance|AI|CS,12,,SGD,63000,total,12,months,6.5,90,optional,top,2026-12-05
+sg-smu-mi,Singapore,Singapore,Singapore,Singapore Management University (SMU),MSc in Innovation (MI),Management|Strategy,511,,SGD,46000,total,12,months,6.5,90,optional,mid,2026-12-05
+sg-smu-msfe,Singapore,Singapore,Singapore,Singapore Management University (SMU),MSc in Financial Economics (MSFE),Economics|Finance|Quant|Analytics,511,,SGD,44000,total,12,months,6.5,90,optional,mid,2026-12-05
