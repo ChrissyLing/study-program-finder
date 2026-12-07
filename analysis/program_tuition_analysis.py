@@ -46,13 +46,14 @@ for col_name in ("qs_rank", "tuition_amount", "min_ielts"):
 df["last_verified"] = pd.to_datetime(df["last_verified"], errors="coerce")
 df["selectivity_tier"] = pd.Categorical(
     df["selectivity_tier"], ["top", "high", "mid", "accessible"], ordered=True)
-df["is_data_ai"] = df["tags"].fillna("").str.contains(DATA_AI_PATTERN)
+df["is_data_ai"] = df["tags"].fillna("").str.contains(DATA_AI_PATTERN, case=False)
 df["gre_policy"] = df["gre_required"].map(normalize_gre_policy)
 df["duration_months"] = [normalize_duration_months(val, unit) for val, unit in
                          zip(df["duration_value"], df["duration_unit"])]
 df["tuition_usd"] = df["tuition_amount"] / df["tuition_currency"].map(fx_rates)
-df["monthly_usd"] = df["tuition_usd"] / df["duration_months"]
-valid = df[df["tuition_usd"] > 0].copy()
+df["monthly_usd"] = np.where(
+    df["duration_months"].gt(0), df["tuition_usd"] / df["duration_months"], np.nan)
+valid = df[df["tuition_usd"].gt(0) & df["qs_rank"].gt(0)].copy()
 
 # %% Group-level analysis and summary tables
 # Compare tuition across regions, selectivity tiers, and Data/AI vs. other tracks
@@ -79,16 +80,18 @@ for pos, (box, name, vals) in enumerate(zip(bp["boxes"], order, groups), 1):
     ax1.scatter(vals, rng.normal(pos, 0.08, len(vals)), s=11, alpha=0.45, c=hue)
     ax1.text(np.median(vals), pos + 0.34, f"${np.median(vals):.1f}k",
              ha="center", size=7.8, weight="bold")
-ax1.set_yticks(range(1, 5), [f"{nm.replace('HongKong', 'Hong Kong')}\n(n={len(vl)})"
-                             for nm, vl in zip(order, groups)])
+ax1.set_yticks(range(1, len(order) + 1), [f"{nm.replace('HongKong', 'Hong Kong')}"
+               f"\n(n={len(vl)})" for nm, vl in zip(order, groups)])
 ax1.set(xlabel="Total Tuition (USD, $K)", title="A. Regional Tuition Distribution")
 for nm, sub in valid.groupby("region"):
     ax2.scatter(sub["qs_rank"], sub["tuition_usd"] / 1e3, s=20, alpha=0.62,
                 c=REGION_COLORS[nm], label=nm.replace("HongKong", "Hong Kong"))
-qs_grid = np.geomspace(valid["qs_rank"].min(), valid["qs_rank"].max(), 80)
-b1, b0 = np.polyfit(np.log10(valid["qs_rank"]), valid["tuition_usd"] / 1e3, 1)
+fit_df = valid.dropna(subset=["qs_rank", "tuition_usd"])
+qs_grid = np.geomspace(fit_df["qs_rank"].min(), fit_df["qs_rank"].max(), 80)
+b1, b0 = np.polyfit(np.log10(fit_df["qs_rank"]), fit_df["tuition_usd"] / 1e3, 1)
 ax2.plot(qs_grid, b1 * np.log10(qs_grid) + b0, "--", color="#333", lw=1.2)
-ax2.set(xscale="log", ylim=(8, 158), xlabel="QS 2026 World Rank",
+y_top = (valid["tuition_usd"].max() / 1e3) * 1.08
+ax2.set(xscale="log", ylim=(8, y_top), xlabel="QS 2026 World Rank",
         ylabel="Total Tuition (USD, $K)", title="B. QS Rank vs. Total Tuition")
 ax2.set_xticks([1, 5, 10, 25, 50, 100, 250, 500, 1000],
                ["1", "5", "10", "25", "50", "100", "250", "500", "1000"])
