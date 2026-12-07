@@ -1,6 +1,14 @@
 /* global window */
 
 (function () {
+  function isEn () {
+    return window.SPF_I18N?.getLang?.() === 'en'
+  }
+
+  function hasCjk (str) {
+    return /[\u4e00-\u9fff]/.test(String(str || ''))
+  }
+
   function escapeHtml (str) {
     return String(str)
       .replaceAll('&', '&amp;')
@@ -11,7 +19,7 @@
   }
 
   function formatDate (dateString) {
-    if (!dateString) return '未公开'
+    if (!dateString) return isEn() ? 'Not Published' : '未公开'
     const match = String(dateString).match(/^(\d{4})-(\d{2})-(\d{2})$/)
     if (!match) return escapeHtml(String(dateString))
     return `${match[1]}-${match[2]}-${match[3]}`
@@ -44,26 +52,29 @@
         name: 'Rolling Admissions',
         start: null,
         end: null,
-        note: '官网未公布固定截止，通常招满即止。'
+        note: isEn()
+          ? 'No fixed deadline published; usually reviewed until seats are filled.'
+          : '官网未公布固定截止，通常招满即止。'
       }]
     }
     return []
   }
 
   function summarize (deadline) {
-    if (!deadline) return '数据缺失'
+    const en = isEn()
+    if (!deadline) return en ? 'TBD' : '数据缺失'
     const rounds = inferRounds(deadline)
     const ends = rounds.map((item) => item && item.end).filter(Boolean).sort()
-    let summary = '数据缺失'
+    let summary = en ? 'TBD' : '数据缺失'
 
     if (ends.length) {
       summary = ends[ends.length - 1]
     } else if (/rolling/i.test(deadline?.cycle_label || '') || /rolling/i.test(deadline?.note || '')) {
-      summary = 'Rolling / 招满即止'
+      summary = en ? 'Rolling' : 'Rolling / 招满即止'
     }
 
-    if (deadline?.is_fallback && summary !== '数据缺失') {
-      return `参考 ${summary}`
+    if (deadline?.is_fallback && summary !== (en ? 'TBD' : '数据缺失')) {
+      return en ? `Ref. ${summary}` : `参考 ${summary}`
     }
     return summary
   }
@@ -79,27 +90,40 @@
   }
 
   function renderSourceLinks (deadline) {
+    const en = isEn()
     const urls = uniqUrls(deadline)
     if (!urls.length) {
-      return '<div class="text-[13px] text-ink-600">官方来源链接：数据缺失</div>'
+      return `<div class="text-[13px] text-ink-600">${en ? 'Official source URLs: TBD' : '官方来源链接：数据缺失'}</div>`
     }
 
     return `
       <div class="space-y-1">
         ${urls.map((url, index) => `
           <div class="text-[13px]">
-            <a class="break-all text-brand-600 hover:underline" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">官方来源 ${index + 1}</a>
+            <a class="break-all text-brand-600 hover:underline" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${en ? `Official Source ${index + 1}` : `官方来源 ${index + 1}`}</a>
           </div>
         `).join('')}
       </div>
     `
   }
 
+  function formatRoundNote (note) {
+    if (!note) return '—'
+    if (isEn() && hasCjk(note)) {
+      if (/rolling/i.test(note)) return 'Rolling admissions; closes when full.'
+      return 'See official admissions page for round details.'
+    }
+    return note
+  }
+
   function renderRoundsTable (rounds, primarySource) {
+    const en = isEn()
     if (!rounds.length) {
       return `
         <div class="mt-3 rounded-[4px] border border-paper-200 bg-ivory px-3.5 py-3 text-[13px] text-ink-700">
-          官方暂未公开可核对的轮次时间；请直接查看招生官网。
+          ${en
+            ? 'No verifiable round dates published yet; please check the official admissions page.'
+            : '官方暂未公开可核对的轮次时间；请直接查看招生官网。'}
         </div>
       `
     }
@@ -112,22 +136,22 @@
           <table class="min-w-[740px] w-full border-separate border-spacing-0 text-[13px]">
             <thead class="bg-paper-100">
               <tr class="text-left text-[12px] font-semibold text-ink-700">
-                <th class="sticky-key-col sticky-key-col--head border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">轮次</th>
-                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">开放时间</th>
-                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">截止时间</th>
-                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">备注</th>
-                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">来源</th>
+                <th class="sticky-key-col sticky-key-col--head border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">${en ? 'Round' : '轮次'}</th>
+                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">${en ? 'Opens' : '开放时间'}</th>
+                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">${en ? 'Deadline' : '截止时间'}</th>
+                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">${en ? 'Notes' : '备注'}</th>
+                <th class="border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">${en ? 'Source' : '来源'}</th>
               </tr>
             </thead>
             <tbody class="bg-ivory">
               ${rounds.map((round) => `
                 <tr class="align-top">
-                  <td class="sticky-key-col border-b border-paper-200 px-3.5 py-2.5 font-medium text-ink-950">${escapeHtml(round.name || '轮次')}</td>
+                  <td class="sticky-key-col border-b border-paper-200 px-3.5 py-2.5 font-medium text-ink-950">${escapeHtml(round.name || (en ? 'Round' : '轮次'))}</td>
                   <td class="border-b border-paper-200 px-3.5 py-2.5 whitespace-nowrap font-mono-num text-ink-700">${formatDate(round.start)}</td>
                   <td class="border-b border-paper-200 px-3.5 py-2.5 whitespace-nowrap font-mono-num text-ink-700">${formatDate(round.end)}</td>
-                  <td class="border-b border-paper-200 px-3.5 py-2.5 text-ink-700">${escapeHtml(round.note || '—')}</td>
+                  <td class="border-b border-paper-200 px-3.5 py-2.5 text-ink-700">${escapeHtml(formatRoundNote(round.note))}</td>
                   <td class="border-b border-paper-200 px-3.5 py-2.5 text-[13px] text-ink-600">
-                    ${primarySource ? `<a class="text-brand-600 hover:underline" href="${escapeHtml(primarySource)}" target="_blank" rel="noreferrer">查看官网</a>` : '数据缺失'}
+                    ${primarySource ? `<a class="text-brand-600 hover:underline" href="${escapeHtml(primarySource)}" target="_blank" rel="noreferrer">${en ? 'Official Page' : '查看官网'}</a>` : (en ? 'TBD' : '数据缺失')}
                   </td>
                 </tr>
               `).join('')}
@@ -139,35 +163,44 @@
   }
 
   function renderDeadlineSection (deadline) {
+    const en = isEn()
     const rounds = inferRounds(deadline)
     const primarySource = deadline?.source_url || uniqUrls(deadline)[0] || null
     const badges = []
 
     if (deadline?.cycle_label && deadline.cycle_label !== 'unknown') {
-      badges.push(renderBadge(`申请周期：${deadline.cycle_label}`, 'brand'))
+      badges.push(renderBadge(en ? `Cycle: ${deadline.cycle_label}` : `申请周期：${deadline.cycle_label}`, 'brand'))
     }
     if (deadline?.is_fallback) {
-      badges.push(renderBadge('参考上一公开周期', 'warn'))
+      badges.push(renderBadge(en ? 'Prior Cycle Ref.' : '参考上一公开周期', 'warn'))
     } else {
-      badges.push(renderBadge('以官网为准', 'warn'))
+      badges.push(renderBadge(en ? 'Verify on Official Site' : '以官网为准', 'warn'))
     }
 
-    const fallbackHtml = deadline?.fallback_note
-      ? `<div class="mt-3 rounded-[4px] border border-[#DFCEAE] bg-[#F6EFE0] px-3.5 py-2.5 text-[13px] text-[#7A561E]">${escapeHtml(deadline.fallback_note)}</div>`
+    const fallbackText = deadline?.fallback_note
+      ? (en && hasCjk(deadline.fallback_note)
+          ? 'Using prior-cycle dates as reference until the official new cycle schedule is released.'
+          : deadline.fallback_note)
+      : ''
+    const fallbackHtml = fallbackText
+      ? `<div class="mt-3 rounded-[4px] border border-[#DFCEAE] bg-[#F6EFE0] px-3.5 py-2.5 text-[13px] text-[#7A561E]">${escapeHtml(fallbackText)}</div>`
       : ''
 
-    const noteHtml = deadline?.note
-      ? `<div class="mt-3 rounded-[4px] border border-paper-200 bg-ivory px-3.5 py-2.5 text-[13px] text-ink-700">${escapeHtml(deadline.note)}</div>`
+    const noteText = deadline?.note && !(en && hasCjk(deadline.note)) ? deadline.note : ''
+    const noteHtml = noteText
+      ? `<div class="mt-3 rounded-[4px] border border-paper-200 bg-ivory px-3.5 py-2.5 text-[13px] text-ink-700">${escapeHtml(noteText)}</div>`
       : ''
 
-    const verifiedText = deadline?.last_verified ? `轮次核对日期：${escapeHtml(deadline.last_verified)}` : '轮次核对日期：数据缺失'
+    const verifiedText = deadline?.last_verified
+      ? (en ? `Last verified: ${escapeHtml(deadline.last_verified)}` : `轮次核对日期：${escapeHtml(deadline.last_verified)}`)
+      : (en ? 'Last verified: TBD' : '轮次核对日期：数据缺失')
 
     return `
       <section class="space-y-3">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h4 class="text-[15px] font-semibold text-ink-950">申请轮次 / Deadline</h4>
-            <p class="mt-0.5 text-[13px] text-ink-600">开放与截止时间均以学校官方招生页为准；申请前请再次复核。</p>
+            <h4 class="text-[15px] font-semibold text-ink-950">${en ? 'Application Rounds & Deadlines' : '申请轮次 / Deadline'}</h4>
+            <p class="mt-0.5 text-[13px] text-ink-600">${en ? 'Opening and deadline dates follow the official admissions page; verify before applying.' : '开放与截止时间均以学校官方招生页为准；申请前请再次复核。'}</p>
           </div>
           <div class="flex flex-wrap gap-1.5">${badges.join('')}</div>
         </div>
@@ -177,8 +210,8 @@
         ${noteHtml}
 
         <div class="rounded-[4px] border border-paper-200 bg-ivory p-3.5">
-          <div class="text-[13px] font-semibold text-ink-800">复核提醒</div>
-          <div class="mt-1 text-[13px] text-ink-600">若官网尚未公布下一申请周期，本页会明确标注为“参考上一公开周期数据”。</div>
+          <div class="text-[13px] font-semibold text-ink-800">${en ? 'Verification Reminder' : '复核提醒'}</div>
+          <div class="mt-1 text-[13px] text-ink-600">${en ? 'If the next cycle has not been published yet, prior-cycle reference dates are labeled explicitly.' : '若官网尚未公布下一申请周期，本页会明确标注为“参考上一公开周期数据”。'}</div>
           <div class="mt-1.5 font-mono-num text-[12px] text-ink-500">${verifiedText}</div>
           <div class="mt-2.5">${renderSourceLinks(deadline)}</div>
         </div>

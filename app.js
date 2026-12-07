@@ -3,6 +3,286 @@
 const $ = (selector) => document.querySelector(selector)
 const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector))
 
+function isEn () {
+  return window.SPF_I18N?.getLang?.() === 'en'
+}
+
+function hasCjk (str) {
+  return /[\u4e00-\u9fff]/.test(String(str || ''))
+}
+
+const I18N_DICT = {
+  zh: {
+    'brand.label': '选校索引',
+    'nav.aria': '主功能导航',
+    'nav.browse': '浏览项目',
+    'nav.assessment': '背景评估',
+    'nav.ppp': '性价比',
+    'nav.favorites': '收藏',
+    'nav.compare': '对比',
+    'header.help': '说明',
+    'header.sources': '来源',
+    'masthead.prefix': 'UK · US · HK · SG · 共',
+    'masthead.suffix': '个项目',
+    'masthead.cycle': '2027 FALL · 27届申请季',
+    'mobile.fitCheck': '去评估 →',
+    'search.label': '搜索项目',
+    'search.placeholder': '搜索项目 / 院校 / 城市…',
+    'toolbar.mobileFilters': '筛选与排序',
+    'toolbar.mobileFiltersOpen': '收起筛选',
+    'toolbar.closingSoon': '临近截止',
+    'toolbar.savedOnly': '仅看收藏',
+    'toolbar.reset': '重置',
+    'toolbar.track': '方向',
+    'view.table': '表格',
+    'view.cards': '卡片',
+    'sort.keyAria': '排序字段',
+    'sort.dirAria': '排序方向',
+    'sort.qs': 'QS 排名',
+    'sort.usnews': 'US 排名',
+    'sort.ppp': '性价比 (PPP)',
+    'sort.tuition': '学费',
+    'sort.duration': '学制',
+    'sort.deadline': '申请截止',
+    'sort.fit': '匹配分档',
+    'sort.name': '项目名',
+    'sort.asc': '升序',
+    'sort.desc': '降序',
+    'assess.panelTitle': '申请者档案与匹配评估',
+    'assess.panelDesc': '填一次档案，自动得到每个项目的 Reach / Match / Safety 分档，附理由说明。结果仅保存在本机。',
+    'assess.secBasic': '基础背景',
+    'assess.secBasicDesc': '尽量按实际情况填写；本工具不连接后端，也不会输出录取概率。',
+    'assess.localBadge': '本地浏览器保存',
+    'assess.schoolTier': '本科院校层级',
+    'assess.schoolName': '学校名称（选填）',
+    'assess.schoolNamePh': '例如：复旦大学 / Nottingham / HKU',
+    'assess.major': '本科专业背景',
+    'assess.secAcademic': '学术与标化',
+    'assess.gpaMode': 'GPA 制式',
+    'assess.ukClass': '英制等级',
+    'assess.ielts': '雅思总分',
+    'assess.toefl': '托福总分',
+    'assess.langPh': '至少填 IELTS 或 TOEFL 其一',
+    'assess.gre': 'GRE（选填）',
+    'assess.gmat': 'GMAT（选填）',
+    'assess.softLevel': '软背景强弱',
+    'assess.targetDir': '目标方向（可多选）',
+    'assess.targetReg': '目标地区（可多选）',
+    'assess.runBtn': '保存并评估',
+    'assess.saveBtn': '仅保存档案',
+    'assess.clearBtn': '清空档案',
+    'assess.localFoot': '档案与评估结果仅保存在本机。',
+    'assess.statusTitle': '评估状态',
+    'assess.tierNoteTitle': '关于分档',
+    'assess.tierNoteBody': 'Reach / Match / Safety 只用于辅助排序与理解门槛，不代表真实录取概率。语言、GPA、截止、学费等仍以官网为准。',
+    'assess.autoLoadTitle': '档案自动载入',
+    'assess.autoLoadBody': '下次打开页面会自动回填你这里填的内容，但匹配结果不会自动恢复，需要手动点击“保存并评估”。',
+    'tier.C9': 'C9',
+    'tier.985': '985',
+    'tier.211': '211',
+    'tier.dom1': '双非一本',
+    'tier.dom2': '双非普通',
+    'tier.os100': '海本（QS 前 100）',
+    'tier.os300': '海本（QS 100-300）',
+    'tier.os300p': '海本（QS 300+）',
+    'tier.other': '其他',
+    'major.biz': '商科',
+    'major.econ': '经济学',
+    'major.math': '数学 / 统计',
+    'major.cs': 'CS / 工科',
+    'major.hum': '文社科',
+    'major.art': '艺术 / 设计 / 表演',
+    'major.other': '其他',
+    'gpa.40': '4.0 制',
+    'gpa.100': '百分制',
+    'gpa.uk': '英制等级',
+    'soft.basic': '基础',
+    'soft.balanced': '均衡',
+    'soft.strong': '突出',
+    'ppp.top5Title': '性价比 TOP 5',
+    'ppp.top5Desc': '学费换算到人民币后 ÷ QS 声望分；数值越低代表“每单位声望”花费越少。',
+    'ppp.sortBtn': '按性价比排序',
+    'col.program': '项目与院校',
+    'col.qs': 'QS',
+    'col.us': 'US',
+    'col.tuition': '学费',
+    'col.duration': '学制',
+    'col.language': '语言',
+    'col.deadline': '申请截止',
+    'col.tier': '定位 / 性价比',
+    'col.actions': '操作',
+    'notice.label': '数据声明：',
+    'notice.body': '学费 / 语言 / GPA / 截止等以学校官网为准（缺失字段明确标注）；匹配分档仅辅助排序，不构成录取预测；收藏、对比与档案仅保存在当前浏览器。',
+    'footer.desc': '纯前端静态索引 · 数据来源于学校官网公开页与公开汇率 API。',
+    'footer.help': '使用说明',
+    'footer.sources': '字段来源',
+    'footer.verify': '申请前请以学校官网为准',
+    'scrollTop.aria': '回到顶部',
+    'modal.close': '关闭',
+    'modal.noteLabel': '说明：',
+    'modal.noteBody': '收藏、对比、背景评估均仅保存在当前浏览器；学费、语言、截止等请以项目官网为准。',
+    'modal.footerHint': '支持收藏与加入对比（最多 4 个同屏比较）。',
+    'modal.officialSite': '打开官网 →',
+    'help.title': '使用说明',
+    'help.sub': '先浏览项目，再按需评估、收藏和对比。',
+    'help.p1Title': '背景评估：',
+    'help.p1Body': '保存或自动载入档案后，需手动点击「保存并评估」，页面才会显示 Reach / Match / Safety 结果。',
+    'help.p2Title': '收藏与对比：',
+    'help.p2Body': '支持在表格、卡片、详情页中收藏或加入对比（最多 4 个项目，使用 sticky 首列横向对比关键字段）。',
+    'help.p3Title': '截止筛选：',
+    'help.p3Body': '顶部「临近截止」筛选未来 45 天内截止或仍处于 Rolling 阶段的项目。',
+    'help.p4Title': '学费与汇率：',
+    'help.p4Body': '切换到「¥ RMB」时按公开 API 参考中间价折算学费，具体以学校官网与缴费时实际汇率为准。',
+    'help.p5Title': '性价比 PPP：',
+    'help.p5Body': '学费换算为人民币后除以 QS 声望分（220 − 排名）；数值越低代表“每单位声望”花费越少。',
+    'help.disclaimerTitle': '数据声明',
+    'help.disclaimerBody': '页面不连接后端服务；数据来自本地静态 JSON。若某字段缺失，会直接显示“数据缺失”，不会为了完整而补造。',
+    'sources.title': '字段来源清单',
+    'sources.sub': '用于追踪字段来源与复核日期。',
+    'favModal.title': '收藏项目',
+    'favModal.sub': '仅保存在当前浏览器。',
+    'cmpModal.title': '项目对比',
+    'cmpModal.sub': '同屏并列展示关键字段；最多 4 个项目。'
+  },
+  en: {
+    'brand.label': 'Program Index',
+    'nav.aria': 'Primary Navigation',
+    'nav.browse': 'Browse',
+    'nav.assessment': 'Fit Check',
+    'nav.ppp': 'Value (PPP)',
+    'nav.favorites': 'Saved',
+    'nav.compare': 'Compare',
+    'header.help': 'Guide',
+    'header.sources': 'Sources',
+    'masthead.prefix': 'UK · US · HK · SG ·',
+    'masthead.suffix': 'Curated Programs',
+    'masthead.cycle': '2027 FALL · ADMISSIONS CYCLE',
+    'mobile.fitCheck': 'Fit Check →',
+    'search.label': 'Search programs',
+    'search.placeholder': 'Search program, university, or city...',
+    'toolbar.mobileFilters': 'Filters',
+    'toolbar.mobileFiltersOpen': 'Hide Filters',
+    'toolbar.closingSoon': 'Closing Soon',
+    'toolbar.savedOnly': 'Saved Only',
+    'toolbar.reset': 'Reset',
+    'toolbar.track': 'Track',
+    'view.table': 'Table',
+    'view.cards': 'Cards',
+    'sort.keyAria': 'Sort by',
+    'sort.dirAria': 'Sort direction',
+    'sort.qs': 'QS Rank',
+    'sort.usnews': 'US News Rank',
+    'sort.ppp': 'Value (PPP)',
+    'sort.tuition': 'Tuition',
+    'sort.duration': 'Duration',
+    'sort.deadline': 'Deadline',
+    'sort.fit': 'Fit Tier',
+    'sort.name': 'Program Name',
+    'sort.asc': 'Asc',
+    'sort.desc': 'Desc',
+    'assess.panelTitle': 'Applicant Profile & Fit Check',
+    'assess.panelDesc': 'Enter your academic profile once to compute Reach / Match / Safety tiers locally in your browser.',
+    'assess.secBasic': 'Academic Background',
+    'assess.secBasicDesc': 'Client-side heuristic only — does not transmit data or predict exact admission odds.',
+    'assess.localBadge': 'Saved Locally',
+    'assess.schoolTier': 'Undergraduate Institution Tier',
+    'assess.schoolName': 'University Name (Optional)',
+    'assess.schoolNamePh': 'e.g. Fudan / Nottingham / HKU',
+    'assess.major': 'Undergraduate Major',
+    'assess.secAcademic': 'Grades & Standardized Tests',
+    'assess.gpaMode': 'GPA Scale',
+    'assess.ukClass': 'UK Honours Class',
+    'assess.ielts': 'IELTS Overall',
+    'assess.toefl': 'TOEFL iBT',
+    'assess.langPh': 'Enter IELTS or TOEFL',
+    'assess.gre': 'GRE (Optional)',
+    'assess.gmat': 'GMAT (Optional)',
+    'assess.softLevel': 'Experience & Research',
+    'assess.targetDir': 'Target Tracks (Multi-select)',
+    'assess.targetReg': 'Target Regions (Multi-select)',
+    'assess.runBtn': 'Save & Evaluate',
+    'assess.saveBtn': 'Save Profile Only',
+    'assess.clearBtn': 'Clear Profile',
+    'assess.localFoot': 'Profile and results stay strictly in this browser.',
+    'assess.statusTitle': 'Evaluation Status',
+    'assess.tierNoteTitle': 'About Fit Tiers',
+    'assess.tierNoteBody': 'Reach / Match / Safety tiers help structure your shortlist and check hard thresholds; always verify official criteria.',
+    'assess.autoLoadTitle': 'Auto-Loaded Profile',
+    'assess.autoLoadBody': 'Your saved inputs auto-fill on return, while match tiers require clicking "Save & Evaluate" to run.',
+    'tier.C9': 'C9 League',
+    'tier.985': '985 University',
+    'tier.211': '211 University',
+    'tier.dom1': 'Tier-1 Non-211',
+    'tier.dom2': 'Other Domestic',
+    'tier.os100': 'Overseas (QS Top 100)',
+    'tier.os300': 'Overseas (QS 100–300)',
+    'tier.os300p': 'Overseas (QS 300+)',
+    'tier.other': 'Other',
+    'major.biz': 'Business',
+    'major.econ': 'Economics',
+    'major.math': 'Mathematics / Statistics',
+    'major.cs': 'CS / Engineering',
+    'major.hum': 'Humanities & Social Sciences',
+    'major.art': 'Art / Design',
+    'major.other': 'Other',
+    'gpa.40': '4.0 Scale',
+    'gpa.100': '100-Point Scale',
+    'gpa.uk': 'UK Honours',
+    'soft.basic': 'Basic',
+    'soft.balanced': 'Balanced',
+    'soft.strong': 'Strong',
+    'ppp.top5Title': 'Value Top 5',
+    'ppp.top5Desc': 'Tuition converted to CNY divided by QS prestige score; lower indicates stronger value per prestige point.',
+    'ppp.sortBtn': 'Sort by Value',
+    'col.program': 'Program & University',
+    'col.qs': 'QS',
+    'col.us': 'US',
+    'col.tuition': 'Tuition',
+    'col.duration': 'Duration',
+    'col.language': 'Language',
+    'col.deadline': 'Deadline',
+    'col.tier': 'Tier / Value',
+    'col.actions': 'Actions',
+    'notice.label': 'Disclaimer:',
+    'notice.body': 'Tuition, language, GPA, and deadlines follow official university pages (missing fields are marked TBD); fit tiers are heuristic only; saved items stay in your browser.',
+    'footer.desc': 'Static client-side index · Sourced from official program pages & public FX API.',
+    'footer.help': 'Guide',
+    'footer.sources': 'Sources',
+    'footer.verify': 'Verify on official admissions pages',
+    'scrollTop.aria': 'Back to top',
+    'modal.close': 'Close',
+    'modal.noteLabel': 'Note:',
+    'modal.noteBody': 'Saved lists, comparisons, and fit checks stay local to this browser; verify official requirements before applying.',
+    'modal.footerHint': 'Save or compare up to 4 programs side by side.',
+    'modal.officialSite': 'Official Site →',
+    'help.title': 'User Guide',
+    'help.sub': 'Browse programs first, then run Fit Check, save, and compare.',
+    'help.p1Title': 'Fit Check: ',
+    'help.p1Body': 'After saving or auto-loading your profile, click "Save & Evaluate" to display Reach / Match / Safety tiers.',
+    'help.p2Title': 'Save & Compare: ',
+    'help.p2Body': 'Bookmark programs or add up to 4 to the side-by-side comparison table with a sticky first column.',
+    'help.p3Title': 'Closing Soon: ',
+    'help.p3Body': 'Filters programs with upcoming deadlines within 45 days or currently open on Rolling Admissions.',
+    'help.p4Title': 'Tuition & FX: ',
+    'help.p4Body': 'Switching to "¥ CNY" converts tuition using reference mid-market exchange rates from a public API.',
+    'help.p5Title': 'Value (PPP): ',
+    'help.p5Body': 'CNY-equivalent tuition divided by QS prestige score (220 − rank); lower means better cost-to-prestige ratio.',
+    'help.disclaimerTitle': 'Data Policy',
+    'help.disclaimerBody': 'No backend is used; data comes from static JSON. Missing fields are explicitly shown as TBD without fabrication.',
+    'sources.title': 'Data Sources & Verification Log',
+    'sources.sub': 'Tracking official field provenance and verification dates.',
+    'favModal.title': 'Saved Programs',
+    'favModal.sub': 'Stored locally in this browser.',
+    'cmpModal.title': 'Program Comparison',
+    'cmpModal.sub': 'Compare key admissions metrics side by side (up to 4 programs).'
+  }
+}
+
+function t (key) {
+  const lang = isEn() ? 'en' : 'zh'
+  return I18N_DICT[lang]?.[key] ?? I18N_DICT.zh[key] ?? key
+}
+
 const REGION_LABELS = {
   UK: '英国',
   US: '美国',
@@ -10,20 +290,52 @@ const REGION_LABELS = {
   Singapore: '新加坡'
 }
 
+const REGION_LABELS_EN = {
+  UK: 'UK',
+  US: 'US',
+  HongKong: 'Hong Kong',
+  Singapore: 'Singapore'
+}
+
+const REGION_SHORT_LABELS = {
+  UK: 'UK',
+  US: 'US',
+  HongKong: 'HK',
+  Singapore: 'SG'
+}
+
+function getRegionLabel (region) {
+  if (isEn()) return REGION_LABELS_EN[region] || region || '—'
+  return REGION_LABELS[region] || region || '—'
+}
+
 const DIRECTION_OPTIONS = [
-  { value: 'BA', label: '商业分析', keywords: ['business analytics', 'msba', 'mban', '商业分析', 'analytics and business'] },
-  { value: 'Finance', label: 'Finance', keywords: ['finance', 'mfin', 'financial', '金融', 'quantitative finance'] },
-  { value: 'MKT', label: 'MKT', keywords: ['marketing', 'mkt', '市场营销', '数字营销', '品牌营销', 'brand management'] },
-  { value: 'Management', label: 'Management', keywords: ['management', 'strategy', 'management science', '管理', '战略', 'mba'] },
-  { value: 'Economics', label: 'Economics', keywords: ['economics', 'econ', '经济'] },
-  { value: 'MIS', label: 'MIS', keywords: ['mis', 'mism', 'information systems', 'business information systems', '资讯系统', '信息系统'] },
-  { value: 'CS', label: '计算机', keywords: ['computer science', 'computing', 'software engineering', 'informatics', 'cyber security', '计算机', '计算机科学', '软件工程', 'msc computer', 'ms computer', 'meng computer', 'artificial intelligence', 'machine learning', 'deep learning', 'robotics'] },
-  { value: 'DataScience', label: '数据科学', keywords: ['data science', 'big data', 'statistical science', 'statistics', '数据科学', '大数据', 'analytics'] },
-  { value: 'Media', label: '传媒 / 媒体', keywords: ['media', 'communication', 'communications', 'journalism', 'film', 'digital media', 'creative industries', '传媒', '传播', '新闻', '公共关系', 'public relations', 'advertising'] },
-  { value: 'HCI', label: '交互 / 设计', keywords: ['human-computer', 'hci', 'interaction design', 'ux design', 'user experience', 'design informatics', '人机交互', '交互设计'] },
-  { value: 'Law', label: '法律', keywords: ['law', 'legal', 'llm', 'juris', '法学', '法律', '知识产权法', 'international law', 'commercial law', 'corporate law'] },
-  { value: 'Education', label: '教育', keywords: ['education', 'teaching', 'pedagogy', 'curriculum', 'tesol', 'tefl', '教育', '教育学', '师范', 'master of education', 'm.ed', 'ma education', 'ms.ed', 'med programme', 'med program'] }
+  { value: 'BA', label: '商业分析', labelEn: 'Business Analytics', keywords: ['business analytics', 'msba', 'mban', '商业分析', 'analytics and business'] },
+  { value: 'Finance', label: 'Finance', labelEn: 'Finance', keywords: ['finance', 'mfin', 'financial', '金融', 'quantitative finance'] },
+  { value: 'MKT', label: 'MKT', labelEn: 'Marketing', keywords: ['marketing', 'mkt', '市场营销', '数字营销', '品牌营销', 'brand management'] },
+  { value: 'Management', label: 'Management', labelEn: 'Management', keywords: ['management', 'strategy', 'management science', '管理', '战略', 'mba'] },
+  { value: 'Economics', label: 'Economics', labelEn: 'Economics', keywords: ['economics', 'econ', '经济'] },
+  { value: 'MIS', label: 'MIS', labelEn: 'MIS', keywords: ['mis', 'mism', 'information systems', 'business information systems', '资讯系统', '信息系统'] },
+  { value: 'CS', label: '计算机', labelEn: 'Computer Science', keywords: ['computer science', 'computing', 'software engineering', 'informatics', 'cyber security', '计算机', '计算机科学', '软件工程', 'msc computer', 'ms computer', 'meng computer', 'artificial intelligence', 'machine learning', 'deep learning', 'robotics'] },
+  { value: 'DataScience', label: '数据科学', labelEn: 'Data Science', keywords: ['data science', 'big data', 'statistical science', 'statistics', '数据科学', '大数据', 'analytics'] },
+  { value: 'Media', label: '传媒 / 媒体', labelEn: 'Media & Comm', keywords: ['media', 'communication', 'communications', 'journalism', 'film', 'digital media', 'creative industries', '传媒', '传播', '新闻', '公共关系', 'public relations', 'advertising'] },
+  { value: 'HCI', label: '交互 / 设计', labelEn: 'HCI & Design', keywords: ['human-computer', 'hci', 'interaction design', 'ux design', 'user experience', 'design informatics', '人机交互', '交互设计'] },
+  { value: 'Law', label: '法律', labelEn: 'Law', keywords: ['law', 'legal', 'llm', 'juris', '法学', '法律', '知识产权法', 'international law', 'commercial law', 'corporate law'] },
+  { value: 'Education', label: '教育', labelEn: 'Education', keywords: ['education', 'teaching', 'pedagogy', 'curriculum', 'tesol', 'tefl', '教育', '教育学', '师范', 'master of education', 'm.ed', 'ma education', 'ms.ed', 'med programme', 'med program'] }
 ]
+
+const TAG_EN_MAP = {
+  '经济/泛商': 'Econ & Biz'
+}
+
+function translateTagLabel (tag) {
+  if (!isEn()) return tag
+  return TAG_EN_MAP[tag] || tag
+}
+
+function getDirectionLabel (option) {
+  return isEn() ? (option.labelEn || option.label) : option.label
+}
 
 function inferProgramTags (program) {
   const explicit = Array.isArray(program?.program?.tags) ? [...program.program.tags] : []
@@ -57,11 +369,25 @@ const STORAGE_KEYS = {
   viewMode: 'study-program-finder.saas.view-mode.v1'
 }
 
-const EXPERIENCE_DISCLAIMER = '经验性参考，非官方数据，仅供决策参考'
-const SOFT_BACKGROUND_HELPERS = {
-  basic: '基础：经历较少，默认按较弱软背景估计。',
-  balanced: '均衡：有一定相关经历，默认按中档软背景估计。',
-  strong: '突出：有多段强相关经历或更强科研 / 头部平台经历，默认按强软背景估计。'
+function getExperienceDisclaimer () {
+  return isEn()
+    ? 'Heuristic reference only, not official admissions data.'
+    : '经验性参考，非官方数据，仅供决策参考'
+}
+
+function getSoftBackgroundHelper (level) {
+  const zh = {
+    basic: '基础：经历较少，默认按较弱软背景估计。',
+    balanced: '均衡：有一定相关经历，默认按中档软背景估计。',
+    strong: '突出：有多段强相关经历或更强科研 / 头部平台经历，默认按强软背景估计。'
+  }
+  const en = {
+    basic: 'Basic: limited relevant internships or research.',
+    balanced: 'Balanced: solid relevant internships or project experience.',
+    strong: 'Strong: multiple relevant top-tier internships or research publications.'
+  }
+  const map = isEn() ? en : zh
+  return map[level] || map.balanced
 }
 
 const INSTITUTION_TIER_SCORES = {
@@ -111,7 +437,9 @@ const state = {
   compareIds: loadIdArray(STORAGE_KEYS.compare),
   profileBundle: loadProfileBundle(),
   currentView: 'browse',
-  tagsExpanded: false
+  tagsExpanded: false,
+  userToggledViewMode: false,
+  mobileFiltersOpen: false
 }
 
 const APP_VIEWS = ['browse', 'assessment', 'ppp', 'favorites', 'compare']
@@ -136,17 +464,14 @@ function setupBrowseToolbar () {
   if ($('#view-browse-toolbar')) return
 }
 
-function setupViewShells () {
-  const main = $('main')
-  const app = $('#app')
-  if (!main || !app || $('#view-browse')) return
-
-  const shells = {
+function getViewShellsHtml () {
+  const en = isEn()
+  return {
     assessment: `
       <div class="space-y-4">
         <div class="border-b border-paper-200 pb-3">
-          <div class="font-editorial italic text-[22px] text-ink-950">Applicant Profile & Assessment</div>
-          <p class="mt-1 text-[13px] text-ink-600">填写档案后点击「保存并评估」，浏览页会同步显示 Reach / Match / Safety 分档。</p>
+          <div class="font-editorial italic text-[22px] text-ink-950">${en ? 'Applicant Profile & Fit Check' : 'Applicant Profile & Assessment'}</div>
+          <p class="mt-1 text-[13px] text-ink-600">${en ? 'Enter your profile and click "Save & Evaluate" to display Reach / Match / Safety tiers across all programs.' : '填写档案后点击「保存并评估」，浏览页会同步显示 Reach / Match / Safety 分档。'}</p>
         </div>
         <div id="assessment-page-slot"></div>
       </div>
@@ -155,33 +480,33 @@ function setupViewShells () {
       <div class="space-y-4">
         <div class="border-b border-paper-200 pb-3">
           <div class="font-editorial italic text-[22px] text-ink-950">Tuition Value Index (PPP)</div>
-          <p class="mt-1 text-[13px] text-ink-600">学费换算人民币后 ÷ QS 声望分，数值越低越划算；全库分档为 S / A / B / C。</p>
+          <p class="mt-1 text-[13px] text-ink-600">${en ? 'Tuition converted to CNY divided by QS prestige score; lower is better value. Tiers: S / A / B / C.' : '学费换算人民币后 ÷ QS 声望分，数值越低越划算；全库分档为 S / A / B / C。'}</p>
         </div>
         <div class="rounded-[4px] border border-paper-200 bg-ivory p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-[13px] font-semibold uppercase tracking-wider text-ink-700">筛选条件</div>
-            <button id="ppp-filter-reset" type="button" class="ed-btn px-3 py-1 text-[13px]">重置</button>
+            <div class="text-[13px] font-semibold uppercase tracking-wider text-ink-700">${en ? 'Filters' : '筛选条件'}</div>
+            <button id="ppp-filter-reset" type="button" class="ed-btn px-3 py-1 text-[13px]">${en ? 'Reset' : '重置'}</button>
           </div>
           <div class="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             <div>
-              <div class="text-[13px] font-semibold text-ink-700">地区</div>
+              <div class="text-[13px] font-semibold text-ink-700">${en ? 'Region' : '地区'}</div>
               <div id="ppp-filter-regions" class="mt-1.5 flex flex-wrap gap-1.5"></div>
             </div>
             <div>
-              <div class="text-[13px] font-semibold text-ink-700">PPP 档位</div>
+              <div class="text-[13px] font-semibold text-ink-700">${en ? 'PPP Tier' : 'PPP 档位'}</div>
               <div id="ppp-filter-tiers" class="mt-1.5 flex flex-wrap gap-1.5"></div>
             </div>
           </div>
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[13px] font-semibold text-ink-700">专业 / 方向</div>
-              <span id="ppp-filter-directions-hint" class="text-[12px] text-ink-500">可多选</span>
+              <div class="text-[13px] font-semibold text-ink-700">${en ? 'Track / Discipline' : '专业 / 方向'}</div>
+              <span id="ppp-filter-directions-hint" class="text-[12px] text-ink-500">${en ? 'Multi-select' : '可多选'}</span>
             </div>
             <div id="ppp-filter-directions" class="mt-1.5 flex flex-wrap gap-1.5"></div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-paper-200 pt-2.5 text-[13px] text-ink-600">
-            <div>提示：仅统计学费与 QS 均完整、可计算 PPP 的项目。</div>
-            <div class="font-mono-num rounded-[3px] border border-paper-200 bg-paper-100 px-2.5 py-0.5 text-[12px] font-medium text-ink-800">命中 <span id="ppp-filter-count">—</span> 个</div>
+            <div>${en ? 'Includes programs with both verified tuition and QS ranking.' : '提示：仅统计学费与 QS 均完整、可计算 PPP 的项目。'}</div>
+            <div class="tabular-nums rounded-[3px] border border-paper-200 bg-paper-100 px-2.5 py-0.5 text-[12px] font-medium text-ink-800">${en ? 'Matched:' : '命中'} <span id="ppp-filter-count">—</span>${en ? '' : ' 个'}</div>
           </div>
         </div>
         <div id="ppp-page-slot" class="space-y-3.5"></div>
@@ -190,8 +515,8 @@ function setupViewShells () {
     favorites: `
       <div class="rounded-[4px] border border-paper-200 bg-ivory p-5">
         <div class="border-b border-paper-200 pb-3">
-          <h2 class="font-editorial italic text-[22px] text-ink-950">Saved Favorites</h2>
-          <p class="mt-1 text-[13px] text-ink-600">已收藏项目（仅保存在当前浏览器）</p>
+          <h2 class="font-editorial italic text-[22px] text-ink-950">${en ? 'Saved Programs' : 'Saved Favorites'}</h2>
+          <p class="mt-1 text-[13px] text-ink-600">${en ? 'Bookmarked programs (saved locally in this browser)' : '已收藏项目（仅保存在当前浏览器）'}</p>
         </div>
         <div id="favorites-page-body" class="mt-4 space-y-3"></div>
       </div>
@@ -201,14 +526,22 @@ function setupViewShells () {
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-paper-200 pb-3">
           <div>
             <h2 class="font-editorial italic text-[22px] text-ink-950">Program Comparison</h2>
-            <p class="mt-1 text-[13px] text-ink-600">最多并列对比 4 个项目</p>
+            <p class="mt-1 text-[13px] text-ink-600">${en ? 'Compare up to 4 programs side by side' : '最多并列对比 4 个项目'}</p>
           </div>
-          <button id="compare-clear-page" type="button" class="ed-btn px-3 py-1.5 text-[13px]">清空队列</button>
+          <button id="compare-clear-page" type="button" class="ed-btn px-3 py-1.5 text-[13px]">${en ? 'Clear Queue' : '清空队列'}</button>
         </div>
         <div id="compare-page-body" class="mt-4"></div>
       </div>
     `
   }
+}
+
+function setupViewShells () {
+  const main = $('main')
+  const app = $('#app')
+  if (!main || !app || $('#view-browse')) return
+
+  const shells = getViewShellsHtml()
 
   Object.entries(shells).forEach(([name, html]) => {
     const shell = document.createElement('div')
@@ -239,6 +572,31 @@ function setupViewShells () {
     ppp.classList.remove('hidden')
     $('#ppp-page-slot')?.appendChild(ppp)
   }
+}
+
+function refreshViewShellsCopy () {
+  const shells = getViewShellsHtml()
+  const panel = $('#assessment-panel')
+  const ppp = $('#ppp-highlight')
+  const oldSlot = $('#assessment-page-slot')
+  const oldPppSlot = $('#ppp-page-slot')
+  if (panel && oldSlot && panel.parentElement === oldSlot) document.body.appendChild(panel)
+  if (ppp && oldPppSlot && ppp.parentElement === oldPppSlot) document.body.appendChild(ppp)
+
+  Object.entries(shells).forEach(([name, html]) => {
+    const el = $(`#view-${name}`)
+    if (el) el.innerHTML = html
+  })
+
+  if (panel) $('#assessment-page-slot')?.appendChild(panel)
+  if (ppp) $('#ppp-page-slot')?.appendChild(ppp)
+
+  const root = $('#view-ppp')
+  if (root) {
+    delete root.dataset.pppBound
+    bindPppPageFilters()
+  }
+  $('#compare-clear-page')?.addEventListener('click', () => $('#compare-clear')?.click())
 }
 
 function setupViewLayout () {
@@ -301,8 +659,9 @@ function scrollBrowseListIntoView () {
 function renderFavoritesPage () {
   const container = $('#favorites-page-body')
   if (!container) return
+  const en = isEn()
   if (!state.favorites.length) {
-    container.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 p-6 text-[13px] text-ink-600">当前还没有收藏项目。可在浏览页表格或卡片中点击收藏。</div>'
+    container.innerHTML = `<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 p-6 text-[13px] text-ink-600">${en ? 'No saved programs yet. Bookmark any program from the table or cards view.' : '当前还没有收藏项目。可在浏览页表格或卡片中点击收藏。'}</div>`
     return
   }
   container.innerHTML = state.favorites.map((id) => {
@@ -312,14 +671,14 @@ function renderFavoritesPage () {
       <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-4">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
-            <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-            ${renderProgramNameEn(program, 'mt-0.5 text-[13px] text-[#4D4450]')}
-            <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
+            <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(getProgramPrimaryTitle(program))}</div>
+            ${!en ? renderProgramNameEn(program, 'mt-0.5 text-[13px] text-[#4D4450]') : ''}
+            <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(getProgramUniCity(program))} · ${escapeHtml(getRegionLabel(program.region))}</div>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">查看详情</button>
-            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">${escapeHtml(isCompared(program.id) ? '移出对比' : '加入对比')}</button>
-            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px] text-brand-700">取消收藏</button>
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">${en ? 'Details' : '查看详情'}</button>
+            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">${escapeHtml(isCompared(program.id) ? (en ? 'Remove Compare' : '移出对比') : (en ? 'Add Compare' : '加入对比'))}</button>
+            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px] text-brand-700">${en ? 'Remove' : '取消收藏'}</button>
           </div>
         </div>
       </div>
@@ -471,6 +830,7 @@ function saveCompareIds () {
 }
 
 function loadViewMode () {
+  if (typeof window !== 'undefined' && window.innerWidth < 768) return 'cards'
   return localStorage.getItem(STORAGE_KEYS.viewMode) === 'cards' ? 'cards' : 'table'
 }
 
@@ -479,9 +839,10 @@ function saveViewMode (mode) {
 }
 
 function formatSavedTime (iso) {
-  if (!iso) return '未保存'
+  const en = isEn()
+  if (!iso) return en ? 'Not saved' : '未保存'
   const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return '已保存'
+  if (Number.isNaN(date.getTime())) return en ? 'Saved' : '已保存'
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
 }
 
@@ -541,17 +902,18 @@ function getDeadlineUrgency (program) {
 }
 
 function normalizeProgram (program) {
-  const name = program?.program?.name_zh || program?.program?.name_en || '未命名项目'
+  const nameZh = program?.program?.name_zh || program?.program?.name_en || '未命名项目'
   const nameEn = String(program?.program?.name_en || '').trim()
-  const university = program?.university?.name_zh || program?.university?.name_en || '未命名学校'
+  const uniZh = program?.university?.name_zh || program?.university?.name_en || '未命名学校'
+  const uniEn = String(program?.university?.name_en || '').trim() || uniZh
   const region = program?.region || '—'
   const tags = inferProgramTags(program)
   const haystack = [
     program?.id,
-    name,
+    nameZh,
     nameEn,
-    university,
-    program?.university?.name_en,
+    uniZh,
+    uniEn,
     program?.city,
     program?.country,
     region,
@@ -564,9 +926,12 @@ function normalizeProgram (program) {
 
   return {
     ...program,
-    __name: name,
-    __nameEn: nameEn,
-    __uni: university,
+    __name: nameZh,
+    __nameZh: nameZh,
+    __nameEn: nameEn || nameZh,
+    __uni: uniZh,
+    __uniZh: uniZh,
+    __uniEn: uniEn,
     __regionLabel: REGION_LABELS[region] || region,
     __tags: tags,
     __haystack: haystack,
@@ -575,9 +940,23 @@ function normalizeProgram (program) {
   }
 }
 
-function renderProgramNameEn (program, className = 'mt-0.5 text-[12.5px] leading-snug text-[#4D4450]') {
+function getProgramPrimaryTitle (program) {
+  return isEn() ? (program.__nameEn || program.__nameZh) : program.__nameZh
+}
+
+function getProgramUniName (program) {
+  return isEn() ? (program.__uniEn || program.__uniZh) : program.__uniZh
+}
+
+function getProgramUniCity (program) {
+  const city = program.city || (isEn() ? 'City TBD' : '城市未知')
+  return `${getProgramUniName(program)} · ${city}`
+}
+
+function renderProgramNameEn (program, className = 'mt-0.5 text-[12px] leading-snug text-[#544B56]') {
+  if (isEn()) return ''
   const nameEn = program?.__nameEn
-  if (!nameEn || nameEn === program?.__name) return ''
+  if (!nameEn || nameEn === program?.__nameZh) return ''
   return `<div class="${className}">${escapeHtml(nameEn)}</div>`
 }
 
@@ -588,14 +967,15 @@ function getProgramById (id) {
 function makePill (text, tone = 'neutral') {
   const toneCls = {
     neutral: 'bg-paper-100 text-ink-700 border-paper-200',
-    brand: 'bg-brand-50 text-brand-700 border-brand-100',
-    warn: 'bg-[#F6EFE0] text-[#7A561E] border-[#DFCEAE]',
+    brand: 'bg-[#F4E6E0] text-[#9B3522] border-[#DFBFB4]',
+    warn: 'bg-[#F5EFE0] text-[#855D1E] border-[#DFCEAE]',
     danger: 'bg-[#F7E3E1] text-[#8E2A23] border-[#DFB3AE]',
-    success: 'bg-sage-50 text-sage-700 border-sage-100',
-    tierTop: 'bg-brand-50 text-brand-700 border-brand-100',
+    reach: 'bg-[#F4E6E0] text-[#9B3522] border-[#DFBFB4]',
+    success: 'bg-[#E8EDDF] text-[#3D5A36] border-[#C5D1B8]',
+    tierTop: 'bg-[#F4E6E0] text-[#9B3522] border-[#DFBFB4]',
     tierHigh: 'bg-paper-100 text-ink-950 border-paper-300',
-    tierMid: 'bg-ivory text-ink-700 border-paper-200',
-    tierAccessible: 'bg-sage-50 text-sage-700 border-sage-100'
+    tierMid: 'bg-[#F5EFE0] text-[#855D1E] border-[#DFCEAE]',
+    tierAccessible: 'bg-[#E8EDDF] text-[#3D5A36] border-[#C5D1B8]'
   }
   return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-2 py-0.5 text-[12px] font-semibold ${toneCls[tone] || toneCls.neutral}">${escapeHtml(text)}</span>`
 }
@@ -603,57 +983,68 @@ function makePill (text, tone = 'neutral') {
 function normalizeDifficultyLabel (rawLabel) {
   const label = String(rawLabel || '').trim()
   if (!label) return '数据缺失'
-  if (label.includes('冲刺') || label.includes('高') || label.includes('难')) return '冲刺'
-  if (label.includes('匹配') || label.includes('中')) return '匹配'
-  if (label.includes('保底') || label.includes('低') || label.includes('稳')) return '保底'
+  if (label.includes('冲刺') || label.includes('高') || label.includes('难') || label === 'top') return '冲刺'
+  if (label.includes('匹配') || label.includes('中') || label === 'mid' || label === 'high') return '匹配'
+  if (label.includes('保底') || label.includes('低') || label.includes('稳') || label === 'accessible') return '保底'
   return label
 }
 
 function makeDifficultyBadge (rawLabel) {
+  const en = isEn()
   const label = normalizeDifficultyLabel(rawLabel)
-  if (label === '冲刺') return makePill('冲刺', 'danger')
-  if (label === '匹配') return makePill('匹配', 'warn')
-  if (label === '保底') return makePill('保底', 'success')
-  return makePill(label, 'neutral')
+  if (label === '冲刺') return makePill(en ? 'Competitive' : '冲刺', 'reach')
+  if (label === '匹配') return makePill(en ? 'Target' : '匹配', 'warn')
+  if (label === '保底') return makePill(en ? 'Accessible' : '保底', 'success')
+  return makePill(en && label === '数据缺失' ? 'TBD' : label, 'neutral')
 }
 
 function makeQsBadge (qs) {
   const rank = qs?.rank
   if (!isFiniteNumber(rank)) return '<span class="text-[12px] text-ink-500">—</span>'
-  if (rank <= 15) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-brand-100 bg-brand-50 px-2.5 py-1 font-mono-num text-[13px] font-semibold text-brand-700">#${rank}</span>`
-  if (rank <= 50) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-300 bg-paper-100 px-2.5 py-1 font-mono-num text-[13px] font-semibold text-ink-950">#${rank}</span>`
-  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-200 bg-transparent px-2.5 py-1 font-mono-num text-[13px] font-semibold text-ink-700">#${rank}</span>`
+  if (rank <= 15) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#DDD4C9] bg-[#EFEAE0] px-2.5 py-0.5 tabular-nums text-[13px] font-semibold text-[#29202D]">#${rank}</span>`
+  if (rank <= 50) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#D9D0C8] bg-[#FAF8F3] px-2.5 py-0.5 tabular-nums text-[13px] font-semibold text-[#29202D]">#${rank}</span>`
+  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#D9D0C8] bg-transparent px-2.5 py-0.5 tabular-nums text-[13px] font-medium text-[#544B56]">#${rank}</span>`
 }
 
 function makeUsNewsBadge (program) {
   if (program?.region !== 'US') return '<span class="text-[12px] text-ink-500">—</span>'
   const rank = program?.university?.us_rank?.rank
-  if (!isFiniteNumber(rank)) return '<span class="text-[12px] text-ink-500">待核实</span>'
-  if (rank <= 15) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-brand-100 bg-brand-50 px-2.5 py-1 font-mono-num text-[13px] font-semibold text-brand-700">US #${rank}</span>`
-  if (rank <= 30) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-300 bg-paper-100 px-2.5 py-1 font-mono-num text-[13px] font-semibold text-ink-950">US #${rank}</span>`
-  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-200 bg-transparent px-2.5 py-1 font-mono-num text-[13px] font-semibold text-ink-700">US #${rank}</span>`
+  if (!isFiniteNumber(rank)) return `<span class="text-[12px] text-ink-500">${isEn() ? 'TBD' : '待核实'}</span>`
+  if (rank <= 15) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#DDD4C9] bg-[#EFEAE0] px-2.5 py-0.5 tabular-nums text-[13px] font-semibold text-[#29202D]">US #${rank}</span>`
+  if (rank <= 30) return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#D9D0C8] bg-[#FAF8F3] px-2.5 py-0.5 tabular-nums text-[13px] font-semibold text-[#29202D]">US #${rank}</span>`
+  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#D9D0C8] bg-transparent px-2.5 py-0.5 tabular-nums text-[13px] font-medium text-[#544B56]">US #${rank}</span>`
 }
 
 function makeSelectivityTierBadge (program) {
+  const en = isEn()
   const toneMap = {
-    top: ['顶尖梯队', 'tierTop'],
-    high: ['高门槛', 'tierHigh'],
-    mid: ['中等竞争', 'tierMid'],
-    accessible: ['门槛友好', 'tierAccessible']
+    top: [en ? 'Top Tier' : '顶尖梯队', 'tierTop'],
+    high: [en ? 'Selective' : '高门槛', 'tierHigh'],
+    mid: [en ? 'Moderate' : '中等竞争', 'tierMid'],
+    accessible: [en ? 'Accessible' : '门槛友好', 'tierAccessible']
   }
   const mapped = toneMap[program?.selectivity_tier]
   if (mapped) return makePill(mapped[0], mapped[1])
-  return makePill(normalizeDifficultyLabel(program?.difficulty_label?.label))
+  return makeDifficultyBadge(program?.difficulty_label?.label)
 }
 
 function formatDuration (duration) {
-  if (!duration || duration.value === null || duration.value === undefined) return '数据缺失'
+  const en = isEn()
+  if (!duration || duration.value === null || duration.value === undefined) return en ? 'TBD' : '待核实'
+  if (en) {
+    const val = Number(duration.value)
+    const unit = String(duration.unit || '').toLowerCase()
+    if (unit === 'months' || unit === 'month') return `${duration.value} mo`
+    if (unit === 'years' || unit === 'year') return `${duration.value} ${val === 1 ? 'yr' : 'yrs'}`
+    if (unit === 'semesters' || unit === 'semester') return `${duration.value} ${val === 1 ? 'term' : 'terms'}`
+    return `${duration.value}${duration.unit ? ` ${duration.unit}` : ''}`
+  }
   const unitMap = { months: '个月', month: '个月', year: '年', years: '年', semesters: '学期' }
   return `${duration.value}${unitMap[duration.unit] || duration.unit || ''}`
 }
 
 function formatTuitionPlain (tuition) {
-  if (!tuition || !isFiniteNumber(Number(tuition.amount))) return '数据缺失'
+  if (!tuition || !isFiniteNumber(Number(tuition.amount))) return isEn() ? 'TBD' : '数据缺失'
   return `${String(tuition.currency || '').toUpperCase()} ${Number(tuition.amount).toLocaleString('en-US')}`
 }
 
@@ -664,7 +1055,7 @@ function renderTuitionDisplay (tuition, options = {}) {
 
 function summarizeDeadline (deadline) {
   if (window.DeadlineUI?.summarize) return window.DeadlineUI.summarize(deadline)
-  return '数据缺失'
+  return isEn() ? 'TBD' : '数据缺失'
 }
 
 const FALLBACK_TO_CNY = {
@@ -728,10 +1119,16 @@ function precomputePppRanks () {
 }
 
 const PPP_TIER_STYLES = {
-  S: { label: 'PPP S · 顶尖', cls: 'border-sage-100 bg-sage-50 text-sage-700' },
-  A: { label: 'PPP A · 较优', cls: 'border-[#C5D1B8] bg-[#F1F4EC] text-sage-700' },
-  B: { label: 'PPP B · 一般', cls: 'border-paper-200 bg-paper-100 text-ink-700' },
-  C: { label: 'PPP C · 偏贵', cls: 'border-brand-100 bg-brand-50 text-brand-700' }
+  S: { labelZh: 'PPP S · 顶尖', labelEn: 'PPP S · Top', cls: 'border-[#C5D1B8] bg-[#E8EDDF] text-[#3D5A36]' },
+  A: { labelZh: 'PPP A · 较优', labelEn: 'PPP A · Strong', cls: 'border-[#C5D1B8] bg-[#F1F4EC] text-[#3D5A36]' },
+  B: { labelZh: 'PPP B · 一般', labelEn: 'PPP B · Fair', cls: 'border-paper-200 bg-paper-100 text-ink-700' },
+  C: { labelZh: 'PPP C · 偏贵', labelEn: 'PPP C · Pricey', cls: 'border-[#DFCEAE] bg-[#F5EFE0] text-[#855D1E]' }
+}
+
+function getPppTierLabel (tier) {
+  const style = PPP_TIER_STYLES[tier]
+  if (!style) return `PPP ${tier}`
+  return isEn() ? style.labelEn : style.labelZh
 }
 
 function renderPppBadge (program, compact = false) {
@@ -739,25 +1136,32 @@ function renderPppBadge (program, compact = false) {
   if (!ppp) return ''
   const style = PPP_TIER_STYLES[ppp.tier]
   if (!style) return ''
+  const label = getPppTierLabel(ppp.tier)
   const size = compact ? 'text-[12px] px-2 py-0.5' : 'text-[12px] px-2.5 py-0.5'
-  return `<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border font-mono-num ${style.cls} ${size} font-medium" title="基于学费 ÷ QS 启发式：排名 ${ppp.position}/${ppp.total}">${escapeHtml(style.label)}</span>`
+  const title = isEn()
+    ? `Tuition ÷ QS prestige rank: #${ppp.position} of ${ppp.total}`
+    : `基于学费 ÷ QS 启发式：排名 ${ppp.position}/${ppp.total}`
+  return `<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border tabular-nums ${style.cls} ${size} font-medium" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`
 }
 
 function renderPppPlainText (program) {
   const ppp = program?.__ppp
-  if (!ppp) return '<span class="text-[12px] text-ink-500">PPP —</span>'
-  const style = PPP_TIER_STYLES[ppp.tier]
-  const label = style ? style.label : `PPP ${ppp.tier}`
-  return `<span class="font-mono-num text-[12px] text-ink-600" title="基于学费 ÷ QS 启发式：排名 ${ppp.position}/${ppp.total}">${escapeHtml(label)}</span>`
+  if (!ppp) return `<span class="text-[12px] text-ink-500">${isEn() ? 'PPP N/A' : 'PPP 待计算'}</span>`
+  const label = getPppTierLabel(ppp.tier)
+  const title = isEn()
+    ? `Tuition ÷ QS prestige rank: #${ppp.position} of ${ppp.total}`
+    : `基于学费 ÷ QS 启发式：排名 ${ppp.position}/${ppp.total}`
+  return `<span class="tabular-nums text-[12px] text-ink-600" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`
 }
 
 function renderDeadlineBadge (program) {
   const urgency = program?.__urgency
+  const en = isEn()
   if (!urgency) return ''
-  if (urgency.kind === 'soon') return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-brand-100 bg-brand-50 px-2 py-0.5 font-mono-num text-[12px] font-semibold text-brand-700">${urgency.days}天内</span>`
-  if (urgency.kind === 'near') return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#DFCEAE] bg-[#F6EFE0] px-2 py-0.5 font-mono-num text-[12px] font-semibold text-[#7A561E]">${urgency.days}天</span>`
-  if (urgency.kind === 'rolling') return '<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-sage-100 bg-sage-50 px-2 py-0.5 font-mono-num text-[12px] font-semibold text-sage-700">Rolling</span>'
-  if (urgency.kind === 'past') return '<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-paper-200 bg-paper-100 px-2 py-0.5 text-[12px] font-semibold text-ink-500">已截止</span>'
+  if (urgency.kind === 'soon') return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#DFBFB4] bg-[#F4E6E0] px-2 py-0.5 tabular-nums text-[12px] font-semibold text-[#A2331E]">${en ? `${urgency.days}d left` : `${urgency.days}天内`}</span>`
+  if (urgency.kind === 'near') return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#DFCEAE] bg-[#F5EFE0] px-2 py-0.5 tabular-nums text-[12px] font-semibold text-[#855D1E]">${en ? `${urgency.days}d left` : `${urgency.days}天`}</span>`
+  if (urgency.kind === 'rolling') return '<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#D9D0C8] bg-[#EFEAE0] px-2 py-0.5 tabular-nums text-[12px] font-medium text-[#645B63]">Rolling</span>'
+  if (urgency.kind === 'past') return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-[#D9D0C8] bg-[#EFEAE0] px-2 py-0.5 text-[12px] font-medium text-[#645B63]">${en ? 'Closed' : '已截止'}</span>`
   return ''
 }
 
@@ -766,42 +1170,99 @@ function formatConciseLanguage (program) {
   const toefl = program?.language_requirement?.toefl_ibt?.overall
   if (ielts && toefl) {
     return `
-      <div class="font-mono-num text-[13.5px] font-medium text-ink-900">IELTS ${escapeHtml(ielts)}</div>
-      <div class="mt-0.5 font-mono-num text-[12px] text-ink-600">TOEFL ${escapeHtml(toefl)}</div>
+      <div class="tabular-nums text-[13.5px] font-medium text-ink-900">IELTS ${escapeHtml(ielts)}</div>
+      <div class="mt-0.5 tabular-nums text-[12px] text-ink-600">TOEFL ${escapeHtml(toefl)}</div>
     `
   }
-  if (ielts) return `<div class="font-mono-num text-[13.5px] font-medium text-ink-900">IELTS ${escapeHtml(ielts)}</div>`
-  if (toefl) return `<div class="font-mono-num text-[13.5px] font-medium text-ink-900">TOEFL ${escapeHtml(toefl)}</div>`
-  return '<span class="text-[13px] text-ink-500">待核实</span>'
+  if (ielts) return `<div class="tabular-nums text-[13.5px] font-medium text-ink-900">IELTS ${escapeHtml(ielts)}</div>`
+  if (toefl) return `<div class="tabular-nums text-[13.5px] font-medium text-ink-900">TOEFL ${escapeHtml(toefl)}</div>`
+  return `<span class="text-[13px] text-ink-500">${isEn() ? 'TBD' : '待核实'}</span>`
+}
+
+function getEnglishCareerTracks (program) {
+  const tags = Array.isArray(program?.__tags) ? program.__tags : []
+  const map = {
+    BA: 'Business Analytics & Decision Science',
+    DataScience: 'Data Science & Quantitative Modeling',
+    Finance: 'Finance, Risk & Investment Management',
+    Economics: 'Economic Analysis, Policy & Consulting',
+    MKT: 'Marketing Analytics & Brand Strategy',
+    Management: 'Strategy, Consulting & General Management',
+    MIS: 'Information Systems & Product Analytics',
+    CS: 'Software Engineering, AI & Computing',
+    Media: 'Digital Media, Communications & Content Strategy',
+    HCI: 'UX Research, HCI & Product Design',
+    Law: 'Legal Practice, Corporate & International Law',
+    Education: 'Education Leadership, Pedagogy & EdTech'
+  }
+  const tracks = tags.map((tag) => map[tag]).filter(Boolean)
+  if (tracks.length) return tracks.slice(0, 3).join('; ')
+  return 'Refer to official program career outcomes page.'
 }
 
 function getEmploymentSummary (program) {
+  if (isEn()) {
+    const rawEn = program?.employment?.common_directions || program?.employment?.note || ''
+    if (rawEn && !hasCjk(rawEn)) return rawEn
+    return getEnglishCareerTracks(program)
+  }
   return program?.employment_direction?.content_zh || program?.employment?.common_directions || program?.employment?.note || '数据缺失'
+}
+
+function getProgramOverviewText (program) {
+  if (isEn()) {
+    const parts = []
+    if (program?.program?.degree_level) parts.push(`Degree: ${program.program.degree_level}`)
+    if (program?.__tags?.length) parts.push(`Tracks: ${program.__tags.map(translateTagLabel).join(', ')}`)
+    if (program?.is_list_based === true) parts.push('Admissions note: Institution list-sensitive.')
+    if (program?.is_list_based === false) parts.push('Admissions note: Not strictly list-restricted.')
+    return parts.join(' · ') || 'Official graduate degree program.'
+  }
+  return program.program?.summary_zh || '数据缺失'
 }
 
 function formatLanguageRequirement (program) {
   const parts = []
   if (program?.language_requirement?.ielts?.overall) parts.push(`IELTS ${program.language_requirement.ielts.overall}`)
   if (program?.language_requirement?.toefl_ibt?.overall) parts.push(`TOEFL ${program.language_requirement.toefl_ibt.overall}`)
-  if (!parts.length && program?.language_requirement?.official_note) parts.push(program.language_requirement.official_note)
-  return parts.length ? parts.join(' / ') : '数据缺失'
+  if (!parts.length && program?.language_requirement?.official_note && !(isEn() && hasCjk(program.language_requirement.official_note))) {
+    parts.push(program.language_requirement.official_note)
+  }
+  return parts.length ? parts.join(' / ') : (isEn() ? 'TBD' : '数据缺失')
 }
 
 function formatGpaRequirement (program) {
   const min = program?.gpa?.official_min
   if (min && isFiniteNumber(min.value) && isFiniteNumber(min.scale)) return `${min.value}/${min.scale}`
-  return program?.gpa?.official_note || '数据缺失'
+  const note = program?.gpa?.official_note
+  if (note && !(isEn() && hasCjk(note))) return note
+  if (isEn() && note) {
+    if (/2[.:]1|upper second/i.test(note)) return 'UK 2:1 Honours (or equivalent)'
+    if (/first class|1st/i.test(note)) return 'First-Class Honours (or equivalent)'
+    return 'See official academic entry requirements'
+  }
+  return isEn() ? 'TBD' : '数据缺失'
+}
+
+function translateTestValue (val) {
+  const s = String(val || '').trim()
+  if (!isEn() || !hasCjk(s)) return s
+  if (/不强制/.test(s)) return 'Not Required'
+  if (/可选|建议/.test(s)) return 'Optional / Recommended'
+  if (/要求|必须/.test(s)) return 'Required'
+  return 'See Official Site'
 }
 
 function formatGreGmat (program) {
+  const en = isEn()
   const parts = []
-  if (program?.gre_gmat?.gre) parts.push(`GRE：${program.gre_gmat.gre}`)
-  if (program?.gre_gmat?.gmat) parts.push(`GMAT：${program.gre_gmat.gmat}`)
+  if (program?.gre_gmat?.gre) parts.push(`GRE: ${translateTestValue(program.gre_gmat.gre)}`)
+  if (program?.gre_gmat?.gmat) parts.push(`GMAT: ${translateTestValue(program.gre_gmat.gmat)}`)
   if (!parts.length) {
-    if (program?.gre_required === true || program?.gmat_required === true) return '要求提交 GRE 或 GMAT'
-    if (program?.gre_required === false && program?.gmat_required === false) return '不强制'
+    if (program?.gre_required === true || program?.gmat_required === true) return en ? 'GRE or GMAT required' : '要求提交 GRE 或 GMAT'
+    if (program?.gre_required === false && program?.gmat_required === false) return en ? 'Not required' : '不强制'
   }
-  return parts.length ? parts.join('；') : '数据缺失'
+  return parts.length ? parts.join(en ? '; ' : '；') : (en ? 'TBD' : '数据缺失')
 }
 
 function createToggleChip ({ value, label, dataset }) {
@@ -814,8 +1275,21 @@ function createToggleChip ({ value, label, dataset }) {
 }
 
 function renderAssessmentTargets () {
-  $('#assessment-target-directions').innerHTML = DIRECTION_OPTIONS.map((item) => createToggleChip({ value: item.value, label: item.label, dataset: 'data-assessment-direction' })).join('')
-  $('#assessment-target-regions').innerHTML = TARGET_REGION_OPTIONS.map((item) => createToggleChip({ value: item.value, label: item.label, dataset: 'data-assessment-region' })).join('')
+  const dirWrap = $('#assessment-target-directions')
+  const regWrap = $('#assessment-target-regions')
+  if (!dirWrap || !regWrap) return
+  const checkedDirs = new Set($$('[data-assessment-direction]:checked').map((el) => el.value))
+  const checkedRegs = new Set($$('[data-assessment-region]:checked').map((el) => el.value))
+
+  dirWrap.innerHTML = DIRECTION_OPTIONS.map((item) => createToggleChip({ value: item.value, label: getDirectionLabel(item), dataset: 'data-assessment-direction' })).join('')
+  regWrap.innerHTML = TARGET_REGION_OPTIONS.map((item) => createToggleChip({ value: item.value, label: item.label, dataset: 'data-assessment-region' })).join('')
+
+  $$('[data-assessment-direction]').forEach((input) => {
+    if (checkedDirs.has(input.value)) input.checked = true
+  })
+  $$('[data-assessment-region]').forEach((input) => {
+    if (checkedRegs.has(input.value)) input.checked = true
+  })
 }
 
 function getProfileFormState () {
@@ -868,34 +1342,45 @@ function syncGpaMode () {
   const input = $('#assessment-gpa-value')
   const helper = $('#assessment-gpa-helper')
   const isUk = mode === 'uk'
+  const en = isEn()
 
   valueWrap.classList.toggle('hidden', isUk)
   ukWrap.classList.toggle('hidden', !isUk)
 
   if (mode === '4.0') {
-    input.placeholder = '例如 3.7'
+    input.placeholder = en ? 'e.g. 3.7' : '例如 3.7'
     input.step = '0.01'
     input.max = '4.0'
-    helper.textContent = '当前按 4.0 制输入；硬门槛只在项目给出可量化 GPA 时做精确比较。'
+    helper.textContent = en
+      ? 'Entered on 4.0 scale; exact comparison runs when official GPA minimums are published.'
+      : '当前按 4.0 制输入；硬门槛只在项目给出可量化 GPA 时做精确比较。'
   } else if (mode === '100') {
-    input.placeholder = '例如 88'
+    input.placeholder = en ? 'e.g. 88' : '例如 88'
     input.step = '0.1'
     input.max = '100'
-    helper.textContent = '当前按百分制输入；若项目官方 GPA 是 4.0 制，会按线性近似换算，仅用于前端粗筛。'
+    helper.textContent = en
+      ? 'Entered on 100-point scale; linearly scaled for coarse matching against 4.0-scale programs.'
+      : '当前按百分制输入；若项目官方 GPA 是 4.0 制，会按线性近似换算，仅用于前端粗筛。'
   } else {
-    helper.textContent = '当前按 UK honours 等级输入；若项目只给数值 GPA，会用经验映射辅助比较。'
+    helper.textContent = en
+      ? 'Entered as UK Honours class; mapped heuristically against numeric GPA requirements.'
+      : '当前按 UK honours 等级输入；若项目只给数值 GPA，会用经验映射辅助比较。'
   }
 }
 
 function syncSoftLevelHelper () {
-  $('#assessment-soft-helper').textContent = SOFT_BACKGROUND_HELPERS[$('#assessment-soft-level').value] || SOFT_BACKGROUND_HELPERS.balanced
+  $('#assessment-soft-helper').textContent = getSoftBackgroundHelper($('#assessment-soft-level').value)
 }
 
 function renderProfileStorageStatus () {
+  const en = isEn()
   const status = state.profileBundle.savedAt
-    ? `已保存档案：${formatSavedTime(state.profileBundle.savedAt)}；刷新后会自动载入，但不会自动评估。`
-    : '未检测到已保存档案'
-  $('#profile-storage-status').textContent = status
+    ? (en
+        ? `Saved profile: ${formatSavedTime(state.profileBundle.savedAt)}; auto-loads on refresh without running evaluation.`
+        : `已保存档案：${formatSavedTime(state.profileBundle.savedAt)}；刷新后会自动载入，但不会自动评估。`)
+    : (en ? 'No saved profile detected' : '未检测到已保存档案')
+  const el = $('#profile-storage-status')
+  if (el) el.textContent = status
 }
 
 function getSoftBackgroundMapping (level) {
@@ -908,8 +1393,9 @@ function getSoftBackgroundMapping (level) {
 }
 
 function validateProfile (profileState) {
-  if (profileState.gpaMode !== 'uk' && !profileState.gpaValue) return '请先填写 GPA。'
-  if (!profileState.ielts && !profileState.toefl) return '请至少填写 IELTS 或 TOEFL 其一。'
+  const en = isEn()
+  if (profileState.gpaMode !== 'uk' && !profileState.gpaValue) return en ? 'Please enter your GPA first.' : '请先填写 GPA。'
+  if (!profileState.ielts && !profileState.toefl) return en ? 'Please enter at least IELTS or TOEFL.' : '请至少填写 IELTS 或 TOEFL 其一。'
   return ''
 }
 
@@ -959,46 +1445,62 @@ function getStudentGpaOnScale (student, targetScale) {
 }
 
 function checkHardGates (student, program) {
+  const en = isEn()
   const items = []
   const push = (tone, label, text) => items.push({ tone, label, text })
   const officialGpa = normalizeOfficialGpaMin(program)
 
   if (!officialGpa) {
-    push('info', 'GPA', '官网未给出可直接量化的 GPA 门槛，需手动核对。')
+    push('info', 'GPA', en ? 'No quantitative minimum GPA published; verify manually.' : '官网未给出可直接量化的 GPA 门槛，需手动核对。')
   } else {
     const studentGpa = getStudentGpaOnScale(student, officialGpa.scale)
     const tolerance = officialGpa.scale === 100 ? 2 : 0.1
     const scaleText = officialGpa.scale === 100 ? '100' : '4.0'
-    if (!isFiniteNumber(studentGpa)) push('warn', 'GPA', `未能读取你的 GPA，当前无法与官方最低 ${officialGpa.value}/${scaleText} 对比。`)
-    else if (studentGpa >= officialGpa.value) push('success', 'GPA', `达标：约 ${studentGpa.toFixed(2)}/${scaleText} ≥ 官方最低 ${officialGpa.value}/${scaleText}`)
-    else if (officialGpa.value - studentGpa <= tolerance) push('warn', 'GPA', `临界：约差 ${(officialGpa.value - studentGpa).toFixed(2)}（官方最低 ${officialGpa.value}/${scaleText}）`)
-    else push('danger', 'GPA', `不达标：约差 ${(officialGpa.value - studentGpa).toFixed(2)}（官方最低 ${officialGpa.value}/${scaleText}）`)
+    if (!isFiniteNumber(studentGpa)) {
+      push('warn', 'GPA', en ? `Unable to compare against official minimum ${officialGpa.value}/${scaleText}.` : `未能读取你的 GPA，当前无法与官方最低 ${officialGpa.value}/${scaleText} 对比。`)
+    } else if (studentGpa >= officialGpa.value) {
+      push('success', 'GPA', en ? `Met: ~${studentGpa.toFixed(2)}/${scaleText} ≥ min ${officialGpa.value}/${scaleText}` : `达标：约 ${studentGpa.toFixed(2)}/${scaleText} ≥ 官方最低 ${officialGpa.value}/${scaleText}`)
+    } else if (officialGpa.value - studentGpa <= tolerance) {
+      push('warn', 'GPA', en ? `Borderline: -${(officialGpa.value - studentGpa).toFixed(2)} below min ${officialGpa.value}/${scaleText}` : `临界：约差 ${(officialGpa.value - studentGpa).toFixed(2)}（官方最低 ${officialGpa.value}/${scaleText}）`)
+    } else {
+      push('danger', 'GPA', en ? `Below min: -${(officialGpa.value - studentGpa).toFixed(2)} below ${officialGpa.value}/${scaleText}` : `不达标：约差 ${(officialGpa.value - studentGpa).toFixed(2)}（官方最低 ${officialGpa.value}/${scaleText}）`)
+    }
   }
 
   const languageComparisons = []
   if (isFiniteNumber(program?.min_ielts)) languageComparisons.push({ label: 'IELTS', score: student.ielts, min: program.min_ielts, tolerance: 0.5 })
   if (isFiniteNumber(program?.min_toefl)) languageComparisons.push({ label: 'TOEFL', score: student.toefl, min: program.min_toefl, tolerance: 5 })
 
-  if (!languageComparisons.length) push('info', '语言', '官网未列出可直接比对的 IELTS / TOEFL 最低分。')
-  else {
+  if (!languageComparisons.length) {
+    push('info', en ? 'Language' : '语言', en ? 'No numeric IELTS / TOEFL minimum listed.' : '官网未列出可直接比对的 IELTS / TOEFL 最低分。')
+  } else {
     const comparable = languageComparisons.filter((item) => isFiniteNumber(item.score))
-    if (!comparable.length) push('warn', '语言', '你还没填写对应语言成绩，当前只能先视为待核对。')
-    else {
+    if (!comparable.length) {
+      push('warn', en ? 'Language' : '语言', en ? 'Corresponding test score not entered yet.' : '你还没填写对应语言成绩，当前只能先视为待核对。')
+    } else {
       const best = comparable.sort((a, b) => (b.score - b.min) - (a.score - a.min))[0]
       const diff = best.score - best.min
-      if (diff >= 0) push('success', best.label, `达标：${best.score} ≥ 官方最低 ${best.min}`)
-      else if (Math.abs(diff) <= best.tolerance) push('warn', best.label, `临界：差 ${Math.abs(diff).toFixed(best.label === 'IELTS' ? 1 : 0)}（官方最低 ${best.min}）`)
-      else push('danger', best.label, `不达标：差 ${Math.abs(diff).toFixed(best.label === 'IELTS' ? 1 : 0)}（官方最低 ${best.min}）`)
+      const gapStr = Math.abs(diff).toFixed(best.label === 'IELTS' ? 1 : 0)
+      if (diff >= 0) push('success', best.label, en ? `Met: ${best.score} ≥ min ${best.min}` : `达标：${best.score} ≥ 官方最低 ${best.min}`)
+      else if (Math.abs(diff) <= best.tolerance) push('warn', best.label, en ? `Borderline: -${gapStr} (min ${best.min})` : `临界：差 ${gapStr}（官方最低 ${best.min}）`)
+      else push('danger', best.label, en ? `Below min: -${gapStr} (min ${best.min})` : `不达标：差 ${gapStr}（官方最低 ${best.min}）`)
     }
   }
 
   const standardizedRequired = program?.gre_required === true || program?.gmat_required === true
   const hasStandardizedScore = isFiniteNumber(student.gre) || isFiniteNumber(student.gmat)
-  if (standardizedRequired && !hasStandardizedScore) push('danger', 'GRE/GMAT', '该项目要求提交 GRE 或 GMAT，你当前未填写。')
-  else if (standardizedRequired) push('success', 'GRE/GMAT', `已提供：${isFiniteNumber(student.gre) ? `GRE ${student.gre}` : `GMAT ${student.gmat}`}`)
-  else if (program?.gre_required === 'optional' || program?.gmat_required === 'optional') push('info', 'GRE/GMAT', `${isFiniteNumber(student.gre) ? `GRE ${student.gre}` : isFiniteNumber(student.gmat) ? `GMAT ${student.gmat}` : '未提交'}；官网口径为可选 / 建议。`)
-  else if (program?.gre_required === false && program?.gmat_required === false) push('success', 'GRE/GMAT', '官网口径为不强制。')
-  else push('info', 'GRE/GMAT', '官网未明确写清是否必须提交。')
+  if (standardizedRequired && !hasStandardizedScore) {
+    push('danger', 'GRE/GMAT', en ? 'GRE or GMAT is required; none entered.' : '该项目要求提交 GRE 或 GMAT，你当前未填写。')
+  } else if (standardizedRequired) {
+    push('success', 'GRE/GMAT', en ? `Provided: ${isFiniteNumber(student.gre) ? `GRE ${student.gre}` : `GMAT ${student.gmat}`}` : `已提供：${isFiniteNumber(student.gre) ? `GRE ${student.gre}` : `GMAT ${student.gmat}`}`)
+  } else if (program?.gre_required === 'optional' || program?.gmat_required === 'optional') {
+    const scoreTxt = isFiniteNumber(student.gre) ? `GRE ${student.gre}` : isFiniteNumber(student.gmat) ? `GMAT ${student.gmat}` : (en ? 'Not submitted' : '未提交')
+    push('info', 'GRE/GMAT', en ? `${scoreTxt}; optional / recommended.` : `${scoreTxt}；官网口径为可选 / 建议。`)
+  } else if (program?.gre_required === false && program?.gmat_required === false) {
+    push('success', 'GRE/GMAT', en ? 'Not required.' : '官网口径为不强制。')
+  } else {
+    push('info', 'GRE/GMAT', en ? 'Requirement policy not specified.' : '官网未明确写清是否必须提交。')
+  }
 
   const hasDanger = items.some((item) => item.tone === 'danger')
   const hasWarnOrInfo = items.some((item) => item.tone === 'warn' || item.tone === 'info')
@@ -1101,27 +1603,40 @@ function computeBackgroundScore (student, program) {
 function getBaseline (program, student) {
   const tierBaseline = { top: 86, high: 76, mid: 64, accessible: 54 }
   let baseline = tierBaseline[program?.selectivity_tier] ?? 64
-  const reasons = []
+  const reasonsZh = []
+  const reasonsEn = []
   const targetSchool = inferTargetSchool(student)
 
-  if (program?.selectivity_tier === 'top') reasons.push('QS / 项目知名度处于顶档')
-  else if (program?.selectivity_tier === 'high') reasons.push('QS / 项目知名度处于高竞争档')
-  else if (program?.selectivity_tier === 'mid') reasons.push('整体竞争强度中等偏上')
-  else reasons.push('整体竞争强度相对友好')
+  if (program?.selectivity_tier === 'top') {
+    reasonsZh.push('QS / 项目知名度处于顶档')
+    reasonsEn.push('Top-tier global prestige & selectivity')
+  } else if (program?.selectivity_tier === 'high') {
+    reasonsZh.push('QS / 项目知名度处于高竞争档')
+    reasonsEn.push('Highly competitive program selectivity')
+  } else if (program?.selectivity_tier === 'mid') {
+    reasonsZh.push('整体竞争强度中等偏上')
+    reasonsEn.push('Moderate selectivity')
+  } else {
+    reasonsZh.push('整体竞争强度相对友好')
+    reasonsEn.push('Accessible selectivity')
+  }
 
   if (program?.is_list_based === true) {
     baseline += 5
-    reasons.push('学校通常更看重本科院校名单 / 背景匹配')
+    reasonsZh.push('学校通常更看重本科院校名单 / 背景匹配')
+    reasonsEn.push('Undergrad institution tier strongly weighted')
     if (!targetSchool) {
       baseline += 4
-      reasons.push('当前背景不属于明显 target school 档，需要更高综合分才更稳')
+      reasonsZh.push('当前背景不属于明显 target school 档，需要更高综合分才更稳')
+      reasonsEn.push('Non-target school tier requires higher overall profile score')
     }
   } else if (program?.is_list_based === null) {
     baseline += 1
-    reasons.push('list-based 情况未完全明确，按保守口径估计')
+    reasonsZh.push('list-based 情况未完全明确，按保守口径估计')
+    reasonsEn.push('List policy unclear; conservative baseline applied')
   }
 
-  return { baseline, reasons }
+  return { baseline, reasonsZh, reasonsEn }
 }
 
 function programMatchesDirection (program, selectedDirections) {
@@ -1154,24 +1669,31 @@ function evaluateProgram (student, program) {
   else if (gap <= -8) kind = 'reach'
   else if (hardGate.status === 'green' && gap >= 6) kind = 'safe'
 
-  const toneMap = { hard_fail: 'danger', reach: 'brand', match: 'warn', safe: 'success' }
-  const labelMap = { hard_fail: '不达标', reach: 'Reach', match: 'Match', safe: 'Safety' }
+  const toneMap = { hard_fail: 'danger', reach: 'reach', match: 'warn', safe: 'success' }
+  const labelMapZh = { hard_fail: '不达标', reach: 'Reach', match: 'Match', safe: 'Safety' }
+  const labelMapEn = { hard_fail: 'Below Req.', reach: 'Reach', match: 'Match', safe: 'Safety' }
   const targetNotes = []
-  if (!regionMatched) targetNotes.push('当前不在你勾选的目标地区内')
-  if (!directionMatched) targetNotes.push('当前不在你勾选的目标方向内')
+  if (!regionMatched) targetNotes.push(isEn() ? 'Outside your selected target regions' : '当前不在你勾选的目标地区内')
+  if (!directionMatched) targetNotes.push(isEn() ? 'Outside your selected target tracks' : '当前不在你勾选的目标方向内')
 
+  const en = isEn()
+  const reasons = en ? baseline.reasonsEn : baseline.reasonsZh
   return {
     kind,
     tone: toneMap[kind],
-    label: labelMap[kind],
+    label: en ? labelMapEn[kind] : labelMapZh[kind],
     hardGate,
     background,
     baseline,
     targetNotes,
     shortReason: kind === 'hard_fail'
-      ? `硬门槛存在未达标项；同时 ${baseline.reasons.join('，')}。`
-      : `${baseline.reasons.join('，')}，你的综合背景分约 ${background.score.toFixed(1)}，基准线约 ${baseline.baseline.toFixed(1)}。`,
-    experienceDisclaimer: EXPERIENCE_DISCLAIMER
+      ? (en
+          ? `Hard threshold unmet; ${reasons.join('; ')}.`
+          : `硬门槛存在未达标项；同时 ${reasons.join('，')}。`)
+      : (en
+          ? `${reasons.join('; ')}. Profile score ${background.score.toFixed(1)} vs baseline ${baseline.baseline.toFixed(1)}.`
+          : `${reasons.join('，')}，你的综合背景分约 ${background.score.toFixed(1)}，基准线约 ${baseline.baseline.toFixed(1)}。`),
+    experienceDisclaimer: getExperienceDisclaimer()
   }
 }
 
@@ -1188,38 +1710,42 @@ function runAssessment (programs, student) {
 
 function renderGateItem (item) {
   const toneClass = {
-    success: 'border-sage-100 bg-sage-50 text-sage-700',
-    warn: 'border-[#DFCEAE] bg-[#F6EFE0] text-[#7A561E]',
+    success: 'border-[#C5D1B8] bg-[#E8EDDF] text-[#3D5A36]',
+    warn: 'border-[#DFCEAE] bg-[#F5EFE0] text-[#855D1E]',
     danger: 'border-[#DFB3AE] bg-[#F7E3E1] text-[#8E2A23]',
     info: 'border-paper-200 bg-paper-50 text-ink-700'
   }
-  return `<li class="rounded-[3px] border px-3 py-2 ${toneClass[item.tone] || toneClass.info}"><span class="font-semibold">${escapeHtml(item.label)}</span>：${escapeHtml(item.text)}</li>`
+  const sep = isEn() ? ': ' : '：'
+  return `<li class="rounded-[3px] border px-3 py-2 ${toneClass[item.tone] || toneClass.info}"><span class="font-semibold">${escapeHtml(item.label)}</span>${sep}${escapeHtml(item.text)}</li>`
 }
 
 function renderUserEvaluationBadge (program) {
   if (!state.hasEvaluated) return ''
   const result = state.latestAssessmentResults.get(program.id)
-  return result ? makePill(`匹配：${result.label}`, result.tone) : ''
+  if (!result) return ''
+  const prefix = isEn() ? 'Fit: ' : '匹配：'
+  return makePill(`${prefix}${result.label}`, result.tone)
 }
 
 function renderUserEvaluationDetail (program, compact = false) {
   if (!state.hasEvaluated) return ''
   const result = state.latestAssessmentResults.get(program.id)
   if (!result) return ''
+  const en = isEn()
   const textSize = compact ? 'text-[13px]' : 'text-[14px]'
   return `
-    <details class="mt-2.5 rounded-[4px] border border-paper-200 bg-paper-50 px-3 py-2 ${textSize}">
-      <summary class="cursor-pointer list-none font-medium text-ink-950 hover:text-brand-600">查看匹配说明</summary>
+    <details class="mt-2 rounded-[4px] border border-paper-200 bg-paper-50 px-3 py-2 ${textSize}" data-stop-row-click>
+      <summary class="cursor-pointer list-none font-medium text-ink-950 hover:text-brand-600">${en ? 'View Fit Breakdown' : '查看匹配说明'}</summary>
       <div class="mt-2.5 space-y-2.5">
         <div class="flex flex-wrap gap-1.5">${renderUserEvaluationBadge(program)}</div>
         <ul class="space-y-1.5 text-[13px] text-ink-800">${result.hardGate.items.map((item) => renderGateItem(item)).join('')}</ul>
         <div class="rounded-[3px] border border-paper-200 bg-ivory px-3 py-2 text-[13px] text-ink-700">
-          <div class="font-semibold text-ink-950">分档理由</div>
+          <div class="font-semibold text-ink-950">${en ? 'Rationale' : '分档理由'}</div>
           <p class="mt-1">${escapeHtml(result.shortReason)}</p>
-          <p class="mt-1 font-mono-num">背景分 ${escapeHtml(result.background.score.toFixed(1))} vs 基准线 ${escapeHtml(result.baseline.baseline.toFixed(1))}</p>
-          ${result.targetNotes.length ? `<p class="mt-1">目标提醒：${escapeHtml(result.targetNotes.join('；'))}</p>` : ''}
+          <p class="mt-1 tabular-nums">${en ? 'Profile' : '背景分'} ${escapeHtml(result.background.score.toFixed(1))} vs ${en ? 'Baseline' : '基准线'} ${escapeHtml(result.baseline.baseline.toFixed(1))}</p>
+          ${result.targetNotes.length ? `<p class="mt-1">${en ? 'Target note: ' : '目标提醒：'}${escapeHtml(result.targetNotes.join('；'))}</p>` : ''}
         </div>
-        <div class="rounded-[3px] border border-[#DFCEAE] bg-[#F6EFE0] px-3 py-2 text-[13px] text-[#7A561E]">${escapeHtml(result.experienceDisclaimer)}</div>
+        <div class="rounded-[3px] border border-[#DFCEAE] bg-[#F5EFE0] px-3 py-2 text-[13px] text-[#855D1E]">${escapeHtml(result.experienceDisclaimer)}</div>
       </div>
     </details>
   `
@@ -1227,6 +1753,7 @@ function renderUserEvaluationDetail (program, compact = false) {
 
 function sortPrograms (programs) {
   const factor = state.filters.sortDir === 'asc' ? 1 : -1
+  const fitOrder = { safe: 1, match: 2, reach: 3, hard_fail: 4 }
   const getValue = (program) => {
     if (state.filters.sortKey === 'qs') return program?.qs?.rank ?? Number.POSITIVE_INFINITY
     if (state.filters.sortKey === 'usnews') return program?.region === 'US' ? (program?.university?.us_rank?.rank ?? Number.POSITIVE_INFINITY) : Number.POSITIVE_INFINITY
@@ -1234,13 +1761,20 @@ function sortPrograms (programs) {
     if (state.filters.sortKey === 'duration') return program?.duration?.value ?? Number.POSITIVE_INFINITY
     if (state.filters.sortKey === 'deadline') return program?.__deadlineMs ?? Number.POSITIVE_INFINITY
     if (state.filters.sortKey === 'ppp') return program?.__ppp?.valueIndex ?? Number.POSITIVE_INFINITY
-    return program?.__name ?? ''
+    if (state.filters.sortKey === 'fit') {
+      if (!state.hasEvaluated) return program?.qs?.rank ?? Number.POSITIVE_INFINITY
+      const kind = state.latestAssessmentResults.get(program.id)?.kind
+      return fitOrder[kind] ?? 99
+    }
+    return getProgramPrimaryTitle(program) ?? ''
   }
 
   return [...programs].sort((a, b) => {
     const av = getValue(a)
     const bv = getValue(b)
-    if (typeof av === 'string' || typeof bv === 'string') return String(av).localeCompare(String(bv), 'zh-Hans-CN') * factor
+    if (typeof av === 'string' || typeof bv === 'string') {
+      return String(av).localeCompare(String(bv), isEn() ? 'en' : 'zh-Hans-CN') * factor
+    }
     return (av - bv) * factor
   })
 }
@@ -1281,7 +1815,7 @@ function toggleCompare (id) {
     state.compareIds = state.compareIds.filter((item) => item !== id)
   } else {
     if (state.compareIds.length >= 4) {
-      showAppMessage('对比队列最多同时保留 4 个项目。', 'warn')
+      showAppMessage(isEn() ? 'You can compare up to 4 programs at once.' : '对比队列最多同时保留 4 个项目。', 'warn')
       return
     }
     state.compareIds = [...state.compareIds, id]
@@ -1292,87 +1826,116 @@ function toggleCompare (id) {
   if (!$('#compare-modal').classList.contains('hidden')) renderCompareModalBody()
 }
 
-function renderActionButtons (program, compact = false, stacked = false) {
+function renderTableActionButtons (program) {
+  const en = isEn()
   const fav = isFavorite(program.id)
   const cmp = isCompared(program.id)
-  const favoriteLabel = fav ? '★ 已收藏' : '☆ 收藏'
-  const compareLabel = cmp ? '✓ 已选' : '+ 对比'
-  const sizeCls = compact
-    ? 'px-2.5 py-1 text-[12.5px]'
-    : 'px-3 py-1.5 text-[13px]'
+  const favTitle = fav ? (en ? 'Remove from Saved' : '取消收藏') : (en ? 'Save program' : '收藏项目')
+  const cmpTitle = cmp ? (en ? 'Remove from Compare' : '移出对比') : (en ? 'Add to Compare' : '加入对比')
   const favCls = fav
-    ? 'border-brand-100 bg-brand-50 text-brand-700 hover:border-brand-500'
+    ? 'border-[#DFBFB4] bg-[#F4E6E0] text-[#9B3522] hover:border-[#B7432B]'
     : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100 hover:border-paper-300'
   const cmpCls = cmp
     ? 'border-ink-950 bg-ink-950 text-ivory hover:bg-ink-800'
     : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100 hover:border-paper-300'
-  const wrapCls = stacked ? 'flex flex-col gap-1.5 items-stretch' : 'flex flex-wrap gap-1.5'
-  const widthCls = stacked ? 'w-full justify-center' : ''
   return `
-    <div class="${wrapCls}" data-stop-row-click>
-      <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border font-medium transition-colors ${sizeCls} ${widthCls} ${favCls}">${escapeHtml(favoriteLabel)}</button>
-      <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border font-medium transition-colors ${sizeCls} ${widthCls} ${cmpCls}">${escapeHtml(compareLabel)}</button>
+    <div class="flex items-center justify-end gap-1.5" data-stop-row-click>
+      <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" title="${escapeHtml(favTitle)}" aria-label="${escapeHtml(favTitle)}" class="inline-flex h-[28px] w-[32px] items-center justify-center rounded-[3px] border text-[13px] font-medium transition-colors ${favCls}">${fav ? '★' : '☆'}</button>
+      <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" title="${escapeHtml(cmpTitle)}" aria-label="${escapeHtml(cmpTitle)}" class="inline-flex h-[28px] w-[32px] items-center justify-center rounded-[3px] border text-[13px] font-semibold transition-colors ${cmpCls}">${cmp ? '✓' : '+'}</button>
     </div>
   `
 }
 
-function renderRegionChip (region, regionLabel) {
-  const label = regionLabel || REGION_LABELS[region] || region || '—'
-  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-brand-100 bg-brand-50/70 px-2 py-0.5 text-[12px] font-medium text-brand-700">${escapeHtml(label)}</span>`
+function renderActionButtons (program, compact = false) {
+  const en = isEn()
+  const fav = isFavorite(program.id)
+  const cmp = isCompared(program.id)
+  const favoriteLabel = fav ? (en ? '★ Saved' : '★ 已收藏') : (en ? '☆ Save' : '☆ 收藏')
+  const compareLabel = cmp ? (en ? '✓ Added' : '✓ 已选') : (en ? '+ Compare' : '+ 对比')
+  const sizeCls = compact
+    ? 'px-2.5 py-1 text-[12.5px]'
+    : 'px-3 py-1.5 text-[13px]'
+  const favCls = fav
+    ? 'border-[#DFBFB4] bg-[#F4E6E0] text-[#9B3522] hover:border-[#B7432B]'
+    : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100 hover:border-paper-300'
+  const cmpCls = cmp
+    ? 'border-ink-950 bg-ink-950 text-ivory hover:bg-ink-800'
+    : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100 hover:border-paper-300'
+  return `
+    <div class="flex flex-wrap gap-1.5" data-stop-row-click>
+      <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border font-medium transition-colors ${sizeCls} ${favCls}">${escapeHtml(favoriteLabel)}</button>
+      <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border font-medium transition-colors ${sizeCls} ${cmpCls}">${escapeHtml(compareLabel)}</button>
+    </div>
+  `
+}
+
+const REGION_CHIP_STYLES = {
+  US: 'border-[#E4CBC4] bg-[#F5EBE8] text-[#8C3B2B]',
+  UK: 'border-[#CEDAE5] bg-[#EAEFF4] text-[#35506B]',
+  HongKong: 'border-[#C9DBD0] bg-[#EAF0EC] text-[#355442]',
+  Singapore: 'border-[#E2D4B7] bg-[#F4EFE4] text-[#7A5B26]'
+}
+
+function renderRegionChip (region) {
+  const en = isEn()
+  const label = en ? (REGION_SHORT_LABELS[region] || region || '—') : (REGION_LABELS[region] || region || '—')
+  const cls = REGION_CHIP_STYLES[region] || 'border-paper-200 bg-paper-100 text-ink-700'
+  return `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-1.5 py-0.5 text-[11.5px] font-medium ${cls}">${escapeHtml(label)}</span>`
+}
+
+function renderEmptyStateHtml () {
+  const en = isEn()
+  return `
+    <div class="mx-auto max-w-md py-6 text-center">
+      <div class="text-[15px] font-semibold text-ink-950">${en ? 'No matching programs' : '没有符合当前条件的项目'}</div>
+      <p class="mt-1.5 text-[13px] text-ink-600">${en ? 'Try broadening your region or track filters, or clear the search query.' : '试试放宽地区或方向筛选，或清空搜索关键词。'}</p>
+      <button type="button" data-action="reset-filters" class="ed-btn mt-3.5 px-4 py-1.5 text-[13px]">${en ? 'Reset Filters' : '重置全部筛选'}</button>
+    </div>
+  `
 }
 
 function renderTable (programs) {
   if (!programs.length) {
-    $('#table-body').innerHTML = `
-      <tr><td colspan="9" class="px-6 py-16">
-        <div class="mx-auto max-w-sm text-center">
-          <div class="text-[15px] font-semibold text-ink-950">没有匹配的项目</div>
-          <p class="mt-1.5 text-[13px] text-ink-600">试着减少标签、清空搜索词，或点击工具栏右侧「重置」。</p>
-        </div>
-      </td></tr>
-    `
+    $('#table-body').innerHTML = `<tr><td colspan="9" class="px-6 py-12">${renderEmptyStateHtml()}</td></tr>`
     return
   }
+  const en = isEn()
   $('#table-body').innerHTML = programs.map((program) => {
     const primaryStatusBadge = state.hasEvaluated
       ? renderUserEvaluationBadge(program)
       : (program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : makeSelectivityTierBadge(program))
     return `
       <tr class="table-row cursor-pointer align-top transition-colors" data-open-program="${escapeHtml(program.id)}">
-        <td class="sticky-first-col border-b border-[#E5DDD3] px-3.5 py-3.5 align-top">
+        <td class="sticky-first-col border-b border-[#E5DDD3] px-3.5 py-2.5 align-top">
           <div class="min-w-0">
-            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[15px] font-semibold leading-snug text-ink-950 hover:text-brand-600 transition-colors">${escapeHtml(program.__name)}</button>
-            ${renderProgramNameEn(program, 'mt-0.5 text-[12.5px] leading-snug text-[#4D4450]')}
-            <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#6A6068]">
-              <span>${escapeHtml(program.__uni)}</span>
-              <span class="text-paper-300">·</span>
-              <span>${escapeHtml(program.city || '城市未知')}</span>
-            </div>
-            <div class="mt-2 flex flex-wrap items-center gap-1.5">
-              ${renderRegionChip(program.region, program.__regionLabel)}
-              ${program.__tags.slice(0, 3).map((tag) => `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] bg-paper-100 px-2 py-0.5 text-[12px] font-medium text-ink-700">${escapeHtml(tag)}</span>`).join('')}
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[14.5px] font-semibold leading-snug text-ink-950 hover:text-brand-600 transition-colors">${escapeHtml(getProgramPrimaryTitle(program))}</button>
+            ${!en ? renderProgramNameEn(program, 'mt-0.5 text-[12px] leading-snug text-[#544B56]') : ''}
+            <div class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12.5px] text-ink-600">
+              <span>${escapeHtml(getProgramUniCity(program))}</span>
+              ${renderRegionChip(program.region)}
+              ${program.__tags.slice(0, 3).map((tag) => `<span class="inline-flex items-center whitespace-nowrap rounded-[2px] bg-paper-100 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-700">${escapeHtml(translateTagLabel(tag))}</span>`).join('')}
             </div>
             ${renderUserEvaluationDetail(program, true)}
           </div>
         </td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap">${makeQsBadge(program.qs)}</td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap">${makeUsNewsBadge(program)}</td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap">${renderTuitionDisplay(program.tuition, { context: 'table' })}</td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap font-mono-num text-[13.5px] font-medium text-ink-900">${escapeHtml(formatDuration(program.duration))}</td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap">${formatConciseLanguage(program)}</td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap">
-          <div class="flex flex-col items-start gap-1.5">
-            <span class="font-mono-num text-[13.5px] font-medium text-ink-900">${escapeHtml(summarizeDeadline(program.deadline))}</span>
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap">${makeQsBadge(program.qs)}</td>
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap">${makeUsNewsBadge(program)}</td>
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap">${renderTuitionDisplay(program.tuition, { context: 'table' })}</td>
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap tabular-nums text-[13.5px] font-medium text-ink-900">${escapeHtml(formatDuration(program.duration))}</td>
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap">${formatConciseLanguage(program)}</td>
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap">
+          <div class="flex flex-col items-start gap-1">
+            <span class="tabular-nums text-[13.5px] font-medium text-ink-900">${escapeHtml(summarizeDeadline(program.deadline))}</span>
             ${renderDeadlineBadge(program)}
           </div>
         </td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap">
-          <div class="flex flex-col items-start gap-1.5">
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap">
+          <div class="flex flex-col items-start gap-1">
             ${primaryStatusBadge}
             ${renderPppPlainText(program)}
           </div>
         </td>
-        <td class="border-b border-[#E5DDD3] px-3 py-3.5 align-top whitespace-nowrap">${renderActionButtons(program, true, true)}</td>
+        <td class="border-b border-[#E5DDD3] px-3 py-2.5 align-top whitespace-nowrap">${renderTableActionButtons(program)}</td>
       </tr>
     `
   }).join('')
@@ -1381,22 +1944,22 @@ function renderTable (programs) {
 function renderCards (programs) {
   if (!programs.length) {
     $('#cards-view').innerHTML = `
-      <div class="md:col-span-2 xl:col-span-3 rounded-[4px] border border-dashed border-paper-200 bg-ivory p-10 text-center">
-        <div class="text-[15px] font-semibold text-ink-950">没有匹配的项目</div>
-        <p class="mt-1.5 text-[13px] text-ink-600">试着减少标签、清空搜索词，或点击工具栏右侧「重置」。</p>
+      <div class="md:col-span-2 xl:col-span-3 rounded-[4px] border border-dashed border-paper-200 bg-ivory p-6">
+        ${renderEmptyStateHtml()}
       </div>
     `
     return
   }
+  const en = isEn()
   $('#cards-view').innerHTML = programs.map((program) => `
     <article class="program-card flex flex-col justify-between rounded-[4px] border border-paper-200 bg-ivory p-4">
       <div>
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
-            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[15px] font-semibold leading-snug text-ink-950 hover:text-brand-600 transition-colors">${escapeHtml(program.__name)}</button>
-            ${renderProgramNameEn(program, 'mt-0.5 text-[13px] leading-snug text-ink-600')}
-            <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
-            <div class="mt-2 flex flex-wrap items-center gap-1.5">${renderRegionChip(program.region, program.__regionLabel)}${renderDeadlineBadge(program)}</div>
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[15px] font-semibold leading-snug text-ink-950 hover:text-brand-600 transition-colors">${escapeHtml(getProgramPrimaryTitle(program))}</button>
+            ${!en ? renderProgramNameEn(program, 'mt-0.5 text-[12.5px] leading-snug text-ink-600') : ''}
+            <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(getProgramUniCity(program))}</div>
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">${renderRegionChip(program.region)}${renderDeadlineBadge(program)}</div>
           </div>
           <div class="shrink-0 flex flex-col items-end gap-1">
             ${makeQsBadge(program.qs)}
@@ -1406,9 +1969,9 @@ function renderCards (programs) {
         <div class="mt-3 grid grid-cols-2 gap-2.5 text-[13px]">
           <div class="rounded-[3px] border border-paper-200 bg-paper-50 px-3 py-2">${renderTuitionDisplay(program.tuition, { context: 'card' })}</div>
           <div class="rounded-[3px] border border-paper-200 bg-paper-50 px-3 py-2">
-            <div class="text-[12px] text-ink-600">学制 / 语言</div>
-            <div class="mt-1 font-mono-num text-[14px] font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div>
-            <div class="mt-0.5 font-mono-num text-[12px] text-ink-600">${escapeHtml(formatLanguageRequirement(program))}</div>
+            <div class="text-[12px] text-ink-600">${en ? 'Duration / Language' : '学制 / 语言'}</div>
+            <div class="mt-1 tabular-nums text-[14px] font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div>
+            <div class="mt-0.5 tabular-nums text-[12px] text-ink-600">${escapeHtml(formatLanguageRequirement(program))}</div>
           </div>
         </div>
         <div class="mt-3 flex flex-wrap gap-1.5">
@@ -1417,12 +1980,12 @@ function renderCards (programs) {
           ${program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : ''}
           ${renderUserEvaluationBadge(program)}
         </div>
-        <div class="mt-3 text-[13px] leading-relaxed text-ink-700 line-clamp-2">${escapeHtml(program.program?.summary_zh || '暂无项目简介')}</div>
-        <div class="mt-2.5 flex flex-wrap gap-1.5">${program.__tags.slice(0, 4).map((tag) => `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] bg-paper-100 px-2 py-0.5 text-[12px] text-ink-700">${escapeHtml(tag)}</span>`).join('')}</div>
+        <div class="mt-3 text-[13px] leading-relaxed text-ink-700 line-clamp-2">${escapeHtml(getProgramOverviewText(program))}</div>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">${program.__tags.slice(0, 4).map((tag) => `<span class="inline-flex items-center whitespace-nowrap rounded-[3px] bg-paper-100 px-2 py-0.5 text-[12px] text-ink-700">${escapeHtml(translateTagLabel(tag))}</span>`).join('')}</div>
       </div>
       <div class="mt-3.5 pt-3 border-t border-paper-200/80 flex items-center justify-between gap-2">
-        <div class="font-mono-num text-[12.5px] text-ink-600">截止：${escapeHtml(summarizeDeadline(program.deadline))}</div>
-        ${renderActionButtons(program, true, false)}
+        <div class="tabular-nums text-[12.5px] text-ink-600">${en ? 'Deadline: ' : '截止：'}${escapeHtml(summarizeDeadline(program.deadline))}</div>
+        ${renderActionButtons(program, true)}
       </div>
       ${renderUserEvaluationDetail(program)}
     </article>
@@ -1438,9 +2001,10 @@ function renderCountsBadges (counts) {
     return
   }
   inline.classList.remove('hidden')
+  const en = isEn()
   inline.innerHTML = [
-    makePill(`不达标 ${counts.hard_fail}`, 'danger'),
-    makePill(`Reach ${counts.reach}`, 'brand'),
+    makePill(`${en ? 'Below Req.' : '不达标'} ${counts.hard_fail}`, 'danger'),
+    makePill(`Reach ${counts.reach}`, 'reach'),
     makePill(`Match ${counts.match}`, 'warn'),
     makePill(`Safety ${counts.safe}`, 'success')
   ].join('')
@@ -1450,21 +2014,25 @@ function renderAssessmentBanner () {
   const banner = $('#evaluation-banner')
   const status = $('#assessment-status')
   const headerBtn = $('#header-assessment-status')
+  const en = isEn()
 
   if (!state.hasEvaluated) {
-    const hint = state.profileBundle.savedAt
-      ? '已载入本地档案，尚未评估。'
-      : '尚未评估。'
     if (banner) {
       banner.textContent = state.profileBundle.savedAt
-        ? '已自动载入浏览器中的档案，但暂未运行评估。点击“保存并评估”后才会显示个人匹配结果。'
-        : '尚未评估。填写档案后点击“保存并评估”。'
+        ? (en
+            ? 'Saved profile loaded. Click "Save & Evaluate" to compute personal fit tiers.'
+            : '已自动载入浏览器中的档案，但暂未运行评估。点击“保存并评估”后才会显示个人匹配结果。')
+        : (en
+            ? 'Not evaluated yet. Fill in your profile and click "Save & Evaluate".'
+            : '尚未评估。填写档案后点击“保存并评估”。')
     }
     if ($('#assessment-summary') && banner) $('#assessment-summary').textContent = banner.textContent
-    if (status) status.textContent = '尚未评估'
+    if (status) status.textContent = en ? 'Not Evaluated' : '尚未评估'
     if (headerBtn) {
-      headerBtn.textContent = state.profileBundle.savedAt ? '档案已存 · 去评估 →' : '未评估 · 去评估 →'
-      headerBtn.className = 'hidden md:inline-flex items-center gap-1 rounded-[3px] border border-brand-100 bg-brand-50 px-3 py-1.5 text-[12px] font-medium text-brand-700 hover:border-brand-500 transition-colors'
+      headerBtn.textContent = state.profileBundle.savedAt
+        ? (en ? 'Profile Saved · Fit Check →' : '档案已存 · 去评估 →')
+        : (en ? 'Fit Check →' : '未评估 · 去评估 →')
+      headerBtn.className = 'hidden md:inline-flex items-center gap-1 rounded-[3px] border border-paper-200 bg-ivory px-3 py-1.5 text-[12px] font-medium text-ink-900 hover:border-ink-900 transition-colors'
     }
     renderCountsBadges(null)
     return
@@ -1472,25 +2040,24 @@ function renderAssessmentBanner () {
 
   const counts = { hard_fail: 0, reach: 0, match: 0, safe: 0 }
   state.latestAssessmentResults.forEach((result) => { counts[result.kind] += 1 })
-  const text = `已评估：不达标 ${counts.hard_fail} · Reach ${counts.reach} · Match ${counts.match} · Safety ${counts.safe}`
+  const text = en
+    ? `Evaluated: Below Req. ${counts.hard_fail} · Reach ${counts.reach} · Match ${counts.match} · Safety ${counts.safe}`
+    : `已评估：不达标 ${counts.hard_fail} · Reach ${counts.reach} · Match ${counts.match} · Safety ${counts.safe}`
   if (banner) {
-    const full = `已评估 ${state.programs.length} 个项目：不达标 ${counts.hard_fail}，Reach ${counts.reach}，Match ${counts.match}，Safety ${counts.safe}。`
-    banner.innerHTML = `<p class="font-semibold text-ink-950">${escapeHtml(full)}</p><p class="mt-1.5 text-[13px] text-ink-600">${escapeHtml(EXPERIENCE_DISCLAIMER)}；学费、语言、GPA、截止等信息仍需以官网为准。</p>`
+    const full = en
+      ? `Evaluated ${state.programs.length} programs: Below Req. ${counts.hard_fail}, Reach ${counts.reach}, Match ${counts.match}, Safety ${counts.safe}.`
+      : `已评估 ${state.programs.length} 个项目：不达标 ${counts.hard_fail}，Reach ${counts.reach}，Match ${counts.match}，Safety ${counts.safe}。`
+    banner.innerHTML = `<p class="font-semibold text-ink-950">${escapeHtml(full)}</p><p class="mt-1.5 text-[13px] text-ink-600">${escapeHtml(getExperienceDisclaimer())} ${en ? 'Verify tuition, language, GPA, and deadlines on official sites.' : '学费、语言、GPA、截止等信息仍需以官网为准。'}</p>`
   }
   if ($('#assessment-summary') && banner) $('#assessment-summary').innerHTML = banner.innerHTML
   if (status) status.textContent = text
   if (headerBtn) {
-    headerBtn.textContent = `已评估 · R${counts.reach} M${counts.match} S${counts.safe}`
-    headerBtn.className = 'hidden md:inline-flex items-center gap-1 rounded-[3px] border border-sage-100 bg-sage-50 px-3 py-1.5 font-mono-num text-[12px] font-medium text-sage-700 hover:border-sage-600 transition-colors'
+    headerBtn.textContent = en
+      ? `Reach ${counts.reach} · Match ${counts.match} · Safety ${counts.safe}`
+      : `已评估 · R${counts.reach} M${counts.match} S${counts.safe}`
+    headerBtn.className = 'hidden md:inline-flex items-center gap-1 rounded-[3px] border border-[#C5D1B8] bg-[#E8EDDF] px-3 py-1.5 tabular-nums text-[12px] font-medium text-[#3D5A36] hover:border-[#526546] transition-colors'
   }
   renderCountsBadges(counts)
-}
-
-const REGION_ACCENT = {
-  UK: { short: 'UK' },
-  US: { short: 'US' },
-  HongKong: { short: 'HK' },
-  Singapore: { short: 'SG' }
 }
 
 function renderRegionFilters () {
@@ -1498,23 +2065,24 @@ function renderRegionFilters () {
   if (!wrap) return
   wrap.innerHTML = ['UK', 'US', 'HongKong', 'Singapore'].map((key) => {
     const active = state.filters.regions.has(key)
-    return `<button type="button" data-filter-region="${escapeHtml(key)}" class="rounded-[3px] border px-2.5 py-1 text-xs ${active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-700'}">${escapeHtml(REGION_LABELS[key] || key)}</button>`
+    return `<button type="button" data-filter-region="${escapeHtml(key)}" class="rounded-[3px] border px-2.5 py-1 text-xs ${active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-700'}">${escapeHtml(getRegionLabel(key))}</button>`
   }).join('')
 }
 
 function renderRegionTabs () {
   const wrap = $('#region-tabs')
   if (!wrap) return
+  const en = isEn()
   const total = state.programs.length
   const counts = state.programs.reduce((acc, program) => {
     acc[program.region] = (acc[program.region] || 0) + 1
     return acc
   }, {})
   const tabs = [
-    { key: '__all', label: '全部', count: total },
+    { key: '__all', label: en ? 'All' : '全部', count: total },
     ...['UK', 'US', 'HongKong', 'Singapore'].map((key) => ({
       key,
-      label: REGION_LABELS[key] || key,
+      label: getRegionLabel(key),
       count: counts[key] || 0
     }))
   ]
@@ -1522,9 +2090,9 @@ function renderRegionTabs () {
   wrap.innerHTML = tabs.map((tab) => {
     const active = tab.key === '__all' ? state.filters.regions.size === 0 : (onlySelected && state.filters.regions.has(tab.key))
     return `
-      <button type="button" data-region-tab="${escapeHtml(tab.key)}" class="h-full px-3 inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors ${active ? 'bg-ink-950 text-ivory' : 'bg-ivory text-ink-700 hover:bg-paper-100'}">
+      <button type="button" data-region-tab="${escapeHtml(tab.key)}" class="h-full px-2.5 sm:px-3 inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${active ? 'bg-ink-950 text-ivory' : 'bg-ivory text-ink-700 hover:bg-paper-100'}">
         <span>${escapeHtml(tab.label)}</span>
-        <span class="font-mono-num text-[12px] ${active ? 'text-ivory/80' : 'text-ink-500'}">${tab.count}</span>
+        <span class="tabular-nums text-[12px] ${active ? 'text-ivory/80' : 'text-ink-500'}">${tab.count}</span>
       </button>
     `
   }).join('')
@@ -1533,6 +2101,7 @@ function renderRegionTabs () {
 function renderTagFilters () {
   const wrap = $('#filter-tags')
   if (!wrap) return
+  const en = isEn()
   const tagCount = new Map()
   state.programs.forEach((program) => program.__tags.forEach((tag) => {
     tagCount.set(tag, (tagCount.get(tag) || 0) + 1)
@@ -1547,20 +2116,20 @@ function renderTagFilters () {
   const tagsHtml = visible.map(([tag, count]) => {
     const active = state.filters.tags.has(tag)
     return `
-      <button type="button" data-filter-tag="${escapeHtml(tag)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-2.5 py-1 text-[13px] font-medium transition-colors ${active ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100'}">
-        <span>${escapeHtml(tag)}</span>
-        <span class="font-mono-num text-[12px] ${active ? 'text-brand-700/80' : 'text-ink-500'}">${count}</span>
+      <button type="button" data-filter-tag="${escapeHtml(tag)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-2.5 py-1 text-[13px] font-medium transition-colors ${active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-700 hover:bg-paper-100'}">
+        <span>${escapeHtml(translateTagLabel(tag))}</span>
+        <span class="tabular-nums text-[12px] ${active ? 'text-ivory/80' : 'text-ink-500'}">${count}</span>
       </button>
     `
   }).join('')
 
   const toggleHtml = (hiddenCount > 0 || (state.tagsExpanded && sorted.length > limit))
-    ? `<button type="button" data-toggle-tags-expand class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-dashed border-paper-300 bg-transparent px-2.5 py-1 text-[13px] font-medium text-ink-600 hover:border-brand-500 hover:text-brand-700 transition-colors">${state.tagsExpanded ? '收起' : `+ 更多方向 (${hiddenCount})`}</button>`
+    ? `<button type="button" data-toggle-tags-expand class="inline-flex items-center whitespace-nowrap rounded-[3px] border border-dashed border-paper-300 bg-transparent px-2.5 py-1 text-[13px] font-medium text-ink-600 hover:border-ink-900 hover:text-ink-950 transition-colors">${state.tagsExpanded ? (en ? 'Less' : '收起') : (en ? `+ More (${hiddenCount})` : `+ 更多方向 (${hiddenCount})`)}</button>`
     : ''
 
   wrap.innerHTML = tagsHtml + toggleHtml
   const countEl = $('#filter-tags-count')
-  if (countEl) countEl.textContent = `共 ${sorted.length} 个标签`
+  if (countEl) countEl.textContent = en ? `${sorted.length} tracks` : `共 ${sorted.length} 个标签`
 }
 
 function renderHeroQuickTags () {
@@ -1573,12 +2142,13 @@ function renderHeroQuickTags () {
   const top = Array.from(tagCount.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6)
   wrap.innerHTML = top.map(([tag, count]) => {
     const active = state.filters.tags.has(tag)
-    return `<button type="button" class="chip chip-compact" aria-pressed="${active ? 'true' : 'false'}" data-filter-tag="${escapeHtml(tag)}">${escapeHtml(tag)} <span class="font-mono-num text-[12px] opacity-75">${count}</span></button>`
+    return `<button type="button" class="chip chip-compact" aria-pressed="${active ? 'true' : 'false'}" data-filter-tag="${escapeHtml(tag)}">${escapeHtml(translateTagLabel(tag))} <span class="tabular-nums text-[12px] opacity-75">${count}</span></button>`
   }).join('')
 }
 
 function formatCnyShort (cny) {
   if (!isFiniteNumber(cny)) return '—'
+  if (isEn()) return `¥${Math.round(cny).toLocaleString()}`
   if (cny >= 10000) return `¥${(cny / 10000).toFixed(1)}万`
   return `¥${Math.round(cny).toLocaleString()}`
 }
@@ -1595,6 +2165,7 @@ function renderPppHighlight () {
     section.classList.add('hidden')
     return
   }
+  const en = isEn()
   section.classList.remove('hidden')
   list.innerHTML = ranked.map((program, index) => {
     const cny = getTuitionCny(program)
@@ -1602,14 +2173,14 @@ function renderPppHighlight () {
     return `
       <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left rounded-[4px] border border-sage-100 bg-ivory p-3.5 transition-colors hover:border-sage-600/50">
         <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-sage-600 font-mono-num text-[12px] font-semibold text-ivory">${index + 1}</span>
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-sage-600 tabular-nums text-[12px] font-semibold text-ivory">${index + 1}</span>
           ${makeQsBadge(program.qs)}
         </div>
-        <div class="mt-2 text-[14px] font-semibold text-ink-950 line-clamp-2">${escapeHtml(program.__name)}</div>
-        ${renderProgramNameEn(program, 'mt-0.5 text-[12px] leading-snug text-[#4D4450] line-clamp-1')}
-        <div class="mt-1 text-[12.5px] text-ink-600 line-clamp-1">${escapeHtml(program.__uni)}</div>
-        <div class="mt-2.5 flex items-center justify-between font-mono-num text-[12.5px] text-sage-700">
-          <span>约 ${escapeHtml(formatCnyShort(cny))}</span>
+        <div class="mt-2 text-[14px] font-semibold text-ink-950 line-clamp-2">${escapeHtml(getProgramPrimaryTitle(program))}</div>
+        ${!en ? renderProgramNameEn(program, 'mt-0.5 text-[12px] leading-snug text-[#4D4450] line-clamp-1') : ''}
+        <div class="mt-1 text-[12.5px] text-ink-600 line-clamp-1">${escapeHtml(getProgramUniName(program))}</div>
+        <div class="mt-2.5 flex items-center justify-between tabular-nums text-[12.5px] text-sage-700">
+          <span>${en ? '~' : '约 '}${escapeHtml(formatCnyShort(cny))}</span>
           <span>QS #${escapeHtml(rank ?? '—')}</span>
         </div>
       </button>
@@ -1626,18 +2197,20 @@ function renderPppPageFilters () {
   const tiersWrap = $('#ppp-filter-tiers')
   const directionsWrap = $('#ppp-filter-directions')
   if (!regionsWrap || !tiersWrap || !directionsWrap) return
+  const en = isEn()
 
   const regionOptions = Object.keys(REGION_LABELS)
   regionsWrap.innerHTML = regionOptions.map((region) => {
     const active = state.pppFilters.regions.has(region)
-    return `<button type="button" data-ppp-region="${escapeHtml(region)}" class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-3 py-1 text-[13px] font-medium transition-colors ${active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-800 hover:bg-paper-100'}">${escapeHtml(REGION_LABELS[region] || region)}</button>`
+    return `<button type="button" data-ppp-region="${escapeHtml(region)}" class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-3 py-1 text-[13px] font-medium transition-colors ${active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-800 hover:bg-paper-100'}">${escapeHtml(getRegionLabel(region))}</button>`
   }).join('')
 
   const tierOptions = ['S', 'A', 'B', 'C']
   tiersWrap.innerHTML = tierOptions.map((tier) => {
     const active = state.pppFilters.tiers.has(tier)
-    const style = PPP_TIER_STYLES[tier] || { label: `${tier} 档`, cls: 'border-paper-200 bg-ivory text-ink-800' }
-    return `<button type="button" data-ppp-tier="${escapeHtml(tier)}" class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-3 py-1 font-mono-num text-[13px] font-medium transition-colors ${active ? 'border-ink-950 bg-ink-950 text-ivory' : style.cls + ' hover:opacity-85'}">${escapeHtml(style.label)}</button>`
+    const style = PPP_TIER_STYLES[tier]
+    const label = getPppTierLabel(tier)
+    return `<button type="button" data-ppp-tier="${escapeHtml(tier)}" class="inline-flex items-center whitespace-nowrap rounded-[3px] border px-3 py-1 tabular-nums text-[13px] font-medium transition-colors ${active ? 'border-ink-950 bg-ink-950 text-ivory' : (style ? style.cls : 'border-paper-200 bg-ivory text-ink-800') + ' hover:opacity-85'}">${escapeHtml(label)}</button>`
   }).join('')
 
   const pppPrograms = getPppEligiblePrograms()
@@ -1651,17 +2224,17 @@ function renderPppPageFilters () {
     const count = directionCount.get(option.value) || 0
     const active = state.pppFilters.directions.has(option.value)
     const disabled = count === 0
-    return `<button type="button" data-ppp-direction="${escapeHtml(option.value)}" ${disabled ? 'disabled' : ''} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-3 py-1 text-[13px] font-medium transition-colors ${disabled ? 'cursor-not-allowed border-paper-200 bg-paper-50 text-ink-400' : active ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-paper-200 bg-ivory text-ink-800 hover:bg-paper-100'}">
-      <span>${escapeHtml(option.label)}</span>
-      <span class="font-mono-num text-[12px] opacity-75">${count}</span>
+    return `<button type="button" data-ppp-direction="${escapeHtml(option.value)}" ${disabled ? 'disabled' : ''} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-3 py-1 text-[13px] font-medium transition-colors ${disabled ? 'cursor-not-allowed border-paper-200 bg-paper-50 text-ink-400' : active ? 'border-ink-950 bg-ink-950 text-ivory' : 'border-paper-200 bg-ivory text-ink-800 hover:bg-paper-100'}">
+      <span>${escapeHtml(getDirectionLabel(option))}</span>
+      <span class="tabular-nums text-[12px] opacity-75">${count}</span>
     </button>`
   }).join('')
 
   const hint = $('#ppp-filter-directions-hint')
   if (hint) {
     hint.textContent = state.pppFilters.directions.size
-      ? `已选 ${state.pppFilters.directions.size} 个方向`
-      : '可多选'
+      ? (en ? `${state.pppFilters.directions.size} selected` : `已选 ${state.pppFilters.directions.size} 个方向`)
+      : (en ? 'Multi-select' : '可多选')
   }
 }
 
@@ -1679,12 +2252,13 @@ function renderPppPageList () {
   const slot = $('#ppp-page-slot')
   const countEl = $('#ppp-filter-count')
   if (!slot) return
+  const en = isEn()
 
   const ranked = getPppFilteredPrograms()
   if (countEl) countEl.textContent = String(ranked.length)
 
   if (!ranked.length) {
-    slot.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-ivory p-6 text-[13px] text-ink-600">当前筛选条件下没有可计算 PPP 的项目。你可以点击「重置」，或调整地区 / 专业方向 / PPP 档位。</div>'
+    slot.innerHTML = `<div class="rounded-[4px] border border-dashed border-paper-200 bg-ivory p-6 text-[13px] text-ink-600">${en ? 'No eligible programs match these PPP filters. Click Reset or adjust Region / Track / PPP Tier.' : '当前筛选条件下没有可计算 PPP 的项目。你可以点击「重置」，或调整地区 / 专业方向 / PPP 档位。'}</div>`
     return
   }
 
@@ -1695,10 +2269,10 @@ function renderPppPageList () {
           <thead class="bg-paper-100">
             <tr class="text-left text-[13px] font-semibold text-ink-700">
               <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">#</th>
-              <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">项目</th>
-              <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">地区</th>
+              <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">${en ? 'Program' : '项目'}</th>
+              <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">${en ? 'Region' : '地区'}</th>
               <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">PPP</th>
-              <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 text-right whitespace-nowrap">学费（约 RMB）</th>
+              <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 text-right whitespace-nowrap">${en ? 'Tuition (~CNY)' : '学费（约 RMB）'}</th>
               <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">QS</th>
             </tr>
           </thead>
@@ -1707,17 +2281,17 @@ function renderPppPageList () {
               const cny = getTuitionCny(program)
               return `
                 <tr class="table-row cursor-pointer align-top transition-colors" data-open-program="${escapeHtml(program.id)}">
-                  <td class="border-b border-[#E5DDD3] px-3.5 py-3.5 font-mono-num text-[13px] font-semibold text-ink-900 whitespace-nowrap">#${escapeHtml(program.__ppp.position)}</td>
-                  <td class="border-b border-[#E5DDD3] px-3.5 py-3.5">
-                    <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-                    ${renderProgramNameEn(program, 'mt-0.5 text-[12.5px] leading-snug text-[#4D4450]')}
-                    <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')}</div>
-                    <div class="mt-2 flex flex-wrap gap-1.5">${renderPppBadge(program, true)}${program.__tags.slice(0, 3).map((tag) => makePill(tag)).join('')}</div>
+                  <td class="border-b border-[#E5DDD3] px-3.5 py-3 tabular-nums text-[13px] font-semibold text-ink-900 whitespace-nowrap">#${escapeHtml(program.__ppp.position)}</td>
+                  <td class="border-b border-[#E5DDD3] px-3.5 py-3">
+                    <div class="text-[14.5px] font-semibold text-ink-950">${escapeHtml(getProgramPrimaryTitle(program))}</div>
+                    ${!en ? renderProgramNameEn(program, 'mt-0.5 text-[12px] leading-snug text-[#4D4450]') : ''}
+                    <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(getProgramUniCity(program))}</div>
+                    <div class="mt-1.5 flex flex-wrap gap-1.5">${renderPppBadge(program, true)}${program.__tags.slice(0, 3).map((tag) => makePill(translateTagLabel(tag))).join('')}</div>
                   </td>
-                  <td class="border-b border-[#E5DDD3] px-3.5 py-3.5 text-[13px] text-ink-700 whitespace-nowrap">${escapeHtml(program.__regionLabel)}</td>
-                  <td class="border-b border-[#E5DDD3] px-3.5 py-3.5 whitespace-nowrap">${renderPppBadge(program, true)}</td>
-                  <td class="border-b border-[#E5DDD3] px-3.5 py-3.5 text-right font-mono-num text-[15px] font-semibold text-ink-950 whitespace-nowrap">${escapeHtml(formatCnyShort(cny))}</td>
-                  <td class="border-b border-[#E5DDD3] px-3.5 py-3.5 whitespace-nowrap">${makeQsBadge(program.qs)}</td>
+                  <td class="border-b border-[#E5DDD3] px-3.5 py-3 text-[13px] text-ink-700 whitespace-nowrap">${escapeHtml(getRegionLabel(program.region))}</td>
+                  <td class="border-b border-[#E5DDD3] px-3.5 py-3 whitespace-nowrap">${renderPppBadge(program, true)}</td>
+                  <td class="border-b border-[#E5DDD3] px-3.5 py-3 text-right tabular-nums text-[15px] font-semibold text-ink-950 whitespace-nowrap">${escapeHtml(formatCnyShort(cny))}</td>
+                  <td class="border-b border-[#E5DDD3] px-3.5 py-3 whitespace-nowrap">${makeQsBadge(program.qs)}</td>
                 </tr>
               `
             }).join('')}
@@ -1783,8 +2357,9 @@ function renderHeroStats () {
 function renderFavoritesPreview () {
   const wrap = $('#favorites-preview')
   if (!wrap) return
+  const en = isEn()
   if (!state.favorites.length) {
-    wrap.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-[13px] text-ink-600">还没有收藏项目。</div>'
+    wrap.innerHTML = `<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-[13px] text-ink-600">${en ? 'No saved programs yet.' : '还没有收藏项目。'}</div>`
     return
   }
   wrap.innerHTML = state.favorites.slice(0, 6).map((id) => {
@@ -1792,8 +2367,8 @@ function renderFavoritesPreview () {
     if (!program) return ''
     return `
       <div class="rounded-[4px] border border-paper-200 bg-paper-50 px-3 py-2.5">
-        <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[13px] font-medium text-ink-950 hover:text-brand-600">${escapeHtml(program.__name)}</button>
-        <div class="mt-0.5 text-[12px] text-ink-600">${escapeHtml(program.__uni)}</div>
+        <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="text-left text-[13px] font-medium text-ink-950 hover:text-brand-600">${escapeHtml(getProgramPrimaryTitle(program))}</button>
+        <div class="mt-0.5 text-[12px] text-ink-600">${escapeHtml(getProgramUniName(program))}</div>
       </div>
     `
   }).join('')
@@ -1802,8 +2377,9 @@ function renderFavoritesPreview () {
 function renderComparePreview () {
   const wrap = $('#compare-preview')
   if (!wrap) return
+  const en = isEn()
   if (!state.compareIds.length) {
-    wrap.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-[13px] text-ink-600">对比队列为空。</div>'
+    wrap.innerHTML = `<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3 py-3 text-[13px] text-ink-600">${en ? 'Compare queue is empty.' : '对比队列为空。'}</div>`
     return
   }
   wrap.innerHTML = state.compareIds.map((id, index) => {
@@ -1812,10 +2388,10 @@ function renderComparePreview () {
     return `
       <div class="flex items-start justify-between gap-3 rounded-[4px] border border-paper-200 bg-paper-50 px-3 py-2.5">
         <div class="min-w-0">
-          <div class="font-mono-num text-[12px] text-ink-500">#${index + 1}</div>
-          <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="mt-0.5 text-left text-[13px] font-medium text-ink-950 hover:text-brand-600">${escapeHtml(program.__name)}</button>
+          <div class="tabular-nums text-[12px] text-ink-500">#${index + 1}</div>
+          <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="mt-0.5 text-left text-[13px] font-medium text-ink-950 hover:text-brand-600">${escapeHtml(getProgramPrimaryTitle(program))}</button>
         </div>
-        <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-[12px]">移除</button>
+        <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-[12px]">${en ? 'Remove' : '移除'}</button>
       </div>
     `
   }).join('')
@@ -1824,8 +2400,9 @@ function renderComparePreview () {
 function renderFavoriteModalBody () {
   const container = $('#favorites-modal-body')
   if (!container) return
+  const en = isEn()
   if (!state.favorites.length) {
-    container.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-ivory p-6 text-[13px] text-ink-600">当前还没有收藏项目。</div>'
+    container.innerHTML = `<div class="rounded-[4px] border border-dashed border-paper-200 bg-ivory p-6 text-[13px] text-ink-600">${en ? 'No saved programs yet.' : '当前还没有收藏项目。'}</div>`
     return
   }
   container.innerHTML = `<div class="space-y-3">${state.favorites.map((id) => {
@@ -1835,14 +2412,14 @@ function renderFavoriteModalBody () {
       <div class="rounded-[4px] border border-paper-200 bg-ivory p-4">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
-            <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-            ${renderProgramNameEn(program, 'mt-0.5 text-[13px] leading-snug text-[#4D4450]')}
-            <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(program.__uni)} · ${escapeHtml(program.city || '城市未知')} · ${escapeHtml(program.__regionLabel)}</div>
+            <div class="text-[15px] font-semibold text-ink-950">${escapeHtml(getProgramPrimaryTitle(program))}</div>
+            ${!en ? renderProgramNameEn(program, 'mt-0.5 text-[13px] leading-snug text-[#4D4450]') : ''}
+            <div class="mt-1 text-[13px] text-ink-600">${escapeHtml(getProgramUniCity(program))} · ${escapeHtml(getRegionLabel(program.region))}</div>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">查看详情</button>
-            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">${escapeHtml(isCompared(program.id) ? '移出对比' : '加入对比')}</button>
-            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px] text-brand-700">取消收藏</button>
+            <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">${en ? 'Details' : '查看详情'}</button>
+            <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px]">${escapeHtml(isCompared(program.id) ? (en ? 'Remove Compare' : '移出对比') : (en ? 'Add Compare' : '加入对比'))}</button>
+            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(program.id)}" class="ed-btn px-3 py-1.5 text-[13px] text-brand-700">${en ? 'Remove' : '取消收藏'}</button>
           </div>
         </div>
       </div>
@@ -1852,32 +2429,44 @@ function renderFavoriteModalBody () {
 
 function renderCompareModalBody () {
   const container = $('#compare-modal-body')
+  const en = isEn()
   const programs = state.compareIds.map((id) => getProgramById(id)).filter(Boolean)
   if (!programs.length) {
-    container.innerHTML = '<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 p-6 text-[13px] text-ink-600">当前对比队列为空。你可以从表格、卡片或详情页中加入项目。</div>'
+    container.innerHTML = `<div class="rounded-[4px] border border-dashed border-paper-200 bg-paper-50 p-6 text-[13px] text-ink-600">${en ? 'Compare queue is empty. Add programs from the table, cards, or detail view.' : '当前对比队列为空。你可以从表格、卡片或详情页中加入项目。'}</div>`
     return
   }
 
+  const missingLabel = en ? 'TBD' : '数据缺失'
   const rows = [
-    ['项目 / 院校', (program) => [program.__name, program.__nameEn && program.__nameEn !== program.__name ? program.__nameEn : '', program.__uni].filter(Boolean).join('\n')],
-    ['QS', (program) => program?.qs?.rank ? `#${program.qs.rank}` : '数据缺失'],
-    ['US 排名（US News）', (program) => program?.region === 'US' ? (program?.university?.us_rank?.rank ? `#${program.university.us_rank.rank}` : '数据缺失') : '—'],
-    ['地区 / 城市', (program) => `${program.__regionLabel} · ${program.city || '城市未知'}`],
-    ['学费', (program) => formatTuitionPlain(program.tuition)],
-    ['学制', (program) => formatDuration(program.duration)],
-    ['项目梯队', (program) => normalizeDifficultyLabel(program?.difficulty_label?.label || program?.selectivity_tier || '数据缺失')],
-    ['申请截止', (program) => summarizeDeadline(program.deadline)],
-    ['就业方向', (program) => getEmploymentSummary(program)],
-    ['语言要求', (program) => formatLanguageRequirement(program)],
-    ['GPA / 学术门槛', (program) => formatGpaRequirement(program)],
+    [en ? 'Program / University' : '项目 / 院校', (program) => {
+      if (en) return `${getProgramPrimaryTitle(program)}\n${getProgramUniName(program)}`
+      return [program.__nameZh, program.__nameEn && program.__nameEn !== program.__nameZh ? program.__nameEn : '', program.__uniZh].filter(Boolean).join('\n')
+    }],
+    ['QS', (program) => program?.qs?.rank ? `#${program.qs.rank}` : missingLabel],
+    [en ? 'US News Rank' : 'US 排名（US News）', (program) => program?.region === 'US' ? (program?.university?.us_rank?.rank ? `#${program.university.us_rank.rank}` : missingLabel) : '—'],
+    [en ? 'Region / City' : '地区 / 城市', (program) => `${getRegionLabel(program.region)} · ${program.city || (en ? 'City TBD' : '城市未知')}`],
+    [en ? 'Tuition' : '学费', (program) => formatTuitionPlain(program.tuition)],
+    [en ? 'Duration' : '学制', (program) => formatDuration(program.duration)],
+    [en ? 'Tier' : '项目梯队', (program) => {
+      const raw = normalizeDifficultyLabel(program?.difficulty_label?.label || program?.selectivity_tier || '')
+      if (!en) return raw || missingLabel
+      if (raw === '冲刺') return 'Competitive'
+      if (raw === '匹配') return 'Target'
+      if (raw === '保底') return 'Accessible'
+      return missingLabel
+    }],
+    [en ? 'Deadline' : '申请截止', (program) => summarizeDeadline(program.deadline)],
+    [en ? 'Career Outcomes' : '就业方向', (program) => getEmploymentSummary(program)],
+    [en ? 'Language' : '语言要求', (program) => formatLanguageRequirement(program)],
+    [en ? 'GPA / Academic' : 'GPA / 学术门槛', (program) => formatGpaRequirement(program)],
     ['GRE / GMAT', (program) => formatGreGmat(program)],
-    ['性价比 PPP', (program) => program?.__ppp ? `${program.__ppp.tier} 档（#${program.__ppp.position}/${program.__ppp.total}）` : '学费或 QS 缺失'],
-    ['个人匹配', (program) => state.hasEvaluated ? (state.latestAssessmentResults.get(program.id)?.label || '未评估') : '尚未评估'],
-    ['官网', (program) => program?.website?.program_url || '数据缺失']
+    [en ? 'Value (PPP)' : '性价比 PPP', (program) => program?.__ppp ? `${getPppTierLabel(program.__ppp.tier)} (#${program.__ppp.position}/${program.__ppp.total})` : (en ? 'Tuition or QS missing' : '学费或 QS 缺失')],
+    [en ? 'Fit Tier' : '个人匹配', (program) => state.hasEvaluated ? (state.latestAssessmentResults.get(program.id)?.label || (en ? 'Not Evaluated' : '未评估')) : (en ? 'Not Evaluated' : '尚未评估')],
+    [en ? 'Official Site' : '官网', (program) => program?.website?.program_url || missingLabel]
   ]
 
   container.innerHTML = `
-    <div class="rounded-[4px] border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-800">说明：对比表支持横向滚动与 sticky 首列；数据仅保存在当前浏览器。</div>
+    <div class="rounded-[4px] border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-800">${en ? 'Tip: Compare table supports horizontal scroll with a sticky first column; data stays in your browser.' : '说明：对比表支持横向滚动与 sticky 首列；数据仅保存在当前浏览器。'}</div>
     <div class="scroll-shell mt-3.5 rounded-[4px] border border-paper-200 bg-ivory overflow-hidden" data-scroll-shell>
       <div class="scroll-shell__fade scroll-shell__fade--left"></div>
       <div class="scroll-shell__fade scroll-shell__fade--right"></div>
@@ -1885,15 +2474,15 @@ function renderCompareModalBody () {
         <table class="min-w-[880px] w-full border-separate border-spacing-0 text-[13px]">
           <thead class="bg-paper-100">
             <tr>
-              <th class="sticky-key-col sticky-key-col--head border-b-2 border-[#CFC5BA] px-3.5 py-3 text-left text-[13px] font-semibold text-ink-700">字段</th>
+              <th class="sticky-key-col sticky-key-col--head border-b-2 border-[#CFC5BA] px-3.5 py-3 text-left text-[13px] font-semibold text-ink-700">${en ? 'Field' : '字段'}</th>
               ${programs.map((program) => `
                 <th class="border-b-2 border-[#CFC5BA] px-3.5 py-3 text-left align-top text-[13px] font-semibold text-ink-700 min-w-[240px]">
-                  <div class="text-[14px] font-semibold text-ink-950">${escapeHtml(program.__name)}</div>
-                  ${renderProgramNameEn(program, 'mt-0.5 text-[12.5px] font-normal leading-snug text-[#4D4450]')}
-                  <div class="mt-0.5 text-[12px] font-normal text-ink-600">${escapeHtml(program.__uni)}</div>
+                  <div class="text-[14px] font-semibold text-ink-950">${escapeHtml(getProgramPrimaryTitle(program))}</div>
+                  ${!en ? renderProgramNameEn(program, 'mt-0.5 text-[12.5px] font-normal leading-snug text-[#4D4450]') : ''}
+                  <div class="mt-0.5 text-[12px] font-normal text-ink-600">${escapeHtml(getProgramUniName(program))}</div>
                   <div class="mt-2.5 flex flex-wrap gap-1.5">
-                    <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-[12px]">详情</button>
-                    <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-[12px] text-brand-700">移除</button>
+                    <button type="button" data-action="open-detail" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-[12px]">${en ? 'Details' : '详情'}</button>
+                    <button type="button" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" class="ed-btn px-2.5 py-1 text-[12px] text-brand-700">${en ? 'Remove' : '移除'}</button>
                   </div>
                 </th>
               `).join('')}
@@ -1905,8 +2494,8 @@ function renderCompareModalBody () {
                 <td class="sticky-key-col border-b border-[#E5DDD3] px-3.5 py-3 font-medium text-ink-950 whitespace-nowrap">${escapeHtml(label)}</td>
                 ${programs.map((program) => {
                   const content = render(program)
-                  if (label === '官网' && program?.website?.program_url) {
-                    return `<td class="border-b border-[#E5DDD3] px-3.5 py-3 text-ink-700"><a class="break-all text-brand-600 hover:underline" href="${escapeHtml(program.website.program_url)}" target="_blank" rel="noreferrer">打开官网</a></td>`
+                  if ((label === '官网' || label === 'Official Site') && program?.website?.program_url) {
+                    return `<td class="border-b border-[#E5DDD3] px-3.5 py-3 text-ink-700"><a class="break-all text-brand-600 hover:underline" href="${escapeHtml(program.website.program_url)}" target="_blank" rel="noreferrer">${en ? 'Official Site' : '打开官网'}</a></td>`
                   }
                   return `<td class="border-b border-[#E5DDD3] px-3.5 py-3 text-ink-700 whitespace-pre-wrap">${escapeHtml(content)}</td>`
                 }).join('')}
@@ -1920,12 +2509,14 @@ function renderCompareModalBody () {
 }
 
 function buildFieldRow (label, value, url) {
-  const val = value === null || value === undefined || value === '' ? '数据缺失' : value
+  const en = isEn()
+  const missing = en ? 'TBD' : '数据缺失'
+  const val = value === null || value === undefined || value === '' ? missing : value
   return `
     <div class="rounded-[4px] border border-paper-200 bg-ivory px-3.5 py-3">
       <div class="flex items-start justify-between gap-3">
         <div class="text-[13px] font-semibold text-ink-700">${escapeHtml(label)}</div>
-        ${url ? `<a class="text-[12px] text-brand-600 hover:underline" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">来源</a>` : '<span class="text-[12px] text-ink-500">来源缺失</span>'}
+        ${url ? `<a class="text-[12px] text-brand-600 hover:underline" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${en ? 'Source' : '来源'}</a>` : `<span class="text-[12px] text-ink-500">${en ? 'Source TBD' : '来源缺失'}</span>`}
       </div>
       <div class="mt-1.5 text-[14px] text-ink-950 whitespace-pre-wrap">${escapeHtml(String(val))}</div>
     </div>
@@ -1934,15 +2525,18 @@ function buildFieldRow (label, value, url) {
 
 function openModal (program) {
   if (!program) return
+  const en = isEn()
   state.currentModalProgramId = program.id
-  $('#modal-title').textContent = program.__name
-  $('#modal-sub').textContent = [
-    program.__nameEn && program.__nameEn !== program.__name ? program.__nameEn : '',
-    `${program.__uni} · ${program.city || '城市未知'} · ${program.__regionLabel}`
-  ].filter(Boolean).join(' · ')
+  $('#modal-title').textContent = getProgramPrimaryTitle(program)
+  $('#modal-sub').textContent = en
+    ? `${getProgramUniCity(program)} · ${getRegionLabel(program.region)}`
+    : [
+        program.__nameEn && program.__nameEn !== program.__nameZh ? program.__nameEn : '',
+        `${getProgramUniCity(program)} · ${getRegionLabel(program.region)}`
+      ].filter(Boolean).join(' · ')
   $('#modal-program-url').setAttribute('href', program?.website?.program_url || '#')
-  $('#modal-favorite').textContent = isFavorite(program.id) ? '已收藏' : '收藏'
-  $('#modal-compare').textContent = isCompared(program.id) ? '已加入对比' : '加入对比'
+  $('#modal-favorite').textContent = isFavorite(program.id) ? (en ? 'Saved' : '已收藏') : (en ? 'Save' : '收藏')
+  $('#modal-compare').textContent = isCompared(program.id) ? (en ? 'In Compare' : '已加入对比') : (en ? 'Compare' : '加入对比')
 
   const sections = []
   sections.push(`
@@ -1950,28 +2544,28 @@ function openModal (program) {
       <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[12px] text-ink-600">QS</div><div class="mt-1.5">${makeQsBadge(program.qs)}</div></div>
         <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-2">${renderTuitionDisplay(program.tuition, { context: 'detail' })}</div>
-        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[12px] text-ink-600">学制</div><div class="mt-1.5 font-mono-num text-[15px] font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div></div>
-        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[12px] text-ink-600">地区 / 城市</div><div class="mt-1.5 text-[15px] font-semibold text-ink-950">${escapeHtml(`${program.__regionLabel} · ${program.city || '城市未知'}`)}</div></div>
+        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[12px] text-ink-600">${en ? 'Duration' : '学制'}</div><div class="mt-1.5 tabular-nums text-[15px] font-semibold text-ink-950">${escapeHtml(formatDuration(program.duration))}</div></div>
+        <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-3"><div class="text-[12px] text-ink-600">${en ? 'Region & City' : '地区 / 城市'}</div><div class="mt-1.5 text-[15px] font-semibold text-ink-950">${escapeHtml(`${getRegionLabel(program.region)} · ${program.city || (en ? 'City TBD' : '城市未知')}`)}</div></div>
       </div>
       <div class="mt-3 rounded-[4px] border border-paper-200 bg-paper-50 p-3.5">
-        <div class="text-[13px] font-semibold text-ink-700">项目简介</div>
-        <div class="mt-1.5 text-[14px] leading-relaxed text-ink-950 whitespace-pre-wrap">${escapeHtml(program.program?.summary_zh || '数据缺失')}</div>
+        <div class="text-[13px] font-semibold text-ink-700">${en ? 'Program Overview' : '项目简介'}</div>
+        <div class="mt-1.5 text-[14px] leading-relaxed text-ink-950 whitespace-pre-wrap">${escapeHtml(getProgramOverviewText(program))}</div>
       </div>
       <div class="mt-3 flex flex-wrap gap-1.5">${makeSelectivityTierBadge(program)} ${renderPppBadge(program)} ${program?.difficulty_label?.label ? makeDifficultyBadge(program.difficulty_label.label) : ''} ${renderUserEvaluationBadge(program)}</div>
       ${renderUserEvaluationDetail(program)}
-      ${!state.hasEvaluated ? '<div class="mt-3 rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3.5 py-2.5 text-[13px] text-ink-600">当前尚未运行背景评估。点击顶部「去评估」完成档案后，可查看该项目的个人匹配说明。</div>' : ''}
+      ${!state.hasEvaluated ? `<div class="mt-3 rounded-[4px] border border-dashed border-paper-200 bg-paper-50 px-3.5 py-2.5 text-[13px] text-ink-600">${en ? 'Fit Check has not run yet. Open Fit Check in the top navigation to see personalized match notes.' : '当前尚未运行背景评估。点击顶部「去评估」完成档案后，可查看该项目的个人匹配说明。'}</div>` : ''}
     </section>
   `)
 
   sections.push(`
     <section>
-      <h4 class="text-[15px] font-semibold text-ink-950">申请要求</h4>
-      <p class="mt-0.5 text-[13px] text-ink-600">展示项目公开要求或官方说明，实际录取通常高于最低门槛。</p>
+      <h4 class="text-[15px] font-semibold text-ink-950">${en ? 'Admissions Requirements' : '申请要求'}</h4>
+      <p class="mt-0.5 text-[13px] text-ink-600">${en ? 'Published minimum or baseline criteria; competitive admits often exceed stated minimums.' : '展示项目公开要求或官方说明，实际录取通常高于最低门槛。'}</p>
       <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        ${buildFieldRow('语言要求', formatLanguageRequirement(program), Array.isArray(program?.language_requirement?.source_urls) ? program.language_requirement.source_urls[0] : null)}
-        ${buildFieldRow('GPA / 学术门槛', formatGpaRequirement(program), program?.gpa?.source_url || null)}
+        ${buildFieldRow(en ? 'Language Requirement' : '语言要求', formatLanguageRequirement(program), Array.isArray(program?.language_requirement?.source_urls) ? program.language_requirement.source_urls[0] : null)}
+        ${buildFieldRow(en ? 'GPA / Academic' : 'GPA / 学术门槛', formatGpaRequirement(program), program?.gpa?.source_url || null)}
         ${buildFieldRow('GRE / GMAT', formatGreGmat(program), program?.gre_gmat?.source_url || (Array.isArray(program?.gre_gmat?.source_urls) ? program.gre_gmat.source_urls[0] : null))}
-        ${buildFieldRow('申请截止摘要', summarizeDeadline(program.deadline), program?.deadline?.source_url || null)}
+        ${buildFieldRow(en ? 'Deadline Summary' : '申请截止摘要', summarizeDeadline(program.deadline), program?.deadline?.source_url || null)}
       </div>
     </section>
   `)
@@ -1980,10 +2574,10 @@ function openModal (program) {
 
   sections.push(`
     <section>
-      <h4 class="text-[15px] font-semibold text-ink-950">就业与去向</h4>
+      <h4 class="text-[15px] font-semibold text-ink-950">${en ? 'Career Outcomes & Official Links' : '就业与去向'}</h4>
       <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        ${buildFieldRow('就业方向', getEmploymentSummary(program), program?.employment_direction?.source_url || null)}
-        ${buildFieldRow('项目官网', program?.website?.program_url || '数据缺失', program?.website?.program_url || null)}
+        ${buildFieldRow(en ? 'Career Tracks' : '就业方向', getEmploymentSummary(program), program?.employment_direction?.source_url || null)}
+        ${buildFieldRow(en ? 'Program Website' : '项目官网', program?.website?.program_url || (en ? 'TBD' : '数据缺失'), program?.website?.program_url || null)}
       </div>
     </section>
   `)
@@ -2008,16 +2602,69 @@ function openSimpleOverlay (id) {
   document.body.style.overflow = 'hidden'
 }
 
+function applyStaticI18n () {
+  const en = isEn()
+  $$('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n')
+    if (key) el.textContent = t(key)
+  })
+  $$('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-placeholder')
+    if (key) el.setAttribute('placeholder', t(key))
+  })
+  $$('[data-i18n-aria]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria')
+    if (key) el.setAttribute('aria-label', t(key))
+  })
+
+  const zhBtn = $('#lang-toggle-zh')
+  const enBtn = $('#lang-toggle-en')
+  if (zhBtn && enBtn) {
+    const activeCls = 'h-full px-2.5 text-[12px] font-medium transition-colors bg-ink-950 text-ivory'
+    const idleCls = 'h-full px-2.5 text-[12px] font-medium transition-colors bg-ivory text-ink-600 hover:bg-paper-100'
+    zhBtn.className = !en ? activeCls : idleCls
+    enBtn.className = en ? activeCls : idleCls
+  }
+
+  const mastTitle = $('#masthead-title')
+  const mastSub = $('#masthead-en-sub')
+  if (mastTitle && mastSub) {
+    if (en) {
+      mastTitle.textContent = 'Graduate Programs Index'
+      mastTitle.className = 'font-editorial italic text-[24px] sm:text-[26px] leading-tight text-ink-950 tracking-[-0.02em]'
+      mastSub.className = 'hidden'
+    } else {
+      mastTitle.textContent = '全球研究生项目索引'
+      mastTitle.className = 'font-editorial-zh text-[22px] sm:text-[24px] font-semibold leading-tight text-ink-950 tracking-[-0.01em]'
+      mastSub.textContent = 'Graduate Programs Index'
+      mastSub.className = 'font-editorial italic text-[14px] text-ink-500 hidden sm:inline'
+    }
+  }
+
+  const mobFiltersBtn = $('#mobile-filters-toggle')
+  if (mobFiltersBtn) {
+    const span = mobFiltersBtn.querySelector('span')
+    if (span) span.textContent = state.mobileFiltersOpen ? t('toolbar.mobileFiltersOpen') : t('toolbar.mobileFilters')
+  }
+}
+
 function apply () {
+  const en = isEn()
   const programs = getFilteredPrograms()
-  $('#stat-count').textContent = `显示 ${programs.length} / ${state.programs.length}`
+  const countText = en
+    ? `Showing ${programs.length} / ${state.programs.length}`
+    : `显示 ${programs.length} / ${state.programs.length}`
+  $('#stat-count').textContent = countText
+  const mobileCount = $('#stat-count-mobile')
+  if (mobileCount) mobileCount.textContent = countText
+
   const browseSummary = $('#browse-stat-summary')
   if (browseSummary) browseSummary.textContent = String(state.programs.length)
   $('#favorites-count-badge').textContent = String(state.favorites.length)
   $('#compare-count-badge').textContent = `${state.compareIds.length}/4`
   const favFilterBtn = $('#toggle-favorite-filter')
   if (favFilterBtn) {
-    favFilterBtn.textContent = `仅看收藏：${state.filters.onlyFavorites ? '开' : '关'}`
+    favFilterBtn.textContent = t('toolbar.savedOnly')
     favFilterBtn.setAttribute('aria-pressed', state.filters.onlyFavorites ? 'true' : 'false')
   }
   $('#sort-key').value = state.filters.sortKey
@@ -2044,6 +2691,7 @@ function apply () {
   }
   renderProfileStorageStatus()
   renderRegionTabs()
+  renderTagFilters()
   renderHeroQuickTags()
   if (state.currentView === 'ppp') {
     renderPppHighlight()
@@ -2054,6 +2702,29 @@ function apply () {
   if (state.currentView === 'compare') renderComparePage()
   bindScrollShells(document)
   if (state.currentView === 'browse') scrollBrowseListIntoView()
+}
+
+function handleLanguageChange () {
+  applyStaticI18n()
+  refreshViewShellsCopy()
+  window.FXUI?.refresh?.()
+  renderAssessmentTargets()
+  syncGpaMode()
+  syncSoftLevelHelper()
+
+  if (state.hasEvaluated) {
+    const snapshot = getProfileFormState()
+    const { results } = runAssessment(state.programs, getAssessmentProfile(snapshot))
+    state.latestAssessmentResults = results
+  }
+
+  apply()
+
+  if (state.currentModalProgramId && !$('#modal').classList.contains('hidden')) {
+    openModal(getProgramById(state.currentModalProgramId))
+  }
+  if (!$('#favorites-modal')?.classList.contains('hidden')) renderFavoriteModalBody()
+  if (!$('#compare-modal')?.classList.contains('hidden')) renderCompareModalBody()
 }
 
 function bindScrollShells (scope = document) {
@@ -2076,12 +2747,12 @@ function bindScrollShells (scope = document) {
 async function openSources () {
   openSimpleOverlay('#sources')
   const pre = $('#sources-content')
-  pre.textContent = '加载中…'
+  pre.textContent = isEn() ? 'Loading…' : '加载中…'
   try {
     const res = await fetch('./docs/data_sources.md', { cache: 'no-store' })
     pre.textContent = await res.text()
   } catch (error) {
-    pre.textContent = `加载失败：${String(error)}`
+    pre.textContent = `${isEn() ? 'Failed to load: ' : '加载失败：'}${String(error)}`
   }
 }
 
@@ -2098,16 +2769,34 @@ function runAssessmentFromCurrentForm () {
   const { results } = runAssessment(state.programs, getAssessmentProfile(snapshot))
   state.latestAssessmentResults = results
   state.hasEvaluated = true
-  showAppMessage('已根据当前档案完成评估。结果仅在本地前端生成。')
+  showAppMessage(isEn()
+    ? 'Evaluation completed based on your profile. Results remain local to this browser.'
+    : '已根据当前档案完成评估。结果仅在本地前端生成。')
   apply()
   if (state.currentModalProgramId && !$('#modal').classList.contains('hidden')) openModal(getProgramById(state.currentModalProgramId))
 }
 
+function resetAllFilters () {
+  state.filters.q = ''
+  state.filters.regions = new Set()
+  state.filters.tags = new Set()
+  state.filters.sortKey = 'qs'
+  state.filters.sortDir = 'asc'
+  state.filters.onlyFavorites = false
+  state.filters.deadlineSoon = false
+  const searchEl = $('#search')
+  if (searchEl) searchEl.value = ''
+  renderRegionFilters()
+  renderTagFilters()
+  apply()
+}
+
 async function main () {
   const loading = $('#loading')
+  const en = isEn()
 
   if (location.protocol === 'file:') {
-    loading.innerHTML = `<div class="rounded-[4px] border border-[#DFCEAE] bg-[#F6EFE0] p-5"><div class="text-sm font-semibold text-[#7A561E]">请用本地服务器打开</div><p class="mt-2 text-xs text-ink-700">直接双击 HTML 无法加载项目数据。请在 study-program-finder 目录运行 <code class="rounded-[2px] bg-ivory px-1.5 py-0.5 font-mono-num text-xs">python3 -m http.server 8000</code>，再访问 <code class="rounded-[2px] bg-ivory px-1.5 py-0.5 font-mono-num text-xs">http://127.0.0.1:8000/</code></p></div>`
+    loading.innerHTML = `<div class="rounded-[4px] border border-[#DFCEAE] bg-[#F6EFE0] p-5"><div class="text-sm font-semibold text-[#7A561E]">${en ? 'Please open via a local HTTP server' : '请用本地服务器打开'}</div><p class="mt-2 text-xs text-ink-700">${en ? 'Opening HTML directly via file:// cannot fetch JSON data. Run ' : '直接双击 HTML 无法加载项目数据。请在 study-program-finder 目录运行 '}<code class="rounded-[2px] bg-ivory px-1.5 py-0.5 tabular-nums text-xs">python3 -m http.server 8000</code>${en ? ' and open ' : '，再访问 '}<code class="rounded-[2px] bg-ivory px-1.5 py-0.5 tabular-nums text-xs">http://127.0.0.1:8000/</code></p></div>`
     return
   }
 
@@ -2115,19 +2804,21 @@ async function main () {
     const res = await fetch('./data/programs.json', { cache: 'no-store' })
     const raw = await res.text()
     if (!res.ok) {
-      let message = `无法加载项目数据（HTTP ${res.status}）。`
+      let message = en ? `Failed to load program data (HTTP ${res.status}).` : `无法加载项目数据（HTTP ${res.status}）。`
       try {
         const errBody = JSON.parse(raw)
         if (errBody?.error === 'usage_exceeded' || /usage exceeded/i.test(errBody?.message || '')) {
-          message = '线上站点托管平台（Netlify）本月流量/用量已超限，暂时返回 503，与是否填写背景信息无关。请在 Netlify 控制台查看用量，或改用本地预览。'
+          message = en
+            ? 'Hosting bandwidth limit reached (503). Please preview locally.'
+            : '线上站点托管平台（Netlify）本月流量/用量已超限，暂时返回 503，与是否填写背景信息无关。请在 Netlify 控制台查看用量，或改用本地预览。'
         }
       } catch {
         // not JSON error body
       }
       if (res.status === 503 && !message.includes('Netlify')) {
-        message += ' 若使用 study-program-finder.netlify.app，多为托管额度问题；本地请在项目目录运行 python3 -m http.server 8000。'
+        message += en ? ' Try running python3 -m http.server 8000 locally.' : ' 若使用 study-program-finder.netlify.app，多为托管额度问题；本地请在项目目录运行 python3 -m http.server 8000。'
       } else if (res.status !== 503) {
-        message += ' 本地预览请在 study-program-finder 目录运行：python3 -m http.server 8000'
+        message += en ? ' Run python3 -m http.server 8000 locally.' : ' 本地预览请在 study-program-finder 目录运行：python3 -m http.server 8000'
       }
       throw new Error(message)
     }
@@ -2135,188 +2826,222 @@ async function main () {
     state.programs = (payload.programs || []).map(normalizeProgram)
   } catch (error) {
     const hint = error?.message?.includes('Netlify')
-      ? '<p class="mt-2.5 text-xs text-ink-600">本地预览：<code class="rounded-[2px] bg-paper-100 px-1.5 py-0.5 font-mono-num text-xs">cd study-program-finder && python3 -m http.server 8000</code>，再打开 <code class="rounded-[2px] bg-paper-100 px-1.5 py-0.5 font-mono-num text-xs">http://127.0.0.1:8000/</code></p>'
-      : '<p class="mt-2.5 text-xs text-ink-600">请确认未用 file:// 直接打开；在项目目录启动本地 HTTP 服务后再访问。</p>'
-    loading.innerHTML = `<div class="rounded-[4px] border border-paper-200 bg-ivory p-5"><div class="text-sm font-semibold text-ink-950">加载失败</div><p class="mt-2 text-xs text-ink-700">${escapeHtml(String(error?.message || error))}</p>${hint}</div>`
+      ? '<p class="mt-2.5 text-xs text-ink-600">本地预览：<code class="rounded-[2px] bg-paper-100 px-1.5 py-0.5 tabular-nums text-xs">cd study-program-finder && python3 -m http.server 8000</code>，再打开 <code class="rounded-[2px] bg-paper-100 px-1.5 py-0.5 tabular-nums text-xs">http://127.0.0.1:8000/</code></p>'
+      : `<p class="mt-2.5 text-xs text-ink-600">${en ? 'Ensure you are serving the site over HTTP rather than file://.' : '请确认未用 file:// 直接打开；在项目目录启动本地 HTTP 服务后再访问。'}</p>`
+    loading.innerHTML = `<div class="rounded-[4px] border border-paper-200 bg-ivory p-5"><div class="text-sm font-semibold text-ink-950">${en ? 'Load Error' : '加载失败'}</div><p class="mt-2 text-xs text-ink-700">${escapeHtml(String(error?.message || error))}</p>${hint}</div>`
     return
   }
 
   try {
-  renderAssessmentTargets()
-  applyProfileStateToForm(state.profileBundle.data)
-  renderRegionFilters()
-  renderTagFilters()
-  renderHeroStats()
-  await window.FXUI?.init({ onChange: () => { precomputePppRanks(); apply() } })
-  precomputePppRanks()
-
-  setupViewLayout()
-  setupViewNavigation()
-  syncAppView()
-
-  $('#search').addEventListener('input', (event) => { state.filters.q = event.target.value || ''; apply() })
-  $('#sort-key').addEventListener('change', (event) => { state.filters.sortKey = event.target.value; apply() })
-  $('#sort-dir').addEventListener('change', (event) => { state.filters.sortDir = event.target.value; apply() })
-  $('#toggle-favorite-filter').addEventListener('click', () => { state.filters.onlyFavorites = !state.filters.onlyFavorites; apply() })
-  $('#btn-reset').addEventListener('click', () => {
-    state.filters.q = ''
-    state.filters.regions = new Set()
-    state.filters.tags = new Set()
-    state.filters.sortKey = 'qs'
-    state.filters.sortDir = 'asc'
-    state.filters.onlyFavorites = false
-    state.filters.deadlineSoon = false
-    $('#search').value = ''
+    renderAssessmentTargets()
+    applyProfileStateToForm(state.profileBundle.data)
     renderRegionFilters()
     renderTagFilters()
-    apply()
-  })
+    renderHeroStats()
+    await window.FXUI?.init({ onChange: () => { precomputePppRanks(); apply() } })
+    precomputePppRanks()
 
-  $('#filter-deadline-soon')?.addEventListener('click', () => {
-    state.filters.deadlineSoon = !state.filters.deadlineSoon
-    apply()
-  })
+    setupViewLayout()
+    setupViewNavigation()
+    applyStaticI18n()
+    syncAppView()
 
-  const scrollTopBtn = $('#scroll-top')
-  const updateScrollTop = () => {
-    if (!scrollTopBtn) return
-    scrollTopBtn.classList.toggle('is-visible', window.scrollY > 480)
-  }
-  window.addEventListener('scroll', updateScrollTop, { passive: true })
-  scrollTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
-  updateScrollTop()
+    window.SPF_I18N?.onChange?.(handleLanguageChange)
 
-  $('#footer-help')?.addEventListener('click', () => openSimpleOverlay('#help'))
-  $('#footer-sources')?.addEventListener('click', openSources)
+    $('#search').addEventListener('input', (event) => { state.filters.q = event.target.value || ''; apply() })
+    $('#sort-key').addEventListener('change', (event) => { state.filters.sortKey = event.target.value; apply() })
+    $('#sort-dir').addEventListener('change', (event) => { state.filters.sortDir = event.target.value; apply() })
+    $('#toggle-favorite-filter').addEventListener('click', () => { state.filters.onlyFavorites = !state.filters.onlyFavorites; apply() })
+    $('#btn-reset').addEventListener('click', resetAllFilters)
 
-  $('#ppp-sort-shortcut')?.addEventListener('click', () => {
-    state.filters.sortKey = 'ppp'
-    state.filters.sortDir = 'asc'
-    navigateTo('browse')
-    apply()
-    $('#table-view')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  })
+    $('#filter-deadline-soon')?.addEventListener('click', () => {
+      state.filters.deadlineSoon = !state.filters.deadlineSoon
+      apply()
+    })
 
-  $('#view-mode-table')?.addEventListener('click', () => { state.filters.viewMode = 'table'; saveViewMode('table'); apply() })
-  $('#view-mode-cards')?.addEventListener('click', () => { state.filters.viewMode = 'cards'; saveViewMode('cards'); apply() })
-  $('#assessment-gpa-mode')?.addEventListener('change', syncGpaMode)
-  $('#assessment-soft-level')?.addEventListener('change', syncSoftLevelHelper)
-
-  $('#profile-save').addEventListener('click', () => {
-    saveProfileState(getProfileFormState())
-    showAppMessage('档案已保存到当前浏览器。')
-  })
-  $('#profile-save-side').addEventListener('click', () => $('#profile-save').click())
-  $('#assessment-run').addEventListener('click', runAssessmentFromCurrentForm)
-  $('#profile-clear').addEventListener('click', () => {
-    clearProfileState()
-    applyProfileStateToForm(getDefaultProfileState())
-    showAppMessage('已清空本地档案与当前评估结果。', 'warn')
-    apply()
-  })
-  $('#profile-clear-side').addEventListener('click', () => $('#profile-clear').click())
-  $('#compare-clear')?.addEventListener('click', () => {
-    state.compareIds = []
-    saveCompareIds()
-    apply()
-    if (!$('#compare-modal')?.classList.contains('hidden')) renderCompareModalBody()
-    if (state.currentView === 'compare') renderComparePage()
-  })
-  $('#compare-clear-page')?.addEventListener('click', () => $('#compare-clear')?.click())
-
-  $('#btn-open-favorites-side')?.addEventListener('click', () => navigateTo('favorites'))
-  $('#btn-open-compare-side')?.addEventListener('click', () => navigateTo('compare'))
-  $('#btn-help').addEventListener('click', () => openSimpleOverlay('#help'))
-  $('#help-close').addEventListener('click', () => closeOverlay('#help'))
-  $('#btn-open-sources').addEventListener('click', openSources)
-  $('#sources-close').addEventListener('click', () => closeOverlay('#sources'))
-
-  $('#favorites-close')?.addEventListener('click', () => closeOverlay('#favorites-modal'))
-  $('#compare-close')?.addEventListener('click', () => closeOverlay('#compare-modal'))
-  $('#modal-close').addEventListener('click', () => closeOverlay('#modal'))
-  $('#modal-favorite').addEventListener('click', () => state.currentModalProgramId && toggleFavorite(state.currentModalProgramId))
-  $('#modal-compare').addEventListener('click', () => state.currentModalProgramId && toggleCompare(state.currentModalProgramId))
-
-  document.addEventListener('click', (event) => {
-    const regionTab = event.target.closest('[data-region-tab]')
-    if (regionTab) {
-      const key = regionTab.getAttribute('data-region-tab')
-      if (key === '__all') {
-        state.filters.regions = new Set()
-      } else {
-        const onlySelected = state.filters.regions.size === 1 && state.filters.regions.has(key)
-        state.filters.regions = onlySelected ? new Set() : new Set([key])
+    $('#mobile-filters-toggle')?.addEventListener('click', () => {
+      state.mobileFiltersOpen = !state.mobileFiltersOpen
+      const secondary = $('#browse-secondary-filters')
+      const btn = $('#mobile-filters-toggle')
+      if (secondary) secondary.classList.toggle('hidden', !state.mobileFiltersOpen)
+      if (btn) {
+        btn.setAttribute('aria-expanded', state.mobileFiltersOpen ? 'true' : 'false')
+        btn.setAttribute('aria-pressed', state.mobileFiltersOpen ? 'true' : 'false')
+        const span = btn.querySelector('span')
+        if (span) span.textContent = state.mobileFiltersOpen ? t('toolbar.mobileFiltersOpen') : t('toolbar.mobileFilters')
       }
-      renderRegionFilters()
+    })
+
+    window.addEventListener('resize', () => {
+      if (state.userToggledViewMode) return
+      const targetMode = window.innerWidth < 768 ? 'cards' : loadJsonViewModeFallback()
+      if (state.filters.viewMode !== targetMode) {
+        state.filters.viewMode = targetMode
+        apply()
+      }
+    })
+
+    const scrollTopBtn = $('#scroll-top')
+    const updateScrollTop = () => {
+      if (!scrollTopBtn) return
+      scrollTopBtn.classList.toggle('is-visible', window.scrollY > 480)
+    }
+    window.addEventListener('scroll', updateScrollTop, { passive: true })
+    scrollTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+    updateScrollTop()
+
+    $('#footer-help')?.addEventListener('click', () => openSimpleOverlay('#help'))
+    $('#footer-sources')?.addEventListener('click', openSources)
+
+    $('#ppp-sort-shortcut')?.addEventListener('click', () => {
+      state.filters.sortKey = 'ppp'
+      state.filters.sortDir = 'asc'
+      navigateTo('browse')
       apply()
-      return
-    }
+      $('#table-view')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
 
-    const regionButton = event.target.closest('[data-filter-region]')
-    if (regionButton) {
-      const key = regionButton.getAttribute('data-filter-region')
-      if (state.filters.regions.has(key)) state.filters.regions.delete(key)
-      else state.filters.regions.add(key)
-      renderRegionFilters()
+    $('#view-mode-table')?.addEventListener('click', () => {
+      state.userToggledViewMode = true
+      state.filters.viewMode = 'table'
+      saveViewMode('table')
       apply()
-      return
-    }
-
-    const tagButton = event.target.closest('[data-filter-tag]')
-    if (tagButton) {
-      const key = tagButton.getAttribute('data-filter-tag')
-      if (state.filters.tags.has(key)) state.filters.tags.delete(key)
-      else state.filters.tags.add(key)
-      renderTagFilters()
+    })
+    $('#view-mode-cards')?.addEventListener('click', () => {
+      state.userToggledViewMode = true
+      state.filters.viewMode = 'cards'
+      saveViewMode('cards')
       apply()
-      return
-    }
+    })
+    $('#assessment-gpa-mode')?.addEventListener('change', syncGpaMode)
+    $('#assessment-soft-level')?.addEventListener('change', syncSoftLevelHelper)
 
-    const expandTagsBtn = event.target.closest('[data-toggle-tags-expand]')
-    if (expandTagsBtn) {
-      state.tagsExpanded = !state.tagsExpanded
-      renderTagFilters()
-      return
-    }
-
-    const actionButton = event.target.closest('[data-action]')
-    if (actionButton) {
-      const id = actionButton.getAttribute('data-id')
-      const action = actionButton.getAttribute('data-action')
-      event.preventDefault()
-      event.stopPropagation()
-      if (action === 'toggle-favorite') toggleFavorite(id)
-      if (action === 'toggle-compare') toggleCompare(id)
-      if (action === 'open-detail') openModal(getProgramById(id))
-      if (action === 'open-assessment') navigateTo('assessment')
-      if (state.currentView === 'favorites') renderFavoritesPage()
+    $('#profile-save').addEventListener('click', () => {
+      saveProfileState(getProfileFormState())
+      showAppMessage(isEn() ? 'Profile saved in this browser.' : '档案已保存到当前浏览器。')
+    })
+    $('#profile-save-side').addEventListener('click', () => $('#profile-save').click())
+    $('#assessment-run').addEventListener('click', runAssessmentFromCurrentForm)
+    $('#profile-clear').addEventListener('click', () => {
+      clearProfileState()
+      applyProfileStateToForm(getDefaultProfileState())
+      showAppMessage(isEn() ? 'Cleared saved profile and evaluation results.' : '已清空本地档案与当前评估结果。', 'warn')
+      apply()
+    })
+    $('#profile-clear-side').addEventListener('click', () => $('#profile-clear').click())
+    $('#compare-clear')?.addEventListener('click', () => {
+      state.compareIds = []
+      saveCompareIds()
+      apply()
+      if (!$('#compare-modal')?.classList.contains('hidden')) renderCompareModalBody()
       if (state.currentView === 'compare') renderComparePage()
-      if (!$('#favorites-modal')?.classList.contains('hidden')) renderFavoriteModalBody()
-      return
-    }
+    })
+    $('#compare-clear-page')?.addEventListener('click', () => $('#compare-clear')?.click())
 
-    const rowTrigger = event.target.closest('[data-open-program]')
-    if (rowTrigger && !event.target.closest('[data-stop-row-click]')) {
-      openModal(getProgramById(rowTrigger.getAttribute('data-open-program')))
-    }
-  })
+    $('#btn-open-favorites-side')?.addEventListener('click', () => navigateTo('favorites'))
+    $('#btn-open-compare-side')?.addEventListener('click', () => navigateTo('compare'))
+    $('#btn-help').addEventListener('click', () => openSimpleOverlay('#help'))
+    $('#help-close').addEventListener('click', () => closeOverlay('#help'))
+    $('#btn-open-sources').addEventListener('click', openSources)
+    $('#sources-close').addEventListener('click', () => closeOverlay('#sources'))
 
-  window.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return
-    closeOverlay('#modal')
-    closeOverlay('#help')
-    closeOverlay('#sources')
-    closeOverlay('#favorites-modal')
-    closeOverlay('#compare-modal')
-  })
+    $('#favorites-close')?.addEventListener('click', () => closeOverlay('#favorites-modal'))
+    $('#compare-close')?.addEventListener('click', () => closeOverlay('#compare-modal'))
+    $('#modal-close').addEventListener('click', () => closeOverlay('#modal'))
+    $('#modal-favorite').addEventListener('click', () => state.currentModalProgramId && toggleFavorite(state.currentModalProgramId))
+    $('#modal-compare').addEventListener('click', () => state.currentModalProgramId && toggleCompare(state.currentModalProgramId))
 
+    document.addEventListener('click', (event) => {
+      const langBtn = event.target.closest('[data-lang-toggle]')
+      if (langBtn) {
+        event.preventDefault()
+        window.SPF_I18N?.setLang?.(langBtn.getAttribute('data-lang-toggle'))
+        return
+      }
+
+      const regionTab = event.target.closest('[data-region-tab]')
+      if (regionTab) {
+        const key = regionTab.getAttribute('data-region-tab')
+        if (key === '__all') {
+          state.filters.regions = new Set()
+        } else {
+          const onlySelected = state.filters.regions.size === 1 && state.filters.regions.has(key)
+          state.filters.regions = onlySelected ? new Set() : new Set([key])
+        }
+        renderRegionFilters()
+        apply()
+        return
+      }
+
+      const regionButton = event.target.closest('[data-filter-region]')
+      if (regionButton) {
+        const key = regionButton.getAttribute('data-filter-region')
+        if (state.filters.regions.has(key)) state.filters.regions.delete(key)
+        else state.filters.regions.add(key)
+        renderRegionFilters()
+        apply()
+        return
+      }
+
+      const tagButton = event.target.closest('[data-filter-tag]')
+      if (tagButton) {
+        const key = tagButton.getAttribute('data-filter-tag')
+        if (state.filters.tags.has(key)) state.filters.tags.delete(key)
+        else state.filters.tags.add(key)
+        renderTagFilters()
+        apply()
+        return
+      }
+
+      const expandTagsBtn = event.target.closest('[data-toggle-tags-expand]')
+      if (expandTagsBtn) {
+        state.tagsExpanded = !state.tagsExpanded
+        renderTagFilters()
+        return
+      }
+
+      const actionButton = event.target.closest('[data-action]')
+      if (actionButton) {
+        const id = actionButton.getAttribute('data-id')
+        const action = actionButton.getAttribute('data-action')
+        event.preventDefault()
+        event.stopPropagation()
+        if (action === 'toggle-favorite') toggleFavorite(id)
+        if (action === 'toggle-compare') toggleCompare(id)
+        if (action === 'open-detail') openModal(getProgramById(id))
+        if (action === 'open-assessment') navigateTo('assessment')
+        if (action === 'reset-filters') resetAllFilters()
+        if (state.currentView === 'favorites') renderFavoritesPage()
+        if (state.currentView === 'compare') renderComparePage()
+        if (!$('#favorites-modal')?.classList.contains('hidden')) renderFavoriteModalBody()
+        return
+      }
+
+      const rowTrigger = event.target.closest('[data-open-program]')
+      if (rowTrigger && !event.target.closest('[data-stop-row-click]')) {
+        openModal(getProgramById(rowTrigger.getAttribute('data-open-program')))
+      }
+    })
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return
+      closeOverlay('#modal')
+      closeOverlay('#help')
+      closeOverlay('#sources')
+      closeOverlay('#favorites-modal')
+      closeOverlay('#compare-modal')
+    })
   } catch (initError) {
     console.error(initError)
-    showAppMessage(`界面初始化出错：${initError.message}`, 'warn')
+    showAppMessage(`${isEn() ? 'UI initialization error: ' : '界面初始化出错：'}${initError.message}`, 'warn')
   } finally {
     revealBrowseApp()
     apply()
   }
+}
+
+function loadJsonViewModeFallback () {
+  return localStorage.getItem(STORAGE_KEYS.viewMode) === 'cards' ? 'cards' : 'table'
 }
 
 function revealBrowseApp () {

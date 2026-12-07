@@ -18,6 +18,7 @@
           fontFamily: {
             sans: ['-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Inter', 'Noto Sans SC', 'ui-sans-serif', 'system-ui', 'sans-serif'],
             display: ['Georgia', 'Times New Roman', 'Songti SC', 'serif'],
+            serifZh: ['Songti SC', 'Noto Serif SC', 'STSong', 'Georgia', 'serif'],
             mono: ['ui-monospace', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'monospace']
           },
           colors: {
@@ -108,12 +109,14 @@
       font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
     }
 
-    .font-mono-num {
-      font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
+    .font-editorial-zh {
+      font-family: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
     }
 
+    /* Softer tabular sans-serif instead of terminal monospace */
+    .font-mono-num,
     .tabular-nums {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Inter', 'Noto Sans SC', sans-serif;
       font-variant-numeric: tabular-nums;
     }
 
@@ -144,15 +147,23 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 58px;
-      padding: 0 4px;
+      gap: 5px;
+      height: 44px;
+      padding: 0 3px;
       border-bottom: 2px solid transparent;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--ink-muted);
       white-space: nowrap;
       transition: color .15s ease, border-color .15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .nav-tab {
+        height: 58px;
+        padding: 0 4px;
+        font-size: 14px;
+      }
     }
 
     .nav-tab:hover {
@@ -224,7 +235,7 @@
     }
     .chip:hover { background: var(--bg-subtle); border-color: #C7BDB3; }
     .chip[aria-pressed="true"] {
-      background: var(--accent-soft); color: var(--accent-hover); border-color: var(--accent-border);
+      background: var(--ink-main); color: var(--bg-ivory); border-color: var(--ink-main);
     }
     .chip-compact {
       height: 34px;
@@ -306,63 +317,68 @@
   <div class="min-h-screen flex flex-col">
     <a id="top"></a>
 
-    <!-- ============ Single Compact Sticky Header (58px) ============ -->
+    <!-- ============ Single Compact Responsive Sticky Header ============ -->
     <header class="app-header sticky top-0 z-40">
       <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 sm:px-6">
-        <div class="flex h-[58px] items-center justify-between gap-4">
+        <div class="flex flex-wrap md:flex-nowrap md:h-[58px] items-center justify-between gap-x-4">
           <!-- Left: Editorial Monogram -->
-          <a href="#top" data-nav-view="browse" class="flex items-baseline gap-2.5 shrink-0 group">
+          <a href="#top" data-nav-view="browse" class="flex h-[48px] md:h-auto items-baseline gap-2.5 shrink-0 group self-center">
             <span class="brand-mark">SF<em>.</em></span>
             <span class="hidden sm:inline-block h-3.5 w-px bg-paper-300 self-center"></span>
-            <span class="text-[14px] font-medium tracking-tight text-ink-950 group-hover:text-brand-600 transition-colors">选校索引</span>
+            <span data-i18n="brand.label" class="text-[14px] font-medium tracking-tight text-ink-950 group-hover:text-brand-600 transition-colors">选校索引</span>
           </a>
 
-          <!-- Center: Underline Navigation Tabs -->
-          <nav class="app-nav flex items-center gap-4 sm:gap-7 overflow-x-auto nice-scrollbar" aria-label="主功能导航">
-            <button type="button" data-nav-view="browse" class="nav-tab nav-tab--active" aria-current="page">浏览项目</button>
-            <button type="button" data-nav-view="assessment" class="nav-tab">背景评估</button>
-            <button type="button" data-nav-view="ppp" class="nav-tab">性价比</button>
-            <button type="button" data-nav-view="favorites" class="nav-tab">收藏 <span id="favorites-count-badge" class="font-mono-num text-[12px] text-ink-500">0</span></button>
-            <button type="button" data-nav-view="compare" class="nav-tab">对比 <span id="compare-count-badge" class="font-mono-num text-[12px] text-ink-500">0/4</span></button>
-          </nav>
-
-          <!-- Right: Lightweight Status & Utility Links -->
-          <div class="flex items-center gap-3 shrink-0 text-[13px]">
-            <button id="header-assessment-status" type="button" data-nav-view="assessment" class="hidden md:inline-flex items-center gap-1 rounded-[3px] border border-brand-100 bg-brand-50 px-3 py-1.5 text-[12px] font-medium text-brand-700 hover:border-brand-500 transition-colors">
+          <!-- Right on Mobile, Right on Desktop: Status, Language Toggle & Utility Links -->
+          <div class="flex h-[48px] md:h-auto items-center gap-2 sm:gap-3 shrink-0 text-[13px] md:order-3">
+            <button id="header-assessment-status" type="button" data-nav-view="assessment" class="hidden md:inline-flex items-center gap-1 rounded-[3px] border border-paper-200 bg-ivory px-3 py-1.5 text-[12px] font-medium text-ink-900 hover:border-ink-900 transition-colors">
               未评估 · 去评估 →
             </button>
-            <button id="btn-help" type="button" class="text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap font-medium">说明</button>
+            <div class="inline-flex h-[30px] items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200" role="group" aria-label="Language toggle">
+              <button id="lang-toggle-zh" type="button" data-lang-toggle="zh" class="h-full px-2.5 text-[12px] font-medium transition-colors bg-ink-950 text-ivory">中</button>
+              <button id="lang-toggle-en" type="button" data-lang-toggle="en" class="h-full px-2.5 text-[12px] font-medium transition-colors bg-ivory text-ink-600 hover:bg-paper-100">EN</button>
+            </div>
+            <button id="btn-help" type="button" data-i18n="header.help" class="text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap font-medium">说明</button>
             <span class="hidden lg:inline text-paper-300">/</span>
-            <button id="btn-open-sources" type="button" class="hidden lg:inline text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap font-medium">来源</button>
+            <button id="btn-open-sources" type="button" data-i18n="header.sources" class="hidden lg:inline text-ink-600 hover:text-brand-600 transition-colors whitespace-nowrap font-medium">来源</button>
           </div>
+
+          <!-- Center: Underline Navigation Tabs (full-width second row on mobile, inline on desktop) -->
+          <nav class="app-nav order-3 md:order-2 w-full md:w-auto border-t border-paper-200/70 md:border-t-0 flex items-center justify-between sm:justify-start gap-2 sm:gap-6 overflow-x-auto nice-scrollbar" data-i18n-aria="nav.aria" aria-label="主功能导航">
+            <button type="button" data-nav-view="browse" data-i18n="nav.browse" class="nav-tab nav-tab--active" aria-current="page">浏览项目</button>
+            <button type="button" data-nav-view="assessment" data-i18n="nav.assessment" class="nav-tab">背景评估</button>
+            <button type="button" data-nav-view="ppp" data-i18n="nav.ppp" class="nav-tab">性价比</button>
+            <button type="button" data-nav-view="favorites" class="nav-tab"><span data-i18n="nav.favorites">收藏</span> <span id="favorites-count-badge" class="tabular-nums text-[12px] text-ink-500">0</span></button>
+            <button type="button" data-nav-view="compare" class="nav-tab"><span data-i18n="nav.compare">对比</span> <span id="compare-count-badge" class="tabular-nums text-[12px] text-ink-500">0/4</span></button>
+          </nav>
         </div>
       </div>
     </header>
 
-    <!-- ============ Browse Masthead & Flat 2-Row Toolbar ============ -->
+    <!-- ============ Browse Masthead & Clean 2-Row + Track Bar Toolbar ============ -->
     <section id="view-browse-toolbar" class="border-b border-paper-200 bg-paper-50">
-      <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 sm:px-6 pt-3 pb-2.5">
-        <!-- 1-Line Editorial Masthead Strip -->
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 pb-2.5 border-b border-paper-200/90">
-          <div class="flex flex-wrap items-baseline gap-3 min-w-0">
-            <h1 class="font-editorial italic text-[24px] sm:text-[26px] leading-tight text-ink-950 tracking-[-0.02em]">Graduate Programs Index</h1>
+      <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 sm:px-6 pt-2.5 pb-2.5">
+        <!-- Harmonized Editorial Masthead Strip -->
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-2 border-b border-paper-200/90">
+          <div class="flex flex-wrap items-baseline gap-2.5 min-w-0">
+            <h1 id="masthead-title" class="font-editorial-zh text-[22px] sm:text-[24px] font-semibold leading-tight text-ink-950 tracking-[-0.01em]">全球研究生项目索引</h1>
+            <span id="masthead-en-sub" class="font-editorial italic text-[14px] text-ink-500 hidden sm:inline">Graduate Programs Index</span>
             <span class="text-paper-300 text-sm">·</span>
-            <p class="text-[14px] text-ink-600">
-              UK · US · HK · SG · 共 <span id="browse-stat-summary" class="font-mono-num font-semibold text-ink-950">—</span><span id="hero-total" class="hidden">—</span> 个项目
+            <p class="text-[13.5px] text-ink-600">
+              <span data-i18n="masthead.prefix">UK · US · HK · SG · 共</span> <span id="browse-stat-summary" class="tabular-nums font-semibold text-ink-950">—</span><span id="hero-total" class="hidden">—</span> <span data-i18n="masthead.suffix">个项目</span>
             </p>
             <div id="evaluation-counts-inline" class="hidden sm:inline-flex flex-wrap items-center gap-1.5 ml-1"></div>
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <button type="button" data-nav-view="assessment" class="md:hidden text-[12px] font-medium text-brand-600 hover:underline">去评估 →</button>
-            <span class="font-mono-num text-[12px] uppercase tracking-[0.1em] text-ink-500">2027 FALL · 27届申请季</span>
+            <button type="button" data-nav-view="assessment" data-i18n="mobile.fitCheck" class="md:hidden text-[12px] font-medium text-brand-600 hover:underline">去评估 →</button>
+            <span data-i18n="masthead.cycle" class="tabular-nums text-[12px] uppercase tracking-[0.1em] text-ink-500">2027 FALL · 27届申请季</span>
           </div>
         </div>
 
-        <!-- Row 1: Search + Region Segmented Bar + Deadline + FX + View + Sort + Reset -->
-        <div id="browse-controls-row" class="flex flex-wrap items-center gap-2.5 py-2.5 border-b border-paper-200/70">
-          <div id="browse-search-block" class="relative w-full sm:w-60 lg:w-72 shrink-0">
-            <label class="sr-only" for="search">搜索项目</label>
-            <input id="search" type="search" placeholder="搜索项目 / 院校 / 城市…" class="ed-input h-[34px] w-full pl-3 pr-8 text-[13px] placeholder:text-ink-500" />
+        <!-- Row 1: Search + Region Segmented Control + Mobile Filters Toggle + Right-aligned Live Count -->
+        <div class="flex flex-wrap items-center gap-2 py-2 border-b border-paper-200/70">
+          <div id="browse-search-block" class="relative flex-1 min-w-[200px] sm:max-w-sm">
+            <label class="sr-only" for="search" data-i18n="search.label">搜索项目</label>
+            <input id="search" type="search" data-i18n-placeholder="search.placeholder" placeholder="搜索项目 / 院校 / 城市…" class="ed-input h-[34px] w-full pl-3 pr-8 text-[13px] placeholder:text-ink-500" />
             <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-ink-500">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4">
                 <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 4.091 12.119l4.52 4.52a.75.75 0 0 0 1.06-1.06l-4.52-4.52A6.75 6.75 0 0 0 10.5 3.75Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z" clip-rule="evenodd" />
@@ -370,57 +386,70 @@
             </div>
           </div>
 
-          <div id="region-tabs" class="inline-flex h-[34px] flex-wrap items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200"></div>
+          <div id="region-tabs" class="inline-flex h-[34px] max-w-full items-center rounded-[3px] border border-paper-200 bg-ivory overflow-x-auto nice-scrollbar divide-x divide-paper-200 shrink-0"></div>
 
-          <button id="filter-deadline-soon" type="button" class="chip chip-compact" aria-pressed="false">
-            <span>临近截止</span>
+          <button id="mobile-filters-toggle" type="button" class="md:hidden chip chip-compact ml-auto" aria-expanded="false">
+            <span data-i18n="toolbar.mobileFilters">筛选与排序</span>
           </button>
 
-          <button id="toggle-favorite-filter" type="button" class="chip chip-compact" aria-pressed="false">仅看收藏：关</button>
-
-          <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
-            <div id="fx-global-toggle"></div>
-
-            <div class="inline-flex h-[34px] items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200">
-              <button id="view-mode-table" type="button" class="h-full px-3 text-[13px] font-medium bg-ink-950 text-ivory">表格</button>
-              <button id="view-mode-cards" type="button" class="h-full px-3 text-[13px] font-medium bg-ivory text-ink-600 hover:bg-paper-100">卡片</button>
-            </div>
-
-            <div class="inline-flex items-center gap-1.5">
-              <select id="sort-key" aria-label="排序字段" class="ed-select h-[34px] px-2.5 text-[13px]">
-                <option value="qs">QS 排名</option>
-                <option value="usnews">US 排名</option>
-                <option value="ppp">性价比 PPP</option>
-                <option value="tuition">学费（本币）</option>
-                <option value="duration">学制</option>
-                <option value="deadline">申请截止</option>
-                <option value="name">项目名</option>
-              </select>
-              <select id="sort-dir" aria-label="排序方向" class="ed-select h-[34px] px-2.5 text-[13px]">
-                <option value="asc">升序</option>
-                <option value="desc">降序</option>
-              </select>
-            </div>
-
-            <button id="btn-reset" type="button" class="h-[34px] px-2.5 text-[13px] font-medium text-ink-600 hover:text-brand-600 transition-colors">重置</button>
+          <div class="hidden md:flex items-center gap-2 ml-auto shrink-0">
+            <span id="stat-count" class="tabular-nums text-[13px] font-medium text-ink-600">—</span>
           </div>
         </div>
 
-        <!-- Row 2: Flat Direction Tags + Live Result Count Summary -->
-        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2.5">
-          <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
-            <span class="text-[13px] font-medium text-ink-600 mr-1 shrink-0">方向</span>
-            <div id="filter-tags" class="flex flex-wrap items-center gap-1.5"></div>
+        <!-- Secondary Controls (Collapsed on Mobile <768px unless expanded; always open on md+) -->
+        <div id="browse-secondary-filters" class="hidden md:block">
+          <!-- Row 2: Closing Soon + Saved Only + FX + View + Sort + Reset -->
+          <div id="browse-controls-row" class="flex flex-wrap items-center gap-2 py-2 border-b border-paper-200/60">
+            <button id="filter-deadline-soon" type="button" class="chip chip-compact" aria-pressed="false">
+              <span data-i18n="toolbar.closingSoon">临近截止</span>
+            </button>
+
+            <button id="toggle-favorite-filter" type="button" class="chip chip-compact" aria-pressed="false">仅看收藏</button>
+
+            <div class="flex flex-wrap items-center gap-2 md:ml-auto">
+              <div id="fx-global-toggle"></div>
+
+              <div class="inline-flex h-[34px] items-center rounded-[3px] border border-paper-200 bg-ivory overflow-hidden divide-x divide-paper-200">
+                <button id="view-mode-table" type="button" data-i18n="view.table" class="h-full px-3 text-[13px] font-medium bg-ink-950 text-ivory">表格</button>
+                <button id="view-mode-cards" type="button" data-i18n="view.cards" class="h-full px-3 text-[13px] font-medium bg-ivory text-ink-600 hover:bg-paper-100">卡片</button>
+              </div>
+
+              <div class="inline-flex items-center gap-1.5">
+                <select id="sort-key" data-i18n-aria="sort.keyAria" aria-label="排序字段" class="ed-select h-[34px] px-2.5 text-[13px]">
+                  <option value="qs" data-i18n="sort.qs">QS 排名</option>
+                  <option value="usnews" data-i18n="sort.usnews">US 排名</option>
+                  <option value="ppp" data-i18n="sort.ppp">性价比 (PPP)</option>
+                  <option value="tuition" data-i18n="sort.tuition">学费</option>
+                  <option value="duration" data-i18n="sort.duration">学制</option>
+                  <option value="deadline" data-i18n="sort.deadline">申请截止</option>
+                  <option value="fit" data-i18n="sort.fit">匹配分档</option>
+                  <option value="name" data-i18n="sort.name">项目名</option>
+                </select>
+                <select id="sort-dir" data-i18n-aria="sort.dirAria" aria-label="排序方向" class="ed-select h-[34px] px-2.5 text-[13px]">
+                  <option value="asc" data-i18n="sort.asc">升序</option>
+                  <option value="desc" data-i18n="sort.desc">降序</option>
+                </select>
+              </div>
+
+              <button id="btn-reset" type="button" data-i18n="toolbar.reset" class="h-[34px] px-2.5 text-[13px] font-medium text-ink-600 hover:text-brand-600 transition-colors">重置</button>
+            </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="stat-count" class="font-mono-num text-[13px] font-medium text-ink-600">—</span>
+
+          <!-- Row 3: Direction Track Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pt-2">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+              <span data-i18n="toolbar.track" class="text-[13px] font-medium text-ink-600 mr-1 shrink-0">方向</span>
+              <div id="filter-tags" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+            <span id="stat-count-mobile" class="md:hidden tabular-nums text-[12.5px] font-medium text-ink-600">—</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ Main Content ============ -->
-    <main class="flex-1 mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 py-4 sm:px-6">
+    <main class="flex-1 mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 py-3.5 sm:px-6">
       <div id="app-message" class="mb-3.5 hidden rounded-[4px] border border-brand-100 bg-brand-50 px-4 py-3 text-[14px] text-ink-950"></div>
 
       <div id="loading" class="rounded-[4px] border border-paper-200 bg-ivory p-6">
@@ -437,8 +466,8 @@
         <details id="assessment-panel" class="overflow-hidden rounded-[4px] border border-paper-200 bg-ivory">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
             <div class="min-w-0">
-              <h2 class="text-base font-semibold text-ink-950">申请者档案与匹配评估</h2>
-              <p class="mt-0.5 text-[13px] text-ink-600">填一次档案，自动得到每个项目的 Reach / Match / Safety 分档，附理由说明。结果仅保存在本机。</p>
+              <h2 data-i18n="assess.panelTitle" class="text-base font-semibold text-ink-950">申请者档案与匹配评估</h2>
+              <p data-i18n="assess.panelDesc" class="mt-0.5 text-[13px] text-ink-600">填一次档案，自动得到每个项目的 Reach / Match / Safety 分档，附理由说明。结果仅保存在本机。</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span id="assessment-status" class="rounded-[3px] border border-paper-200 bg-paper-100 px-3 py-1 text-[12px] font-medium text-ink-700">尚未评估</span>
@@ -451,63 +480,63 @@
                 <section class="rounded-[4px] border border-paper-200 bg-paper-50 p-4">
                   <div class="flex items-center justify-between gap-3">
                     <div>
-                      <h3 class="text-[15px] font-semibold text-ink-950">基础背景</h3>
-                      <p class="mt-0.5 text-[13px] text-ink-600">尽量按实际情况填写；本工具不连接后端，也不会输出录取概率。</p>
+                      <h3 data-i18n="assess.secBasic" class="text-[15px] font-semibold text-ink-950">基础背景</h3>
+                      <p data-i18n="assess.secBasicDesc" class="mt-0.5 text-[13px] text-ink-600">尽量按实际情况填写；本工具不连接后端，也不会输出录取概率。</p>
                     </div>
-                    <span class="rounded-[3px] border border-paper-200 bg-ivory px-2.5 py-1 text-[12px] text-ink-600">本地浏览器保存</span>
+                    <span data-i18n="assess.localBadge" class="rounded-[3px] border border-paper-200 bg-ivory px-2.5 py-1 text-[12px] text-ink-600">本地浏览器保存</span>
                   </div>
 
                   <div class="mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">本科院校层级</span>
+                      <span data-i18n="assess.schoolTier" class="text-[13px] font-semibold text-ink-700">本科院校层级</span>
                       <select id="assessment-school-tier" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
-                        <option value="C9">C9</option>
-                        <option value="985">985</option>
-                        <option value="211">211</option>
-                        <option value="双非一本">双非一本</option>
-                        <option value="双非普通" selected>双非普通</option>
-                        <option value="海本(QS前100)">海本（QS 前 100）</option>
-                        <option value="海本(QS100-300)">海本（QS 100-300）</option>
-                        <option value="海本(QS300+)">海本（QS 300+）</option>
-                        <option value="其他">其他</option>
+                        <option value="C9" data-i18n="tier.C9">C9</option>
+                        <option value="985" data-i18n="tier.985">985</option>
+                        <option value="211" data-i18n="tier.211">211</option>
+                        <option value="双非一本" data-i18n="tier.dom1">双非一本</option>
+                        <option value="双非普通" data-i18n="tier.dom2" selected>双非普通</option>
+                        <option value="海本(QS前100)" data-i18n="tier.os100">海本（QS 前 100）</option>
+                        <option value="海本(QS100-300)" data-i18n="tier.os300">海本（QS 100-300）</option>
+                        <option value="海本(QS300+)" data-i18n="tier.os300p">海本（QS 300+）</option>
+                        <option value="其他" data-i18n="tier.other">其他</option>
                       </select>
                     </label>
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">学校名称（选填）</span>
-                      <input id="assessment-school-name" type="text" placeholder="例如：复旦大学 / Nottingham / HKU" class="ed-input mt-1.5 w-full px-3 py-2 text-[14px]" />
+                      <span data-i18n="assess.schoolName" class="text-[13px] font-semibold text-ink-700">学校名称（选填）</span>
+                      <input id="assessment-school-name" type="text" data-i18n-placeholder="assess.schoolNamePh" placeholder="例如：复旦大学 / Nottingham / HKU" class="ed-input mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">本科专业背景</span>
+                      <span data-i18n="assess.major" class="text-[13px] font-semibold text-ink-700">本科专业背景</span>
                       <select id="assessment-major" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
-                        <option value="商科" selected>商科</option>
-                        <option value="经济学">经济学</option>
-                        <option value="数学统计">数学 / 统计</option>
-                        <option value="CS/工科">CS / 工科</option>
-                        <option value="文社科">文社科</option>
-                        <option value="艺术类">艺术 / 设计 / 表演</option>
-                        <option value="其他">其他</option>
+                        <option value="商科" data-i18n="major.biz" selected>商科</option>
+                        <option value="经济学" data-i18n="major.econ">经济学</option>
+                        <option value="数学统计" data-i18n="major.math">数学 / 统计</option>
+                        <option value="CS/工科" data-i18n="major.cs">CS / 工科</option>
+                        <option value="文社科" data-i18n="major.hum">文社科</option>
+                        <option value="艺术类" data-i18n="major.art">艺术 / 设计 / 表演</option>
+                        <option value="其他" data-i18n="major.other">其他</option>
                       </select>
                     </label>
                   </div>
                 </section>
 
                 <section class="rounded-[4px] border border-paper-200 bg-paper-50 p-4">
-                  <h3 class="text-[15px] font-semibold text-ink-950">学术与标化</h3>
+                  <h3 data-i18n="assess.secAcademic" class="text-[15px] font-semibold text-ink-950">学术与标化</h3>
                   <div class="mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-[190px_minmax(0,1fr)] xl:grid-cols-[190px_minmax(0,1fr)_220px]">
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">GPA 制式</span>
+                      <span data-i18n="assess.gpaMode" class="text-[13px] font-semibold text-ink-700">GPA 制式</span>
                       <select id="assessment-gpa-mode" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
-                        <option value="4.0" selected>4.0 制</option>
-                        <option value="100">百分制</option>
-                        <option value="uk">英制等级</option>
+                        <option value="4.0" data-i18n="gpa.40" selected>4.0 制</option>
+                        <option value="100" data-i18n="gpa.100">百分制</option>
+                        <option value="uk" data-i18n="gpa.uk">英制等级</option>
                       </select>
                     </label>
                     <label id="assessment-gpa-value-wrap" class="block">
                       <span class="text-[13px] font-semibold text-ink-700">GPA</span>
-                      <input id="assessment-gpa-value" type="number" step="0.01" min="0" placeholder="例如 3.7 / 88" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
+                      <input id="assessment-gpa-value" type="number" step="0.01" min="0" placeholder="例如 3.7 / 88" class="ed-input tabular-nums mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label id="assessment-gpa-uk-wrap" class="hidden block">
-                      <span class="text-[13px] font-semibold text-ink-700">英制等级</span>
+                      <span data-i18n="assess.ukClass" class="text-[13px] font-semibold text-ink-700">英制等级</span>
                       <select id="assessment-gpa-uk-class" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
                         <option value="First Class">First Class</option>
                         <option value="2:1" selected>2:1</option>
@@ -519,20 +548,20 @@
 
                   <div class="mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-4">
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">雅思总分</span>
-                      <input id="assessment-ielts" type="number" min="0" max="9" step="0.5" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
+                      <span data-i18n="assess.ielts" class="text-[13px] font-semibold text-ink-700">雅思总分</span>
+                      <input id="assessment-ielts" type="number" min="0" max="9" step="0.5" data-i18n-placeholder="assess.langPh" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input tabular-nums mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">托福总分</span>
-                      <input id="assessment-toefl" type="number" min="0" max="120" step="1" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
+                      <span data-i18n="assess.toefl" class="text-[13px] font-semibold text-ink-700">托福总分</span>
+                      <input id="assessment-toefl" type="number" min="0" max="120" step="1" data-i18n-placeholder="assess.langPh" placeholder="至少填 IELTS 或 TOEFL 其一" class="ed-input tabular-nums mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">GRE（选填）</span>
-                      <input id="assessment-gre" type="number" min="260" max="340" step="1" placeholder="260-340" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
+                      <span data-i18n="assess.gre" class="text-[13px] font-semibold text-ink-700">GRE（选填）</span>
+                      <input id="assessment-gre" type="number" min="260" max="340" step="1" placeholder="260-340" class="ed-input tabular-nums mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                     <label class="block">
-                      <span class="text-[13px] font-semibold text-ink-700">GMAT（选填）</span>
-                      <input id="assessment-gmat" type="number" min="200" max="800" step="1" placeholder="200-800" class="ed-input font-mono-num mt-1.5 w-full px-3 py-2 text-[14px]" />
+                      <span data-i18n="assess.gmat" class="text-[13px] font-semibold text-ink-700">GMAT（选填）</span>
+                      <input id="assessment-gmat" type="number" min="200" max="800" step="1" placeholder="200-800" class="ed-input tabular-nums mt-1.5 w-full px-3 py-2 text-[14px]" />
                     </label>
                   </div>
                 </section>
@@ -541,22 +570,22 @@
                   <div class="grid grid-cols-1 gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
                     <div>
                       <label class="block">
-                        <span class="text-[13px] font-semibold text-ink-700">软背景强弱</span>
+                        <span data-i18n="assess.softLevel" class="text-[13px] font-semibold text-ink-700">软背景强弱</span>
                         <select id="assessment-soft-level" class="ed-select mt-1.5 w-full px-3 py-2 text-[14px]">
-                          <option value="basic">基础</option>
-                          <option value="balanced" selected>均衡</option>
-                          <option value="strong">突出</option>
+                          <option value="basic" data-i18n="soft.basic">基础</option>
+                          <option value="balanced" data-i18n="soft.balanced" selected>均衡</option>
+                          <option value="strong" data-i18n="soft.strong">突出</option>
                         </select>
                       </label>
                       <p id="assessment-soft-helper" class="mt-2 text-[13px] text-ink-600">基础：经历较少；均衡：有一定相关经历；突出：有多段强相关经历或更强科研 / 头部平台经历。</p>
                     </div>
                     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                       <div>
-                        <span class="text-[13px] font-semibold text-ink-700">目标方向（可多选）</span>
+                        <span data-i18n="assess.targetDir" class="text-[13px] font-semibold text-ink-700">目标方向（可多选）</span>
                         <div id="assessment-target-directions" class="mt-2 flex flex-wrap gap-2"></div>
                       </div>
                       <div>
-                        <span class="text-[13px] font-semibold text-ink-700">目标地区（可多选）</span>
+                        <span data-i18n="assess.targetReg" class="text-[13px] font-semibold text-ink-700">目标地区（可多选）</span>
                         <div id="assessment-target-regions" class="mt-2 flex flex-wrap gap-2"></div>
                       </div>
                     </div>
@@ -564,31 +593,31 @@
                 </section>
 
                 <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-                  <button id="assessment-run" type="button" class="ed-btn ed-btn-primary px-5 py-2.5 text-[14px]">保存并评估</button>
-                  <button id="profile-save" type="button" class="ed-btn px-4 py-2.5 text-[14px]">仅保存档案</button>
-                  <button id="profile-clear" type="button" class="ed-btn px-4 py-2.5 text-[14px] text-ink-700">清空档案</button>
-                  <p class="text-[13px] text-ink-500 sm:ml-auto">档案与评估结果仅保存在本机。</p>
+                  <button id="assessment-run" type="button" data-i18n="assess.runBtn" class="ed-btn ed-btn-primary px-5 py-2.5 text-[14px]">保存并评估</button>
+                  <button id="profile-save" type="button" data-i18n="assess.saveBtn" class="ed-btn px-4 py-2.5 text-[14px]">仅保存档案</button>
+                  <button id="profile-clear" type="button" data-i18n="assess.clearBtn" class="ed-btn px-4 py-2.5 text-[14px] text-ink-700">清空档案</button>
+                  <p data-i18n="assess.localFoot" class="text-[13px] text-ink-500 sm:ml-auto">档案与评估结果仅保存在本机。</p>
                 </div>
               </form>
 
               <aside class="space-y-3">
                 <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-4">
                   <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-[14px] font-semibold text-ink-950">评估状态</h3>
-                    <span class="rounded-[2px] border border-paper-200 bg-ivory px-2 py-0.5 font-mono-num text-[12px] text-ink-600">localStorage</span>
+                    <h3 data-i18n="assess.statusTitle" class="text-[14px] font-semibold text-ink-950">评估状态</h3>
+                    <span class="rounded-[2px] border border-paper-200 bg-ivory px-2 py-0.5 tabular-nums text-[12px] text-ink-600">localStorage</span>
                   </div>
                   <div id="assessment-summary" class="mt-3 rounded-[3px] border border-paper-200 bg-ivory p-3 text-[13px] text-ink-700">尚未评估。已保存的档案会自动载入，但不会自动计算结果。</div>
                   <p id="profile-storage-status" class="mt-2.5 text-[12px] text-ink-600">未检测到已保存档案</p>
                 </div>
 
                 <div class="rounded-[4px] border border-brand-100 bg-brand-50 p-4 text-[13px] text-ink-800">
-                  <p class="font-semibold text-brand-700">关于分档</p>
-                  <p class="mt-1.5 leading-relaxed">Reach / Match / Safety 只用于辅助排序与理解门槛，不代表真实录取概率。语言、GPA、截止、学费等仍以官网为准。</p>
+                  <p data-i18n="assess.tierNoteTitle" class="font-semibold text-brand-700">关于分档</p>
+                  <p data-i18n="assess.tierNoteBody" class="mt-1.5 leading-relaxed">Reach / Match / Safety 只用于辅助排序与理解门槛，不代表真实录取概率。语言、GPA、截止、学费等仍以官网为准。</p>
                 </div>
 
                 <div class="rounded-[4px] border border-paper-200 bg-paper-50 p-4 text-[13px] text-ink-700">
-                  <p class="font-semibold text-ink-950">档案自动载入</p>
-                  <p class="mt-1.5 leading-relaxed">下次打开页面会自动回填你这里填的内容，但匹配结果不会自动恢复，需要手动点击“保存并评估”。</p>
+                  <p data-i18n="assess.autoLoadTitle" class="font-semibold text-ink-950">档案自动载入</p>
+                  <p data-i18n="assess.autoLoadBody" class="mt-1.5 leading-relaxed">下次打开页面会自动回填你这里填的内容，但匹配结果不会自动恢复，需要手动点击“保存并评估”。</p>
                 </div>
 
                 <div id="evaluation-banner" class="rounded-[4px] border border-paper-200 bg-ivory p-3.5 text-[13px] text-ink-700">尚未评估。</div>
@@ -601,10 +630,10 @@
         <section id="ppp-highlight" class="hidden rounded-[4px] border border-sage-100 bg-sage-50/70 p-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-[15px] font-semibold text-sage-700">性价比 TOP 5</h3>
-              <p class="mt-0.5 text-[13px] text-ink-700">学费换算到人民币后 ÷ QS 声望分；数值越低代表“每单位声望”花费越少。</p>
+              <h3 data-i18n="ppp.top5Title" class="text-[15px] font-semibold text-sage-700">性价比 TOP 5</h3>
+              <p data-i18n="ppp.top5Desc" class="mt-0.5 text-[13px] text-ink-700">学费换算到人民币后 ÷ QS 声望分；数值越低代表“每单位声望”花费越少。</p>
             </div>
-            <button id="ppp-sort-shortcut" type="button" class="ed-btn px-3 py-1.5 text-[13px] border-sage-600/30 text-sage-700">按性价比排序</button>
+            <button id="ppp-sort-shortcut" type="button" data-i18n="ppp.sortBtn" class="ed-btn px-3 py-1.5 text-[13px] border-sage-600/30 text-sage-700">按性价比排序</button>
           </div>
           <div id="ppp-highlight-list" class="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-5"></div>
         </section>
@@ -616,18 +645,18 @@
               <div class="scroll-shell__fade scroll-shell__fade--left"></div>
               <div class="scroll-shell__fade scroll-shell__fade--right"></div>
               <div class="overflow-x-auto nice-scrollbar smooth-x-scroll" data-scroll-area>
-                <table class="min-w-[1160px] w-full border-separate border-spacing-0">
+                <table class="min-w-[1140px] w-full border-separate border-spacing-0">
                   <thead class="sticky top-0 z-20 bg-paper-100">
                     <tr class="text-left text-[13px] font-semibold text-ink-700">
-                      <th class="sticky-first-col sticky-first-col--head min-w-[290px] max-w-[360px] border-b-2 border-[#CFC5BA] px-3.5 py-3 whitespace-nowrap">项目与院校</th>
-                      <th class="w-[78px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">QS</th>
-                      <th class="w-[82px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">US</th>
-                      <th class="w-[150px] border-b-2 border-[#CFC5BA] px-3 py-3 text-right whitespace-nowrap">学费</th>
-                      <th class="w-[86px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">学制</th>
-                      <th class="w-[110px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">语言</th>
-                      <th class="w-[138px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">申请截止</th>
-                      <th class="w-[130px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">定位 / 性价比</th>
-                      <th class="w-[116px] border-b-2 border-[#CFC5BA] px-3 py-3 whitespace-nowrap">操作</th>
+                      <th data-i18n="col.program" class="sticky-first-col sticky-first-col--head min-w-[290px] max-w-[360px] border-b-2 border-[#CFC5BA] px-3.5 py-2.5 whitespace-nowrap">项目与院校</th>
+                      <th data-i18n="col.qs" class="w-[74px] border-b-2 border-[#CFC5BA] px-3 py-2.5 whitespace-nowrap">QS</th>
+                      <th data-i18n="col.us" class="w-[78px] border-b-2 border-[#CFC5BA] px-3 py-2.5 whitespace-nowrap">US</th>
+                      <th data-i18n="col.tuition" class="w-[146px] border-b-2 border-[#CFC5BA] px-3 py-2.5 text-right whitespace-nowrap">学费</th>
+                      <th data-i18n="col.duration" class="w-[82px] border-b-2 border-[#CFC5BA] px-3 py-2.5 whitespace-nowrap">学制</th>
+                      <th data-i18n="col.language" class="w-[106px] border-b-2 border-[#CFC5BA] px-3 py-2.5 whitespace-nowrap">语言</th>
+                      <th data-i18n="col.deadline" class="w-[134px] border-b-2 border-[#CFC5BA] px-3 py-2.5 whitespace-nowrap">申请截止</th>
+                      <th data-i18n="col.tier" class="w-[126px] border-b-2 border-[#CFC5BA] px-3 py-2.5 whitespace-nowrap">定位 / 性价比</th>
+                      <th data-i18n="col.actions" class="w-[108px] border-b-2 border-[#CFC5BA] px-3 py-2.5 text-right whitespace-nowrap">操作</th>
                     </tr>
                   </thead>
                   <tbody id="table-body"></tbody>
@@ -644,8 +673,8 @@
           <div class="rounded-[4px] border border-paper-200 bg-ivory px-4 py-3 text-[13px] text-ink-600">
             <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <span class="font-semibold text-ink-950">数据声明：</span>
-                学费 / 语言 / GPA / 截止等以学校官网为准（缺失字段明确标注）；匹配分档仅辅助排序，不构成录取预测；收藏、对比与档案仅保存在当前浏览器。
+                <span data-i18n="notice.label" class="font-semibold text-ink-950">数据声明：</span>
+                <span data-i18n="notice.body">学费 / 语言 / GPA / 截止等以学校官网为准（缺失字段明确标注）；匹配分档仅辅助排序，不构成录取预测；收藏、对比与档案仅保存在当前浏览器。</span>
               </div>
             </div>
           </div>
@@ -674,20 +703,20 @@
     <footer class="border-t border-paper-200 bg-ivory mt-auto">
       <div class="mx-auto w-full max-w-[min(1680px,calc(100vw-24px))] px-3 py-4 text-[13px] text-ink-500 sm:px-6">
         <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div><span class="font-editorial italic text-ink-950 mr-1.5">Study Program Finder</span> · 纯前端静态索引 · 数据来源于学校官网公开页与公开汇率 API。</div>
+          <div><span class="font-editorial italic text-ink-950 mr-1.5">Study Program Finder</span> · <span data-i18n="footer.desc">纯前端静态索引 · 数据来源于学校官网公开页与公开汇率 API。</span></div>
           <div class="flex flex-wrap items-center gap-3">
-            <button id="footer-help" type="button" class="hover:text-brand-600 transition-colors">使用说明</button>
+            <button id="footer-help" type="button" data-i18n="footer.help" class="hover:text-brand-600 transition-colors">使用说明</button>
             <span class="text-paper-300">·</span>
-            <button id="footer-sources" type="button" class="hover:text-brand-600 transition-colors">字段来源</button>
+            <button id="footer-sources" type="button" data-i18n="footer.sources" class="hover:text-brand-600 transition-colors">字段来源</button>
             <span class="text-paper-300">·</span>
-            <span>申请前请以学校官网为准</span>
+            <span data-i18n="footer.verify">申请前请以学校官网为准</span>
           </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <button id="scroll-top" type="button" aria-label="回到顶部">
+  <button id="scroll-top" type="button" data-i18n-aria="scrollTop.aria" aria-label="回到顶部">
     <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4"><path d="M10 4a1 1 0 0 1 .71.29l5 5a1 1 0 0 1-1.42 1.42L11 7.41V16a1 1 0 1 1-2 0V7.41L5.71 10.7A1 1 0 1 1 4.29 9.3l5-5A1 1 0 0 1 10 4Z"/></svg>
   </button>
 
@@ -701,23 +730,23 @@
             <h3 id="modal-title" class="text-lg font-semibold leading-snug text-ink-950">—</h3>
             <p id="modal-sub" class="mt-1 text-[13px] leading-snug text-ink-600">—</p>
           </div>
-          <button id="modal-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
+          <button id="modal-close" type="button" data-i18n="modal.close" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
 
         <div class="max-h-[76vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50">
           <div class="rounded-[4px] border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-800">
-            <span class="font-semibold text-brand-700">说明：</span>
-            收藏、对比、背景评估均仅保存在当前浏览器；学费、语言、截止等请以项目官网为准。
+            <span data-i18n="modal.noteLabel" class="font-semibold text-brand-700">说明：</span>
+            <span data-i18n="modal.noteBody">收藏、对比、背景评估均仅保存在当前浏览器；学费、语言、截止等请以项目官网为准。</span>
           </div>
           <div id="modal-body" class="mt-4 space-y-4"></div>
         </div>
 
         <div class="flex flex-col gap-3 border-t border-paper-200 bg-ivory px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div class="text-[13px] text-ink-600">支持收藏与加入对比（最多 4 个同屏比较）。</div>
+          <div data-i18n="modal.footerHint" class="text-[13px] text-ink-600">支持收藏与加入对比（最多 4 个同屏比较）。</div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="modal-favorite" type="button" class="ed-btn px-3.5 py-1.5 text-[13px]">收藏</button>
             <button id="modal-compare" type="button" class="ed-btn px-3.5 py-1.5 text-[13px]">加入对比</button>
-            <a id="modal-program-url" href="#" target="_blank" rel="noreferrer" class="ed-btn ed-btn-primary px-4 py-1.5 text-[13px]">打开官网 →</a>
+            <a id="modal-program-url" href="#" target="_blank" rel="noreferrer" data-i18n="modal.officialSite" class="ed-btn ed-btn-primary px-4 py-1.5 text-[13px]">打开官网 →</a>
           </div>
         </div>
       </div>
@@ -730,20 +759,20 @@
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-2xl sm:rounded-[6px]">
         <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-lg font-semibold text-ink-950">使用说明</h3>
-            <p class="mt-0.5 text-[13px] text-ink-600">先浏览项目，再按需评估、收藏和对比。</p>
+            <h3 data-i18n="help.title" class="text-lg font-semibold text-ink-950">使用说明</h3>
+            <p data-i18n="help.sub" class="mt-0.5 text-[13px] text-ink-600">先浏览项目，再按需评估、收藏和对比。</p>
           </div>
-          <button id="help-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
+          <button id="help-close" type="button" data-i18n="modal.close" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
         <div class="space-y-3 px-5 py-4 text-[14px] leading-relaxed text-ink-800 bg-paper-50">
-          <p><span class="font-semibold text-ink-950">背景评估：</span>保存或自动载入档案后，需手动点击「保存并评估」，页面才会显示 Reach / Match / Safety 结果。</p>
-          <p><span class="font-semibold text-ink-950">收藏与对比：</span>支持在表格、卡片、详情页中收藏或加入对比（最多 4 个项目，使用 sticky 首列横向对比关键字段）。</p>
-          <p><span class="font-semibold text-ink-950">截止筛选：</span>顶部「临近截止」筛选未来 45 天内截止或仍处于 Rolling 阶段的项目。</p>
-          <p><span class="font-semibold text-ink-950">学费与汇率：</span>切换到「¥ RMB」时按公开 API 参考中间价折算学费，具体以学校官网与缴费时实际汇率为准。</p>
-          <p><span class="font-semibold text-ink-950">性价比 PPP：</span>学费换算为人民币后除以 QS 声望分（220 − 排名）；数值越低代表“每单位声望”花费越少。</p>
+          <p><span data-i18n="help.p1Title" class="font-semibold text-ink-950">背景评估：</span><span data-i18n="help.p1Body">保存或自动载入档案后，需手动点击「保存并评估」，页面才会显示 Reach / Match / Safety 结果。</span></p>
+          <p><span data-i18n="help.p2Title" class="font-semibold text-ink-950">收藏与对比：</span><span data-i18n="help.p2Body">支持在表格、卡片、详情页中收藏或加入对比（最多 4 个项目，使用 sticky 首列横向对比关键字段）。</span></p>
+          <p><span data-i18n="help.p3Title" class="font-semibold text-ink-950">截止筛选：</span><span data-i18n="help.p3Body">顶部「临近截止」筛选未来 45 天内截止或仍处于 Rolling 阶段的项目。</span></p>
+          <p><span data-i18n="help.p4Title" class="font-semibold text-ink-950">学费与汇率：</span><span data-i18n="help.p4Body">切换到「¥ RMB」时按公开 API 参考中间价折算学费，具体以学校官网与缴费时实际汇率为准。</span></p>
+          <p><span data-i18n="help.p5Title" class="font-semibold text-ink-950">性价比 PPP：</span><span data-i18n="help.p5Body">学费换算为人民币后除以 QS 声望分（220 − 排名）；数值越低代表“每单位声望”花费越少。</span></p>
           <div class="rounded-[4px] border border-paper-200 bg-ivory p-3.5 text-[13px] text-ink-700">
-            <p class="font-semibold text-ink-950">数据声明</p>
-            <p class="mt-1">页面不连接后端服务；数据来自本地静态 JSON。若某字段缺失，会直接显示“数据缺失”，不会为了完整而补造。</p>
+            <p data-i18n="help.disclaimerTitle" class="font-semibold text-ink-950">数据声明</p>
+            <p data-i18n="help.disclaimerBody" class="mt-1">页面不连接后端服务；数据来自本地静态 JSON。若某字段缺失，会直接显示“数据缺失”，不会为了完整而补造。</p>
           </div>
         </div>
       </div>
@@ -756,13 +785,13 @@
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-3xl sm:rounded-[6px]">
         <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-lg font-semibold text-ink-950">字段来源清单</h3>
-            <p class="mt-0.5 text-[13px] text-ink-600">用于追踪字段来源与复核日期。</p>
+            <h3 data-i18n="sources.title" class="text-lg font-semibold text-ink-950">字段来源清单</h3>
+            <p data-i18n="sources.sub" class="mt-0.5 text-[13px] text-ink-600">用于追踪字段来源与复核日期。</p>
           </div>
-          <button id="sources-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
+          <button id="sources-close" type="button" data-i18n="modal.close" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
         <div class="max-h-[75vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50">
-          <pre id="sources-content" class="whitespace-pre-wrap rounded-[4px] border border-paper-200 bg-ivory p-4 font-mono-num text-[13px] text-ink-800">加载中…</pre>
+          <pre id="sources-content" class="whitespace-pre-wrap rounded-[4px] border border-paper-200 bg-ivory p-4 font-mono text-[13px] text-ink-800">加载中…</pre>
         </div>
       </div>
     </div>
@@ -774,10 +803,10 @@
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-3xl sm:rounded-[6px]">
         <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-lg font-semibold text-ink-950">收藏项目</h3>
-            <p class="mt-0.5 text-[13px] text-ink-600">仅保存在当前浏览器。</p>
+            <h3 data-i18n="favModal.title" class="text-lg font-semibold text-ink-950">收藏项目</h3>
+            <p data-i18n="favModal.sub" class="mt-0.5 text-[13px] text-ink-600">仅保存在当前浏览器。</p>
           </div>
-          <button id="favorites-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
+          <button id="favorites-close" type="button" data-i18n="modal.close" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
         <div id="favorites-modal-body" class="max-h-[72vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50"></div>
       </div>
@@ -790,18 +819,78 @@
       <div class="w-full rounded-t-[6px] border border-paper-200 bg-ivory shadow-pop sm:max-w-6xl sm:rounded-[6px]">
         <div class="flex items-start justify-between gap-3 border-b border-paper-200 px-5 py-4">
           <div>
-            <h3 class="text-lg font-semibold text-ink-950">项目对比</h3>
-            <p class="mt-0.5 text-[13px] text-ink-600">同屏并列展示关键字段；最多 4 个项目。</p>
+            <h3 data-i18n="cmpModal.title" class="text-lg font-semibold text-ink-950">项目对比</h3>
+            <p data-i18n="cmpModal.sub" class="mt-0.5 text-[13px] text-ink-600">同屏并列展示关键字段；最多 4 个项目。</p>
           </div>
-          <button id="compare-close" type="button" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
+          <button id="compare-close" type="button" data-i18n="modal.close" class="ed-btn shrink-0 px-3 py-1.5 text-[13px]">关闭</button>
         </div>
         <div id="compare-modal-body" class="max-h-[78vh] overflow-auto nice-scrollbar px-5 py-4 bg-paper-50"></div>
       </div>
     </div>
   </div>
 
-  <script src="./deadline-ui.js?v=2027c"></script>
-  <script src="./fx-ui.js?v=2027c"></script>
-  <script src="./app.js?v=2027c"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'study-program-finder.lang';
+      const listeners = new Set();
+
+      function resolveInitialLang() {
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get('lang');
+          if (urlLang && urlLang.toLowerCase() === 'en') return 'en';
+          if (urlLang && urlLang.toLowerCase() === 'zh') return 'zh';
+        } catch { /* ignore */ }
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (stored === 'en' || stored === 'zh') return stored;
+        } catch { /* ignore */ }
+        return 'zh';
+      }
+
+      let currentLang = resolveInitialLang();
+
+      function syncDocumentMeta(lang) {
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        document.title = lang === 'en'
+          ? 'Program Index · Graduate Programs Comparison & Fit Check'
+          : '选校索引 · 留学项目对比与背景评估助手';
+      }
+
+      syncDocumentMeta(currentLang);
+
+      window.SPF_I18N = {
+        getLang: function () { return currentLang; },
+        isEn: function () { return currentLang === 'en'; },
+        setLang: function (nextLang, options) {
+          const lang = nextLang === 'en' ? 'en' : 'zh';
+          const changed = lang !== currentLang;
+          currentLang = lang;
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* ignore */ }
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
+          } catch { /* ignore */ }
+          syncDocumentMeta(lang);
+          if (changed || (options && options.force)) {
+            listeners.forEach(function (fn) {
+              try { fn(lang); } catch (e) { console.error(e); }
+            });
+          }
+          return lang;
+        },
+        onChange: function (fn) {
+          if (typeof fn === 'function') listeners.add(fn);
+          return function () { listeners.delete(fn); };
+        }
+      };
+
+      window.getLang = window.SPF_I18N.getLang;
+      window.setLang = window.SPF_I18N.setLang;
+    })();
+  </script>
+  <script src="./deadline-ui.js?v=2027d"></script>
+  <script src="./fx-ui.js?v=2027d"></script>
+  <script src="./app.js?v=2027d"></script>
 </body>
 </html>
